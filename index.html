@@ -25,7 +25,6 @@
       padding: 22px 16px 70px;
     }
 
-    /* نورپردازی دوگانه آبی/قرمز */
     .stage-bg {
       position: fixed;
       inset: 0;
@@ -36,7 +35,6 @@
         linear-gradient(180deg, #050814 0%, #090d1f 55%, #06040c 100%);
     }
 
-    /* پیست شبکه‌ای سه‌بعدی پایین صفحه */
     .track-floor {
       position: fixed;
       left: -40%;
@@ -62,7 +60,6 @@
 
     .wrap { max-width: 1100px; margin: 0 auto; }
 
-    /* هدر ۳ بعدی */
     .hud {
       display: flex;
       align-items: center;
@@ -78,7 +75,7 @@
         0 20px 40px rgba(0, 0, 0, 0.7),
         0 0 26px rgba(0, 229, 255, 0.2),
         -10px 0 26px rgba(255, 42, 95, 0.16);
-      margin-bottom: 44px;
+      margin-bottom: 24px;
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
@@ -139,7 +136,48 @@
     .btn-back:hover { transform: translateY(-2px); }
     .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
 
-    /* تیتر ۳ بعدی واقعی (Extruded 3D Text) */
+    /* نوار پروفایل یک‌خطی و ضدِباگ در RTL */
+    .player-bar {
+      width: 100%;
+      margin: 0 auto 32px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(13, 20, 40, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .player-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-meta strong,
+    .player-meta small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-edit-profile {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-edit-profile:hover { background: rgba(0, 229, 255, 0.22); }
+
     .hero { text-align: center; margin-bottom: 36px; }
 
     .ribbon {
@@ -183,7 +221,6 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* تب‌های ۳ بعدی */
     .tabs {
       display: flex;
       justify-content: center;
@@ -215,7 +252,6 @@
       box-shadow: 0 5px 0 #05263a, 0 0 22px rgba(0, 229, 255, 0.45);
     }
 
-    /* گرید کارت‌های ۳ بعدی */
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -332,14 +368,6 @@
 
     .cta:hover { transform: translateZ(36px) translateY(-2px); }
     .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
-
-    .cta.locked {
-      pointer-events: none;
-      color: #94a3b8;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
-      border-top-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 6px 0 #050811;
-    }
   </style>
 </head>
 <body>
@@ -357,20 +385,17 @@
       </div>
       <a class="btn-back" href="https://virazhino.ir">← بازگشت به فروشگاه</a>
     </header>
-<div id="playerBar" style="max-width:1100px;margin:0 auto 22px;padding:12px 18px;border-radius:16px;background:rgba(13,20,40,.92);border:1px solid rgba(0,229,255,.35);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;">
-  <div style="display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;">
-    <span id="pAvatar" style="font-size:22px;">🏍️</span>
-    <strong id="pName">مهمان ویراژینو</strong>
-    <small id="pBest" style="opacity:.85;">| رکورد کاروان: 0</small>
-  </div>
-  <button id="editProfileBtn" type="button" style="padding:8px 14px;border-radius:12px;border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.12);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap;">ویرایش پروفایل</button>
-</div>
 
-
-
+    <div id="playerBar" class="player-bar">
+      <div class="player-meta">
+        <span id="pAvatar" style="font-size:22px;">🏍️</span>
+        <strong id="pName">مهمان ویراژینو</strong>
+        <small id="pBest" style="opacity:.85;">| رکورد کاروان: 0</small>
+      </div>
+      <button id="editProfileBtn" type="button" class="btn-edit-profile">ویرایش پروفایل</button>
+    </div>
 
     <section class="hero">
-
       <div class="ribbon">⚡ نئون ۳ بعدی • سرعت • نوستالژی</div>
       <h1 class="title-3d">مجموعه بازی‌های ویراژینو</h1>
       <p>چالش‌های سرعتی و خاطره‌انگیز موتورسواری را تجربه کن، رکوردم را بزن و هر لحظه به فروشگاه برگرد.</p>
@@ -405,7 +430,6 @@
           <p>بازی مار به سبک موتورسوارها! روغن موتور بخور و به کاروان قرمز و آبی اضافه کن.</p>
         </div>
         <a class="cta" href="./moto-snake.html">⚡ شروع کاروان</a>
-
       </article>
     </main>
   </div>
@@ -432,30 +456,32 @@
     });
   </script>
   <script>
-(function(){
-  const hub = window.VirazhinoHub;
-  if (!hub) return;
+    (function(){
+      const hub = window.VirazhinoHub;
+      const render = () => {
+        const s = hub?.loadState ? hub.loadState() : null;
+        const best = Math.max(
+          Number(s?.scores?.moto_snake?.bestScore || 0),
+          Number(localStorage.getItem("vz_snake_best") || 0)
+        );
+        document.getElementById("pAvatar").textContent = s?.profile?.avatar || "🏍️";
+        document.getElementById("pName").textContent = s?.profile?.username || "مهمان ویراژینو";
+        document.getElementById("pBest").textContent = `| رکورد کاروان: ${best}`;
+      };
+      render();
+      window.addEventListener("focus", render);
 
-  const render = () => {
-    const s = hub.loadState();
-    document.getElementById("pAvatar").textContent = s.profile?.avatar || "🏍️";
-    document.getElementById("pName").textContent = s.profile?.username || "مهمان ویراژینو";
-    document.getElementById("pBest").textContent = `| رکورد کاروان: ${s.scores?.moto_snake?.bestScore || 0}`;
-  };
-  render();
-
-  document.getElementById("editProfileBtn").addEventListener("click", () => {
-    const cur = hub.loadState();
-    const name = prompt("نام یا لقب شما:", cur.profile?.username || "مهمان ویراژینو");
-    if (name === null) return;
-    const avatar = prompt("یک ایموجی/نماد (مثلاً 🏍️ یا ⚡):", cur.profile?.avatar || "🏍️");
-    if (avatar === null) return;
-    cur.profile = { ...(cur.profile || {}), username: name.trim() || "مهمان ویراژینو", avatar: avatar.trim() || "🏍️" };
-    hub.saveState(cur);
-    render();
-  });
-})();
-</script>
-
+      document.getElementById("editProfileBtn").addEventListener("click", () => {
+        const cur = hub?.loadState ? hub.loadState() : { profile: {} };
+        const name = prompt("نام یا لقب شما:", cur.profile?.username || "مهمان ویراژینو");
+        if (name === null) return;
+        const avatar = prompt("یک ایموجی/نماد (مثلاً 🏍️ یا ⚡):", cur.profile?.avatar || "🏍️");
+        if (avatar === null) return;
+        cur.profile = { ...(cur.profile || {}), username: name.trim() || "مهمان ویراژینو", avatar: avatar.trim() || "🏍️" };
+        if (hub?.saveState) hub.saveState(cur);
+        render();
+      });
+    })();
+  </script>
 </body>
 </html>
