@@ -9,131 +9,150 @@
   <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #02040b;
-      --blue: #38bdf8;
+      --bg: #020309;
+      --blue: #00d4ff;
       --deep-blue: #1d4ed8;
       --red: #ff2a55;
-      --gold: #ffbe2e;
-      --green: #10f9a2;
+      --gold: #ffd166;
+      --green: #00f5a0;
       --text: #ffffff;
       --muted: #e2e8f0;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; text-align: center; }
+
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100dvh;
       font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
-      background: var(--bg); overflow-x: hidden; display: flex; justify-content: center;
+      background: var(--bg); overflow-x: hidden;
+      display: flex; justify-content: center;
     }
 
-    /* محیط سه‌بعدی لایه‌لایه */
-    .stage-bg {
+    /* بوم پارتیکل + محیط سه‌بعدی */
+    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .bg-3d {
       position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(circle at 12% 10%, rgba(255, 42, 85, 0.36), transparent 46%),
-        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.42), transparent 50%),
-        radial-gradient(circle at 50% 90%, rgba(29, 78, 216, 0.35), transparent 58%),
-        linear-gradient(180deg, #02040b 0%, #07132f 52%, #02040b 100%);
+        radial-gradient(circle at 12% 8%, rgba(255, 42, 85, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(0, 212, 255, 0.42), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(29, 78, 216, 0.38), transparent 58%),
+        linear-gradient(180deg, #020309 0%, #071333 52%, #020309 100%);
     }
-    .grid-3d {
-      position: absolute; left: -50%; right: -50%; bottom: -34%; height: 76%;
-      transform: perspective(520px) rotateX(69deg);
+    .grid-plane {
+      position: absolute; left: -55%; right: -55%; bottom: -36%; height: 78%;
+      transform: perspective(500px) rotateX(70deg);
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.38) 1.5px, transparent 1.5px),
-        linear-gradient(to bottom, rgba(255, 42, 85, 0.3) 1.5px, transparent 1.5px);
-      background-size: 54px 54px;
-      animation: gridRun 3.2s linear infinite;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.98), transparent 85%);
+        linear-gradient(to right, rgba(0, 212, 255, 0.42) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(255, 42, 85, 0.34) 1.5px, transparent 1.5px);
+      background-size: 56px 56px;
+      animation: speedGrid 2.8s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.98), transparent 84%);
     }
-    @keyframes gridRun { from { background-position: 0 0; } to { background-position: 0 108px; } }
+    @keyframes speedGrid { from { background-position: 0 0; } to { background-position: 0 112px; } }
+
+    .flash-overlay {
+      position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .flash-overlay.blue { background: radial-gradient(circle, rgba(0,212,255,0.34), transparent 70%); opacity: 1; }
+    .flash-overlay.red { background: radial-gradient(circle, rgba(255,42,85,0.38), transparent 70%); opacity: 1; }
 
     .shell {
       width: 100%; max-width: 450px; min-height: 100dvh;
-      padding: calc(10px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom));
       display: flex; flex-direction: column; gap: 12px; align-items: center;
     }
 
     .topbar { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .topbar a, .topbar button {
-      background: linear-gradient(180deg, #233f7e, #091229);
-      border: 1.5px solid rgba(125, 211, 252, 0.65); border-radius: 16px;
+      background: linear-gradient(180deg, #24438a, #081229);
+      border: 1.5px solid rgba(0, 212, 255, 0.65); border-radius: 16px;
       padding: 10px 6px; color: #fff; text-decoration: none; font-family: inherit;
       font-size: 12px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 6px 0 #020510, 0 0 20px rgba(56, 189, 248, 0.25);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      box-shadow: 0 6px 0 #020510, 0 0 22px rgba(0, 212, 255, 0.28);
+      text-shadow: 0 2px 0 #050b1c;
     }
+    .topbar a:active, .topbar button:active { transform: translateY(3px); box-shadow: 0 3px 0 #020510; }
 
-    .panel-3d {
+    .panel {
       width: 100%;
-      background: linear-gradient(155deg, rgba(24, 45, 96, 0.96), rgba(6, 12, 28, 0.99));
-      border: 1.5px solid rgba(125, 211, 252, 0.65);
+      background: linear-gradient(155deg, rgba(24, 46, 102, 0.94), rgba(6, 12, 30, 0.98));
+      border: 1.5px solid rgba(0, 212, 255, 0.68);
       border-radius: 30px; padding: 22px 16px;
       box-shadow:
-        0 14px 0 #020510,
-        0 30px 70px rgba(0, 0, 0, 0.85),
-        0 0 42px rgba(37, 99, 235, 0.3),
-        inset 0 2px 0 rgba(255, 255, 255, 0.28);
-      animation: cardPop 0.28s ease;
+        0 14px 0 #02040d,
+        0 32px 72px rgba(0, 0, 0, 0.88),
+        0 0 46px rgba(0, 212, 255, 0.26),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3);
+      animation: enter3d 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
     }
-    @keyframes cardPop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes enter3d { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    .pill-gold {
+    .pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       font-size: 12px; font-weight: 900; color: #090d16;
-      background: linear-gradient(90deg, #fff099, #ffbe2e, #ff6b6b);
+      background: linear-gradient(90deg, #fff3a1, #ffd166, #ff6b6b);
       padding: 6px 16px; border-radius: 999px; margin-bottom: 10px;
-      box-shadow: 0 4px 0 #78350f, 0 0 24px rgba(255, 190, 46, 0.7);
+      box-shadow: 0 4px 0 #78350f, 0 0 24px rgba(255, 209, 102, 0.75);
     }
 
-    /* فونت برجسته و دارای عمق واقعی */
+    /* تایپوگرافی سه‌بعدی اکسترود شده */
     .title-3d {
       margin: 0 0 8px;
       font-family: "Lalezar", "Vazirmatn", sans-serif;
-      font-size: clamp(30px, 7.6vw, 42px); font-weight: 400; letter-spacing: 0.4px;
+      font-size: clamp(32px, 8vw, 46px); font-weight: 400; letter-spacing: 0.4px;
       color: #ffffff;
       text-shadow:
-        0 1px 0 #7dd3fc,
-        0 2px 0 #0284c7,
-        0 3px 0 #1e3a8a,
-        0 6px 0 #050b1c,
-        0 12px 24px rgba(56, 189, 248, 0.65);
+        0 1px 0 #bae6fd,
+        0 2px 0 #00d4ff,
+        0 3px 0 #0284c7,
+        0 4px 0 #1e3a8a,
+        0 7px 0 #050b1c,
+        0 14px 28px rgba(0, 212, 255, 0.72);
     }
 
-    .desc-3d {
+    .desc {
       margin: 0 auto; max-width: 700px; font-size: 14px; font-weight: 800; color: var(--muted);
-      line-height: 1.8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      line-height: 1.85; text-shadow: 0 2px 0 #050b1c;
     }
 
-    .sec-3d {
-      margin: 18px 0 10px; font-size: 15px; font-weight: 900; color: #ffe066;
-      text-shadow: 0 2px 0 #78350f, 0 0 16px rgba(255, 224, 102, 0.55);
+    .pool-badge {
+      display: inline-block; margin-top: 10px; font-size: 11.5px; font-weight: 900;
+      color: #7dd3fc; background: rgba(2, 132, 199, 0.25); border: 1px solid rgba(0,212,255,0.5);
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    .sec-title {
+      margin: 18px 0 10px; font-size: 15.5px; font-weight: 900; color: var(--gold);
+      text-shadow: 0 2px 0 #78350f, 0 0 18px rgba(255, 209, 102, 0.6);
     }
 
     .grid-pick { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .btn-choice {
-      background: linear-gradient(180deg, #1b316b, #0a142e);
-      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.48);
-      border-radius: 19px; padding: 14px 12px; font-family: inherit; cursor: pointer;
+    .choice {
+      background: linear-gradient(180deg, #1d3674, #09132e);
+      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.5);
+      border-radius: 20px; padding: 14px 12px; font-family: inherit; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      box-shadow: 0 7px 0 #020510, 0 14px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.2);
-      transition: transform 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease;
+      box-shadow: 0 7px 0 #020510, 0 14px 28px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
     }
-    .btn-choice:hover { transform: translateY(-3px); border-color: var(--blue); }
-    .btn-choice:active { transform: translateY(4px); box-shadow: 0 3px 0 #020510; }
-    .btn-choice strong { font-size: 15.5px; font-weight: 900; text-shadow: 0 2px 0 #050b1c; }
-    .btn-choice small { font-size: 12px; color: #cbd5e1; font-weight: 700; }
-    .btn-choice.active {
-      border-color: #bae6fd;
-      background: linear-gradient(180deg, #2563eb, #0369a1);
-      box-shadow: 0 7px 0 #082f49, 0 0 30px rgba(56, 189, 248, 0.8);
+    .choice:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .choice:active { transform: translateY(4px); box-shadow: 0 3px 0 #020510; }
+    .choice strong { font-size: 15.5px; font-weight: 900; text-shadow: 0 2px 0 #050b1c; }
+    .choice small { font-size: 12px; color: #dbeafe; font-weight: 700; }
+    .choice.active {
+      border-color: #e0f2fe;
+      background: linear-gradient(180deg, #2563eb, #0284c7);
+      box-shadow: 0 7px 0 #082f49, 0 0 32px rgba(0, 212, 255, 0.85);
     }
 
     .btn-go {
       width: 100%; border: none; border-radius: 20px; padding: 15px; margin-top: 16px;
-      font-family: "Lalezar", "Vazirmatn", sans-serif; font-size: 24px; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 45%, #ff2a55 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 9px 0 #070c1a, 0 0 36px rgba(56, 189, 248, 0.55);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
+      font-family: "Lalezar", "Vazirmatn", sans-serif; font-size: 25px; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb 0%, #00d4ff 48%, #ff2a55 100%);
+      border: 1.5px solid rgba(255,255,255,0.55);
+      box-shadow: 0 9px 0 #070c1a, 0 0 40px rgba(0, 212, 255, 0.6);
+      text-shadow: 0 2px 0 rgba(0,0,0,0.85);
     }
     .btn-go:active { transform: translateY(4px); box-shadow: 0 4px 0 #070c1a; }
 
@@ -141,22 +160,22 @@
       width: 100%; border-radius: 17px; padding: 12px; margin-top: 9px;
       font-family: inherit; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer;
       background: linear-gradient(180deg, #1e293b, #0b1326);
-      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      border: 1.5px solid rgba(148,163,184,0.55);
       box-shadow: 0 6px 0 #020510;
     }
 
     .hud { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    .hud-item {
-      background: linear-gradient(180deg, #1e3573, #070e22);
-      border: 1.5px solid rgba(125, 211, 252, 0.55); border-radius: 17px; padding: 9px 4px;
+    .hud-box {
+      background: linear-gradient(180deg, #1f397d, #070f24);
+      border: 1.5px solid rgba(0, 212, 255, 0.6); border-radius: 18px; padding: 9px 4px;
       box-shadow: 0 6px 0 #020510;
     }
-    .hud-item span { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
-    .hud-item strong { font-size: 18px; font-weight: 900; color: #ffe066; text-shadow: 0 2px 0 #78350f; }
+    .hud-box span { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+    .hud-box strong { font-size: 19px; font-weight: 900; color: var(--gold); text-shadow: 0 2px 0 #78350f; }
 
     .timer-track {
-      width: 100%; height: 12px; background: #020612; border-radius: 999px; overflow: hidden;
-      border: 1.5px solid rgba(125, 211, 252, 0.45); margin-bottom: 14px;
+      width: 100%; height: 13px; background: #020612; border-radius: 999px; overflow: hidden;
+      border: 1.5px solid rgba(0,212,255,0.5); margin-bottom: 14px;
     }
     .timer-fill {
       height: 100%; width: 100%;
@@ -164,83 +183,85 @@
       transition: width 0.14s linear;
     }
 
-    .q-tools { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .q-cat { font-size: 13px; font-weight: 900; color: #7dd3fc; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+    .tools-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .q-cat { font-size: 13px; font-weight: 900; color: #7dd3fc; text-shadow: 0 2px 0 #050b1c; }
     .tools-bar { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
     .tool-btn {
-      background: linear-gradient(180deg, #213c7d, #0d1836); color: #fff;
-      border: 1.5px solid rgba(255, 224, 102, 0.65); border-radius: 13px;
-      padding: 6px 11px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+      background: linear-gradient(180deg, #213d82, #0c1736); color: #fff;
+      border: 1.5px solid rgba(255,209,102,0.7); border-radius: 13px;
+      padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
       box-shadow: 0 4px 0 #020510;
     }
-    .tool-btn.armed { background: linear-gradient(180deg, #fbbf24, #b45309); color: #090d16; }
+    .tool-btn.armed { background: linear-gradient(180deg, #ffd166, #d97706); color: #090d16; }
     .tool-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .q-text {
-      margin: 0 0 16px; font-size: clamp(18px, 4.8vw, 23px); font-weight: 900; line-height: 1.8;
-      text-shadow: 0 2px 0 #050b1c, 0 6px 20px rgba(0, 0, 0, 0.85);
+      margin: 0 0 16px; font-size: clamp(18.5px, 4.9vw, 24px); font-weight: 900; line-height: 1.85;
+      text-shadow: 0 2px 0 #050b1c, 0 8px 22px rgba(0,0,0,0.88);
     }
 
-    .options-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    .options { display: grid; grid-template-columns: 1fr; gap: 11px; }
     .opt-btn {
-      background: linear-gradient(180deg, #192e64, #091229);
-      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.48);
-      border-radius: 19px; padding: 14px 12px; font-family: inherit;
-      font-size: 14.5px; font-weight: 800; line-height: 1.68; cursor: pointer;
-      box-shadow: 0 6px 0 #020510, 0 12px 24px rgba(0,0,0,0.5);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.75);
+      background: linear-gradient(180deg, #1b316b, #091229);
+      color: #fff; border: 1.5px solid rgba(148,163,184,0.5);
+      border-radius: 20px; padding: 14px 12px; font-family: inherit;
+      font-size: 15px; font-weight: 800; line-height: 1.7; cursor: pointer;
+      box-shadow: 0 6px 0 #020510, 0 12px 24px rgba(0,0,0,0.52);
+      text-shadow: 0 2px 0 #050b1c;
     }
     .opt-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue); }
     .opt-btn:disabled { cursor: default; }
-    .opt-btn.eliminated { opacity: 0.2; text-decoration: line-through; pointer-events: none; }
+    .opt-btn.eliminated { opacity: 0.18; text-decoration: line-through; pointer-events: none; }
 
-    /* آبی برای درست، قرمز برای انتخاب غلط */
+    /* آبی نئونی برای درست، قرمز آتشین برای غلط */
     .opt-btn.is-correct {
-      background: linear-gradient(180deg, #2563eb, #0284c7);
+      background: linear-gradient(180deg, #00a8ff, #1d4ed8);
       border-color: #e0f2fe; color: #fff;
-      box-shadow: 0 6px 0 #082f49, 0 0 36px rgba(56, 189, 248, 0.98);
-      transform: scale(1.02);
+      box-shadow: 0 6px 0 #082f49, 0 0 40px rgba(0, 212, 255, 0.98);
+      transform: scale(1.025);
     }
     .opt-btn.is-wrong {
       background: linear-gradient(180deg, #ff2a55, #991b1b);
       border-color: #ffe4e6; color: #fff;
-      box-shadow: 0 6px 0 #450a0a, 0 0 36px rgba(255, 42, 85, 0.98);
+      box-shadow: 0 6px 0 #450a0a, 0 0 40px rgba(255, 42, 85, 0.98);
       animation: shakeOpt 0.3s ease;
     }
-    @keyframes shakeOpt { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+    @keyframes shakeOpt { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-7px);} 75%{transform:translateX(7px);} }
 
     .review-list { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
     .review-card {
-      background: linear-gradient(180deg, #160c22, #060b18);
-      border: 1.5px solid rgba(255, 42, 85, 0.72); border-radius: 19px; padding: 14px;
-      font-size: 13px; line-height: 1.75; box-shadow: 0 6px 0 #020510;
+      background: linear-gradient(180deg, #170d26, #060b18);
+      border: 1.5px solid rgba(255,42,85,0.75); border-radius: 20px; padding: 14px;
+      font-size: 13.5px; line-height: 1.75; box-shadow: 0 6px 0 #020510;
     }
-    .review-card h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 900; }
+    .review-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
     .rev-wrong { color: #fda4af; font-weight: 900; }
     .rev-right { color: #7dd3fc; font-weight: 900; }
     .rev-why { color: #e2e8f0; margin-top: 6px; font-size: 12.5px; }
 
     .rank-banner {
       margin-top: 12px; padding: 13px; border-radius: 16px;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(255, 42, 85, 0.4));
-      border: 1.5px solid #bae6fd; font-size: 15.5px; font-weight: 900;
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.4);
+      background: linear-gradient(90deg, rgba(37,99,235,0.55), rgba(255,42,85,0.45));
+      border: 1.5px solid #e0f2fe; font-size: 16px; font-weight: 900;
+      box-shadow: 0 0 28px rgba(0,212,255,0.45);
     }
-    .sync-msg { margin-top: 8px; font-size: 12.5px; font-weight: 900; color: #ffe066; }
+    .sync-msg { margin-top: 8px; font-size: 12.5px; font-weight: 900; color: var(--gold); }
     .hidden { display: none !important; }
 
     @media (min-width: 900px) {
       .shell { max-width: 1140px; padding: 22px 32px 48px; gap: 16px; }
       .grid-pick.cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-pick.levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-      .panel-3d { padding: 30px 28px; }
-      .hud-item strong { font-size: 22px; }
+      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .panel { padding: 30px 28px; }
+      .hud-box strong { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="stage-bg"><div class="grid-3d"></div></div>
+  <div class="bg-3d"><div class="grid-plane"></div></div>
+  <canvas id="fxCanvas"></canvas>
+  <div class="flash-overlay" id="flashOverlay"></div>
 
   <div class="shell">
     <div class="topbar">
@@ -249,25 +270,26 @@
       <button id="soundToggle">🔊 صدا روشن</button>
     </div>
 
-    <div class="panel-3d" id="startView">
-      <div class="pill-gold">🔥 بانک پویای ضدتکرار • فیدبک آبی/قرمز • سه‌بعدی</div>
+    <div class="panel" id="startView">
+      <div class="pill">🔥 نسخهٔ v5 • بانک عظیم ضدتکرار • هایپر سه‌بعدی</div>
       <h1 class="title-3d">کوییز تخصصی موتورسواری</h1>
-      <p class="desc-3d">پاسخ درست با <strong>آبی نئونی</strong> و انتخاب غلط با <strong>قرمز</strong> بلافاصله مشخص می‌شود؛ در پایان هم لیست مرور غلط‌ها همراه با توضیح فنی می‌آید.</p>
+      <p class="desc">پاسخ درست با <strong>آبی نئونی</strong> و انتخاب غلط با <strong>قرمز آتشین</strong> بلافاصله مشخص می‌شود؛ در پایان هم لیست مرور غلط‌ها همراه با توضیح فنی می‌آید.</p>
+      <div class="pool-badge" id="poolBadge">در حال آماده‌سازی استخر سوالات...</div>
 
-      <div class="sec-3d">۱. انتخاب دسته‌بندی</div>
+      <div class="sec-title">۱. انتخاب دسته‌بندی</div>
       <div class="grid-pick cats" id="catPicker">
-        <button class="btn-choice active" data-cat="general"><strong>🏍️ اطلاعات عمومی موتور</strong><small>مفاهیم و قوانین</small></button>
-        <button class="btn-choice" data-cat="trivia"><strong>⚡ دانستنی‌های جالب</strong><small>حقایق و تاریخچه</small></button>
-        <button class="btn-choice" data-cat="parts"><strong>🛠️ بدنه و قطعات موتور</strong><small>ایمنی، ترمز و زنجیر</small></button>
-        <button class="btn-choice" data-cat="safety"><strong>🪖 ایمنی و تجهیزات</strong><small>کلاه و استانداردها</small></button>
-        <button class="btn-choice" data-cat="mixed" style="grid-column:1/-1;"><strong>🔥 ترکیبی (آزمون جامع)</strong><small>میکس همه‌جانبه از همه دسته‌ها</small></button>
+        <button class="choice active" data-cat="general"><strong>🏍️ اطلاعات عمومی موتور</strong><small>مفاهیم و قوانین</small></button>
+        <button class="choice" data-cat="trivia"><strong>⚡ دانستنی‌های جالب</strong><small>حقایق و تاریخچه</small></button>
+        <button class="choice" data-cat="parts"><strong>🛠️ بدنه و قطعات موتور</strong><small>ایمنی، ترمز و زنجیر</small></button>
+        <button class="choice" data-cat="safety"><strong>🪖 ایمنی و تجهیزات</strong><small>کلاه و استانداردها</small></button>
+        <button class="choice" data-cat="mixed" style="grid-column:1/-1;"><strong>🔥 ترکیبی (آزمون جامع)</strong><small>میکس همه‌جانبه از کل بانک</small></button>
       </div>
 
-      <div class="sec-3d">۲. انتخاب سطح سختی</div>
+      <div class="sec-title">۲. انتخاب سطح سختی</div>
       <div class="grid-pick levels" id="levelPicker">
-        <button class="btn-choice active" data-level="easy"><strong>آسان • ×۱</strong><small>۱۵ ثانیه</small></button>
-        <button class="btn-choice" data-level="medium"><strong>متوسط • ×۱.۵</strong><small>۱۲ ثانیه</small></button>
-        <button class="btn-choice" data-level="hard"><strong>سخت • ×۲</strong><small>۹ ثانیه</small></button>
+        <button class="choice active" data-level="easy"><strong>آسان • ×۱</strong><small>۱۵ ثانیه</small></button>
+        <button class="choice" data-level="medium"><strong>متوسط • ×۱.۵</strong><small>۱۲ ثانیه</small></button>
+        <button class="choice" data-level="hard"><strong>سخت • ×۲</strong><small>۹ ثانیه</small></button>
       </div>
 
       <button class="btn-go" id="startBtn">🚀 شروع مسابقه کوییز</button>
@@ -275,15 +297,15 @@
 
     <div id="quizView" class="hidden" style="width:100%;display:flex;flex-direction:column;gap:12px;">
       <div class="hud">
-        <div class="hud-item"><span>سوال</span><strong id="progVal">1/6</strong></div>
-        <div class="hud-item"><span>زمان</span><strong id="timeVal">15s</strong></div>
-        <div class="hud-item"><span>استریک</span><strong id="streakVal">0</strong></div>
-        <div class="hud-item"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
+        <div class="hud-box"><span>سوال</span><strong id="progVal">1/6</strong></div>
+        <div class="hud-box"><span>زمان</span><strong id="timeVal">15s</strong></div>
+        <div class="hud-box"><span>استریک</span><strong id="streakVal">0</strong></div>
+        <div class="hud-box"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
       </div>
 
-      <div class="panel-3d">
+      <div class="panel">
         <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
-        <div class="q-tools">
+        <div class="tools-wrap">
           <div class="q-cat" id="catBadge">دسته</div>
           <div class="tools-bar">
             <button class="tool-btn" id="fiftyBtn">⛽ ۵۰/۵۰</button>
@@ -292,19 +314,19 @@
           </div>
         </div>
         <h2 class="q-text" id="qText">—</h2>
-        <div class="options-grid" id="optionsBox"></div>
+        <div class="options" id="optionsBox"></div>
       </div>
     </div>
 
-    <div class="panel-3d hidden" id="resultView">
-      <div class="pill-gold">🏁 کارنامه نهایی</div>
+    <div class="panel hidden" id="resultView">
+      <div class="pill">🏁 کارنامه نهایی</div>
       <h1 class="title-3d">نتیجهٔ کوییز</h1>
-      <p class="desc-3d" id="resSummary">—</p>
+      <p class="desc" id="resSummary">—</p>
       <div class="rank-banner" id="rankBox">—</div>
       <div class="sync-msg" id="syncBadge"></div>
 
       <div id="reviewContainer">
-        <h3 class="sec-3d" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده</h3>
+        <h3 class="sec-title" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده</h3>
         <div class="review-list" id="reviewList"></div>
       </div>
 
@@ -317,9 +339,36 @@
   <script src="./config.js"></script>
   <script src="./quiz-engine.js"></script>
   <script>
+    // پارتیکل نئونی سبک بدون لگ
+    (function initParticles() {
+      const c = document.getElementById("fxCanvas"), ctx = c.getContext("2d");
+      let w, h, pts = [];
+      function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+      resize(); window.addEventListener("resize", resize);
+      for (let i = 0; i < 28; i++) {
+        pts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 1.5 + Math.random() * 2.5,
+          vx: (Math.random() - 0.5) * 0.45, vy: -0.25 - Math.random() * 0.6,
+          col: i % 2 === 0 ? "rgba(0,212,255,0.55)" : "rgba(255,42,85,0.5)"
+        });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        pts.forEach((p) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+          ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
     const hub = window.VirazhinoHub, engine = window.VirazhinoQuizEngine;
     const LEVEL_CFG = { easy:{time:15,mult:1,label:"آسان"}, medium:{time:12,mult:1.5,label:"متوسط"}, hard:{time:9,mult:2,label:"سخت"} };
-    const fallbackBank = { categories:{ general:{label:"اطلاعات عمومی موتور"}, trivia:{label:"دانستنی‌های جالب"}, parts:{label:"بدنه و قطعات موتور"}, safety:{label:"ایمنی و تجهیزات"} }, items:[] };
+    const defaultCats = { general:{label:"اطلاعات عمومی موتور"}, trivia:{label:"دانستنی‌های جالب"}, parts:{label:"بدنه و قطعات موتور"}, safety:{label:"ایمنی و تجهیزات"} };
 
     let feedData = null, selectedCat = "general", selectedLevel = "easy", soundOn = true, audioCtx = null;
     let questions = [], idx = 0, score = 0, streak = 0, correctCount = 0, mistakes = [];
@@ -328,7 +377,12 @@
 
     const startView = document.getElementById("startView"), quizView = document.getElementById("quizView"), resultView = document.getElementById("resultView");
     const fiftyBtn = document.getElementById("fiftyBtn"), freezeBtn = document.getElementById("freezeBtn"), doubleBtn = document.getElementById("doubleBtn");
-    engine.loadFeed(fallbackBank).then((d) => { feedData = d; });
+    const flashEl = document.getElementById("flashOverlay");
+
+    engine.loadFeed(defaultCats).then((d) => {
+      feedData = d;
+      document.getElementById("poolBadge").textContent = `استخر فعال ضدتکرار: ${d.items.length} سوال آماده`;
+    });
 
     function tone(freq, dur = 0.09) {
       if (!soundOn) return;
@@ -340,25 +394,34 @@
       } catch (_) {}
     }
 
+    function flashScreen(color) {
+      flashEl.className = `flash-overlay ${color}`;
+      setTimeout(() => { flashEl.className = "flash-overlay"; }, 280);
+    }
+
     document.getElementById("soundToggle").addEventListener("click", (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
+      soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
     });
 
-    document.querySelectorAll("#catPicker .btn-choice").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#catPicker .choice").forEach((b) => b.addEventListener("click", () => {
       selectedCat = b.dataset.cat;
-      document.querySelectorAll("#catPicker .btn-choice").forEach((x) => x.classList.toggle("active", x===b));
+      document.querySelectorAll("#catPicker .choice").forEach((x) => x.classList.toggle("active", x===b));
     }));
-    document.querySelectorAll("#levelPicker .btn-choice").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#levelPicker .choice").forEach((b) => b.addEventListener("click", () => {
       selectedLevel = b.dataset.level;
-      document.querySelectorAll("#levelPicker .btn-choice").forEach((x) => x.classList.toggle("active", x===b));
+      document.querySelectorAll("#levelPicker .choice").forEach((x) => x.classList.toggle("active", x===b));
     }));
 
     async function startQuiz(wrongItems = null) {
       clearInterval(timerId); clearTimeout(advanceTimer);
-      if (!feedData) feedData = await engine.loadFeed(fallbackBank);
+      if (!feedData) feedData = await engine.loadFeed(defaultCats);
       practiceMode = Array.isArray(wrongItems) && wrongItems.length > 0;
-      questions = practiceMode ? wrongItems.map((m) => m.raw) : engine.pickNonRepeatingQuestions({ feed:feedData, category:selectedCat, level:selectedLevel, count:6 });
+      if (practiceMode) {
+        questions = wrongItems.map((m) => m.raw);
+      } else {
+        const res = engine.pickQuestions({ feed:feedData, category:selectedCat, level:selectedLevel, count:6 });
+        questions = res.items;
+      }
       idx = 0; score = 0; streak = 0; correctCount = 0; mistakes = [];
       fiftyUsed = false; freezeUsed = false; doubleUsed = false; doubleArmed = false; locked = false;
       fiftyBtn.disabled = freezeBtn.disabled = doubleBtn.disabled = practiceMode;
@@ -417,13 +480,13 @@
       if (choiceIdx >= 0 && choiceIdx !== q.answer && btns[choiceIdx]) btns[choiceIdx].classList.add("is-wrong");
 
       if (choiceIdx === q.answer) {
-        correctCount++; streak++; tone(880, 0.1);
+        correctCount++; streak++; tone(880, 0.1); flashScreen("blue");
         if (!practiceMode) {
           const sm = streak >= 3 ? 1.25 : 1, lp = fiftyUsed ? 0.85 : 1, rm = doubleArmed ? 2 : 1;
           score += Math.round((20 + Math.round(timeLeft*2)) * cfg.mult * sm * lp * rm);
         }
       } else {
-        streak = 0; tone(210, 0.18);
+        streak = 0; tone(210, 0.18); flashScreen("red");
         if (!practiceMode && doubleArmed) score = Math.max(0, score - 25);
         mistakes.push({ raw:q, q:q.q, userAns:choiceIdx===-1?"زمان تمام شد":q.options[choiceIdx], rightAns:q.options[q.answer], why:q.why });
       }
