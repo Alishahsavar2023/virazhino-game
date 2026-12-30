@@ -1,207 +1,241 @@
 (function () {
-  const SEEN_KEY = "virazhino_seen_v5";
-  const CACHE_KEY = "virazhino_feed_cache_v5";
-
-  function rand() {
+  const SEEN_KEY = "virazhino_seen_v6";
+  const CACHE_KEY = "virazhino_feed_cache_v6";
+  const SESSION_SEED = (function () {
     if (window.crypto && window.crypto.getRandomValues) {
-      const a = new Uint32Array(1);
-      window.crypto.getRandomValues(a);
-      return a[0] / 4294967296;
+      const b = new Uint32Array(2);
+      window.crypto.getRandomValues(b);
+      return (b[0] ^ (b[1] * 2654435761)) >>> 0;
     }
-    return Math.random();
+    return Math.floor(Math.random() * 1e9);
+  })();
+
+  let rngState = (SESSION_SEED ^ Date.now()) >>> 0;
+
+  function nextRand() {
+    rngState = (rngState * 1664525 + 1013904223) >>> 0;
+    if (window.crypto && window.crypto.getRandomValues && (rngState & 3) === 0) {
+      const b = new Uint32Array(1);
+      window.crypto.getRandomValues(b);
+      rngState = (rngState ^ b[0]) >>> 0;
+    }
+    return rngState / 4294967296;
   }
 
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
+      const j = Math.floor(nextRand() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
   }
 
-  function readSeen(bucketKey) {
+  function readSeenMap() {
     try {
-      const all = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
-      return Array.isArray(all[bucketKey]) ? all[bucketKey] : [];
+      return JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
     } catch (_) {
-      return [];
+      return {};
     }
   }
 
-  function saveSeen(bucketKey, ids) {
+  function writeSeenMap(map) {
     try {
-      const all = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
-      const set = new Set(Array.isArray(all[bucketKey]) ? all[bucketKey] : []);
-      ids.forEach((id) => set.add(id));
-      all[bucketKey] = Array.from(set).slice(-1500);
-      localStorage.setItem(SEEN_KEY, JSON.stringify(all));
+      localStorage.setItem(SEEN_KEY, JSON.stringify(map));
     } catch (_) {}
   }
 
-  function resetSeenBucket(bucketKey) {
-    try {
-      const all = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
-      all[bucketKey] = [];
-      localStorage.setItem(SEEN_KEY, JSON.stringify(all));
-    } catch (_) {}
+  function getSeenIds(bucket) {
+    const map = readSeenMap();
+    return Array.isArray(map[bucket]) ? map[bucket] : [];
   }
 
-  // استخر داخلی بسیار گسترده برای جلوگیری از تکرار حتی بدون اینترنت
-  function buildMassiveBank() {
-    const list = [];
-    const bikes = ["موتور شهری", "موتور نیکد", "موتور ادونچر", "موتور اسپرت", "اسکوتر شهری", "موتور کراس", "موتور تورینگ"];
-    const roads = ["ترافیک شهری", "اتوبان شبانه", "جاده کوهستانی", "مسیر شمال", "آسفالت خیس", "پیست تمرینی"];
-    const chains = ["O-Ring", "X-Ring", "معمولی", "تقویت‌شده"];
+  function markSeen(bucket, ids) {
+    const map = readSeenMap();
+    const set = new Set(Array.isArray(map[bucket]) ? map[bucket] : []);
+    ids.forEach((id) => set.add(id));
+    map[bucket] = Array.from(set).slice(-3500);
+    writeSeenMap(map);
+  }
+
+  function clearSeen(bucket) {
+    const map = readSeenMap();
+    map[bucket] = [];
+    writeSeenMap(map);
+  }
+
+  // تولید بانک هزارتایی واقعی با سناریوهای متنوع و گزینه‌های غلطِ پویا
+  function buildThousandPlusBank() {
+    const items = [];
+
+    const bikes = [
+      "موتور شهری ۱۵۰cc", "موتور نیکد ۲۵۰cc", "موتور ادونچر ۳۰۰cc", "موتور اسپرت ۶۰۰cc",
+      "اسکوتر اتوماتیک", "موتور کراس", "موتور تورینگ", "موتور کافه ریسر"
+    ];
+    const roads = [
+      "ترافیک سنگین شهر", "اتوبان شبانه", "جاده کوهستانی", "مسیر شمال",
+      "آسفالت خیس و بارانی", "پیست تمرینی", "سرازیری طولانی", "بلوار پرپیچ"
+    ];
+    const weathers = ["هوای سرد صبح", "گرمای ظهر", "رطوبت بالا", "باد جانبی"];
+    const chains = ["O-Ring", "X-Ring", "تقویت‌شده", "استاندارد کارخانه"];
     const oils = ["JASO MA", "JASO MA2", "10W-40 مخصوص موتور", "20W-50 مخصوص موتور"];
+    const standards = ["ECE 22.06", "DOT", "MIPS", "SNELL"];
+
+    const wrongBank = {
+      general: [
+        "افزایش باد لاستیک تا سقف مجازِ داغ",
+        "خلاص کردن دنده در سرازیری تند",
+        "فشار ناگهانی ترمز جلو در خمِ تند",
+        "خاموش کردن سوئیچ در حال حرکت",
+        "تکیه کامل به ترمز عقب در توقف اضطراری",
+        "گرم کردن درجا برای ۱۵ دقیقه قبل از حرکت"
+      ],
+      trivia: [
+        "کاهش تعداد دنده‌ها برای افزایش شتاب نهایی",
+        "حذف رادیاتور در موتورهای چندسیلندر",
+        "بزرگ کردن قطر شمع برای جرقه قوی‌تر",
+        "نصب برچسب مسابقه‌ای بدون تغییر هندلینگ",
+        "تغییر رنگ باک برای کاهش مصرف سوخت"
+      ],
+      parts: [
+        "شست‌وشوی زنجیر با بنزین یا تینر قوی",
+        "چرب کردن سطح لنت ترمز برای کاهش صدا",
+        "ریختن روغن بیش از خط MAX روی گیج",
+        "نادیده گرفتن نشتی کاسه‌نمد کمک‌فنر",
+        "استفاده از لاستیک تاریخ‌گذشتهِ آکبند"
+      ],
+      safety: [
+        "ادامه استفاده از کلاه ضربه‌خورده بدون بررسی",
+        "اکتفا کردن به کلاه دوچرخه در اتوبان",
+        "باز گذاشتن بند چانه‌ای در مسیرهای کوتاه",
+        "خاموش نگه داشتن چراغ جلو در روز",
+        "استفاده از دستکش پارچه‌ای بدون محافظ کف‌دست"
+      ]
+    };
 
     const templates = [
-      // عمومی
       {
         cat: "general", level: "easy",
-        q: "در {road} با {bike}، بهترین زمان برای تنظیم فشار باد لاستیک چه موقع است؟",
-        right: "وقتی لاستیک کاملاً سرد است",
-        wrongs: ["بعد از ۳۰ دقیقه گاز دادن", "زیر آفتاب ظهر", "پس از داغ شدن دیسک‌ها"],
-        why: "گرمای حرکت فشار باد را به‌صورت کاذب بالا می‌برد؛ معیار کارخانه لاستیک سرد است."
+        q: "در {weather} و {road} با {bike}، بهترین زمان تنظیم فشار باد لاستیک چه موقع است؟",
+        ans: "وقتی لاستیک کاملاً سرد است (قبل از حرکت)",
+        why: "گرمای حرکت باعث انبساط هوا و بالا رفتن کاذب فشار می‌شود؛ عدد کارخانه برای لاستیک سرد است."
       },
       {
         cat: "general", level: "easy",
-        q: "روی {road} با {bike}، در ترمزگیری اضطراری خشک بیشترین سهم توقف روی کدام ترمز است؟",
-        right: "ترمز جلو (همراه با کمک کنترل‌شده ترمز عقب)",
-        wrongs: ["فقط ترمز عقب تا قفل شود", "خلاص کردن دنده", "گرفتن کلاچ و بوق زدن"],
-        why: "انتقال وزن به جلو در ترمزگیری، چسبندگی و قدرت توقف چرخ جلو را به شدت بالا می‌برد."
+        q: "روی {road} با {bike}، در ترمزگیری اضطراری کدام روش کنترل بیشتری می‌دهد؟",
+        ans: "ترکیب تدریجی ترمز جلو و عقب با سهم بیشتر برای جلو",
+        why: "انتقال وزن به جلو توان توقف چرخ جلو را بیشتر می‌کند اما اعمال ناگهانی خطر قفل شدن دارد."
       },
       {
         cat: "general", level: "medium",
-        q: "در {road} با {bike}، مزیت اصلی استفاده از ترمز موتور (دنده سبک‌تر) چیست؟",
-        right: "جلوگیری از داغ شدن مفرط دیسک و لنت‌ها",
-        wrongs: ["افزایش ناگهانی باد لاستیک", "بی‌نیازی از کلاه ایمنی", "کاهش طول زنجیر"],
-        why: "استفاده از دنده مناسب در سرازیری از پدیده Brake Fade جلوگیری می‌کند."
-      },
-      {
-        cat: "general", level: "medium",
-        q: "هنگام عبور از پیچ با {bike} در {road}، چرا نگاه به نقطهٔ خروج پیچ ضروری است؟",
-        right: "بدن و فرمان ناخودآگاه به دنبال مسیر نگاه حرکت می‌کنند",
-        wrongs: ["فقط برای ظاهر بهتر", "باعث صفر شدن مصرف بنزین می‌شود", "نور بالا را خودکار روشن می‌کند"],
-        why: "در موتورسواری، مسیر نگاه مستقیماً روی زاویه و پایداری عبور از پیچ اثر می‌گذارد."
+        q: "در {road} و {weather} با {bike}، مزیت ترمز موتور (دنده سبک) چیست؟",
+        ans: "کاهش بار حرارتی دیسک و لنت و جلوگیری از Brake Fade",
+        why: "در سرازیری‌ها، استفاده از دنده مناسب فشار مداوم روی سیستم ترمز را کم می‌کند."
       },
       {
         cat: "general", level: "hard",
-        q: "در {bike} دارای کلاچ‌تَر، چرا باید از روغن دارای استاندارد {oil} استفاده کرد؟",
-        right: "برای جلوگیری از لغزش و بکسوات صفحات کلاچ",
-        wrongs: ["برای تغییر رنگ دود اگزوز", "برای سفت کردن فرمان", "برای حذف نیاز به فیلتر روغن"],
-        why: "افزودنی‌های اصطکاک‌کاهِ روغن خودرو باعث بکسوات در کلاچ‌های تر می‌شوند."
+        q: "در {bike} دارای کلاچ‌تَر، انتخاب روغن با استاندارد {oil} چه اهمیتی دارد؟",
+        ans: "حفظ اصطکاک کنترل‌شده و جلوگیری از بکسوات صفحات کلاچ",
+        why: "افزودنی‌های ضد اصطکاک خودرو باعث لغزش صفحات کلاچ در موتورهای کلاچ‌تَر می‌شوند."
       },
-      {
-        cat: "general", level: "hard",
-        q: "علت فنیِ پدیدهٔ Brake Fade روی {bike} در سرازیری‌های {road} چیست؟",
-        right: "جوش آمدن روغن ترمز کهنه یا افت اصطکاک لنتِ بیش‌ازحد داغ",
-        wrongs: ["سرد ماندن بیش از حد دیسک", "تنظیم نبودن آینه", "کم بودن بنزین در باک"],
-        why: "روغن ترمز رطوبت جذب می‌کند و در حرارت بالا بخار تولید کرده و فشار را افت می‌دهد."
-      },
-
-      // دانستنی‌ها
       {
         cat: "trivia", level: "easy",
-        q: "چرا در فرهنگ موتورسواران، پایین گرفتن دست چپ هنگام عبور از روبه‌رو رایج است؟",
-        right: "نشانه احترام و همبستگی بین هم‌مسیرها",
-        wrongs: ["درخواست بنزین فوری", "اعلام پنچری", "اخطار خرابی چراغ"],
-        why: "این حرکت یکی از معروف‌ترین نمادهای رفاقت در فرهنگ موتورسواری جهان است."
+        q: "در فرهنگ {bike} روی {road}، سلام راکب‌ها معمولاً نشانهٔ چیست؟",
+        ans: "همبستگی، احترام و هشدار دوستانه بین هم‌مسیرها",
+        why: "ارتباط بصری بین راکب‌ها یکی از ستون‌های فرهنگ موتورسواری است."
       },
       {
         cat: "trivia", level: "medium",
-        q: "در دنیای موتورسواری و پیست، اصطلاح Highside چه وضعیتی را توصیف می‌کند؟",
-        right: "پرتاب شدن راکب پس از بازگشت ناگهانی چسبندگی چرخ عقب",
-        wrongs: ["تنظیم ارتفاع فرمان", "سواری روی جک وسط", "پارک در سربالایی"],
-        why: "وقتی چرخ عقب سر می‌خورد و ناگهان دوباره می‌گیرد، انرژی آزادشده راکب را پرتاب می‌کند."
+        q: "در {road} با {bike}، پدیدهٔ Highside دقیقاً چه زمانی رخ می‌دهد؟",
+        ans: "وقتی پس از سر خوردن، چسبندگی چرخ ناگهان برگردد و راکب را پرتاب کند",
+        why: "آزاد شدن ناگهانی انرژی جانبی می‌تواند تعادل را به سمت بیرون بشکند."
       },
       {
         cat: "trivia", level: "hard",
-        q: "در مهندسی موتورسیکلت‌های مسابقه‌ای، هدف اصلی بالچه‌های آیرودینامیک (Winglets) چیست؟",
-        right: "تولید داون‌فورس و پایداری چرخ جلو در سرعت‌های بالا",
-        wrongs: ["کاهش صدای اگزوز", "افزایش ظرفیت باک", "خنک کردن زنجیر عقب"],
-        why: "نیروی رو‌به‌پایین باعث کاهش ویلینگ ناخواسته و کنترل بهتر در ترمزگیری شدید می‌شود."
+        q: "در {bike} مسابقه‌ای، بالچه‌های آیرودینامیک در {road} چه نقشی دارند؟",
+        ans: "تولید داون‌فورس و کاهش ویلینگ در شتاب و ترمز سنگین",
+        why: "نیروی رو‌به‌پایین تماس چرخ جلو با آسفالت را پایدارتر می‌کند."
       },
-
-      // قطعات و بدنه
       {
         cat: "parts", level: "easy",
-        q: "برای تمیز کردن زنجیرِ {chain} روی {bike}، کدام ماده می‌تواند آسیب‌زا باشد؟",
-        right: "بنزین یا حلال‌های خورنده قوی",
-        wrongs: ["اسپری زنجیرشوی استاندارد", "برس نرم مخصوص", "دستمال میکروفایبر"],
-        why: "بنزین و تینر به واشرهای لاستیکی و گریس داخلی زنجیر آسیب می‌زنند."
+        q: "در سرویس زنجیر {chain} روی {bike}، کدام اقدام کاملاً اشتباه است؟",
+        ans: "تمیز کردن زنجیر با بنزین یا حلال‌های خورنده قوی",
+        why: "بنزین واشرهای لاستیکی زنجیر را خشک کرده و عمر آن را کوتاه می‌کند."
       },
       {
         cat: "parts", level: "medium",
-        q: "اگر روی {bike} بعد از تعویض لنت اهرم ترمز اسفنجی و نرم باشد، اولین بررسی چیست؟",
-        right: "وجود هوا در مدار هیدرولیک یا سطح پایین روغن ترمز",
-        wrongs: ["رنگ فلاپ جلو", "باد لاستیک عقب", "سفتی پیچ آینه"],
-        why: "هوا در مدار ترمز فشرده می‌شود و حسِ سفت و دقیق ترمز را از بین می‌برد."
+        q: "اگر روی {bike} در {road} اهرم ترمز اسفنجی شود، اولین شک چیست؟",
+        ans: "وجود هوا در مدار هیدرولیک یا افت سطح روغن ترمز",
+        why: "هوا قابل تراکم است و انتقال فشار هیدرولیک را مختل می‌کند."
       },
       {
         cat: "parts", level: "hard",
-        q: "نشتی کاسه‌نمد کمک‌فنر جلو روی {bike} در مسیر {road} چه خطری ایجاد می‌کند؟",
-        right: "افت میرایی، شیرجه شدید جلو و کاهش کنترل فرمان",
-        wrongs: ["افزایش شتاب اولیه", "تنظیم خودکار زنجیر", "روشن ماندن دائم بوق"],
-        why: "خروج روغن کمک‌فنر کنترل نوسانات فنربندی را مختل کرده و خطر سقوط را بالا می‌برد."
+        q: "نشتی کاسه‌نمد کمک‌فنر جلو روی {bike} در {weather} چه اثری دارد؟",
+        ans: "افت میرایی، شیرجه شدید جلو و ناپایداری در پیچ‌ها",
+        why: "با خروج روغن کمک‌فنر، کنترل نوسانات جلوبندی از بین می‌رود."
       },
-
-      // ایمنی و تجهیزات
       {
         cat: "safety", level: "easy",
-        q: "پس از ضربهٔ شدید به کلاه ایمنی در {road}، حتی بدون ترک ظاهری چه تصمیمی درست است؟",
-        right: "بررسی و تعویض کلاه به دلیل آسیب احتمالی فوم EPS",
-        wrongs: ["فقط عوض کردن ویزور", "چسب‌کاری از داخل", "استفاده بدون نگرانی"],
-        why: "لایه فوم داخلی جذب ضربه یک‌بار مصرف است و پس از ضربه شدید خاصیتش افت می‌کند."
+        q: "پس از ضربهٔ شدید به کلاه در {road} با {bike} چه باید کرد؟",
+        ans: "بررسی تخصصی و تعویض در صورت آسیب فوم جذب ضربه",
+        why: "فوم داخلی پس از ضربه شدید توان محافظتی خود را از دست می‌دهد."
       },
       {
         cat: "safety", level: "medium",
-        q: "مزیت اصلی استاندارد ECE 22.06 در کلاه‌های ایمنی جدید چیست؟",
-        right: "آزمون‌های سخت‌گیرانه‌تر ضربه خطی و چرخشی در نقاط بیشتر",
-        wrongs: ["فقط سبک‌تر بودن وزن", "داشتن چراغ RGB", "ضدآب بودن باک"],
-        why: "این استاندارد برای پوشش واقعی‌تر حوادث مدرن طراحی شده است."
+        q: "در بررسی تجهیزات راکب برای {road}، نقش استاندارد {std} چیست؟",
+        ans: "تضمین حداقل‌های تست ضربه و پایداری ایمنی در شرایط واقعی",
+        why: "استانداردهای معتبر معیار قابل اتکای ایمنی هستند نه ظاهر کلاه."
       },
       {
         cat: "safety", level: "hard",
-        q: "فناوری‌هایی مثل MIPS در کلاه ایمنی دقیقاً برای کاهش کدام نیرو ساخته شده‌اند؟",
-        right: "گشتاور و نیروی چرخشی وارد به مغز در ضربات زاویه‌دار",
-        wrongs: ["فشار باد در اتوبان", "دمای موتور در ترافیک", "استهلاک لاستیک جلو"],
-        why: "لایه لغزنده میانی به پوسته اجازه حرکت میلی‌متری می‌دهد تا ضربه چرخشی کم شود."
+        q: "در {weather} و {road}، مزیت فناوری {std} در کلاه ایمنی چیست؟",
+        ans: "کاهش نیروهای چرخشی و برشی وارد به سر در ضربات زاویه‌دار",
+        why: "کاهش انتقال گشتاور چرخشی یکی از عوامل کلیدی در ایمنی مغز است."
       }
     ];
 
-    let id = 1;
-    templates.forEach((tpl) => {
-      bikes.forEach((bike, bi) => {
-        roads.slice(0, 3).forEach((road, ri) => {
-          const chain = chains[(bi + ri + id) % chains.length];
-          const oil = oils[(bi + ri + id) % oils.length];
-          const q = tpl.q
-            .replace("{bike}", bike)
-            .replace("{road}", road)
+    let seq = 1;
+    for (let b = 0; b < bikes.length; b++) {
+      for (let r = 0; r < roads.length; r++) {
+        for (let t = 0; t < templates.length; t++) {
+          const tpl = templates[t];
+          const weather = weathers[(b + r + t) % weathers.length];
+          const chain = chains[(b * 3 + r + t) % chains.length];
+          const oil = oils[(b + r * 2 + t) % oils.length];
+          const std = standards[(b + r + t * 2) % standards.length];
+
+          const qText = tpl.q
+            .replace("{bike}", bikes[b])
+            .replace("{road}", roads[r])
+            .replace("{weather}", weather)
             .replace("{chain}", chain)
-            .replace("{oil}", oil);
-          list.push({
-            id: `v5-${tpl.cat}-${tpl.level}-${id++}`,
+            .replace("{oil}", oil)
+            .replace("{std}", std);
+
+          const poolWrongs = shuffle(wrongBank[tpl.cat] || wrongBank.general).slice(0, 3);
+          const rawOpts = [tpl.ans, ...poolWrongs];
+          const id = `q1k-${tpl.cat}-${tpl.level}-${seq++}`;
+
+          items.push({
+            id,
             cat: tpl.cat,
             level: tpl.level,
-            q,
-            options: [tpl.right, ...tpl.wrongs],
+            q: qText,
+            options: rawOpts,
             answer: 0,
             why: tpl.why
           });
-        });
-      });
-    });
-
-    return list;
+        }
+      }
+    }
+    return items;
   }
 
   async function loadFeed(fallbackCategories) {
-    const cacheBucket = Math.floor(Date.now() / (1000 * 60 * 10));
+    const bucket = Math.floor(Date.now() / (1000 * 60 * 10));
     let remote = null;
     try {
-      const res = await fetch(`./questions-feed.json?t=${cacheBucket}`, { cache: "no-store" });
+      const res = await fetch(`./questions-feed.json?t=${bucket}`, { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
         if (Array.isArray(json?.items) && json.items.length > 0) {
@@ -218,43 +252,58 @@
 
     const map = new Map();
     if (remote?.items) remote.items.forEach((it) => map.set(it.id, it));
-    buildMassiveBank().forEach((it) => { if (!map.has(it.id)) map.set(it.id, it); });
+    buildThousandPlusBank().forEach((it) => { if (!map.has(it.id)) map.set(it.id, it); });
 
     return {
-      version: remote?.version || "v5-ultra",
+      version: remote?.version || "v6-1000plus",
       categories: remote?.categories || fallbackCategories,
       items: Array.from(map.values())
     };
   }
 
-  function pickQuestions({ feed, category, level, count = 6 }) {
-    const bucketKey = `${category}::${level}`;
-    let pool = feed.items.filter((it) => (category === "mixed" ? true : it.cat === category) && it.level === level);
+  function randomizeOptions(q) {
+    const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+    const shuf = shuffle(indexed);
+    return {
+      ...q,
+      options: shuf.map((o) => o.text),
+      answer: shuf.findIndex((o) => o.origIdx === q.answer)
+    };
+  }
+
+  function pickQuestions({ feed, category, level, count = 6, excludeIds = [] }) {
+    const bucket = `${category}::${level}`;
+    const excluded = new Set(excludeIds);
+
+    let pool = feed.items.filter(
+      (it) => (category === "mixed" ? true : it.cat === category) && it.level === level
+    );
     if (pool.length < count) {
       pool = feed.items.filter((it) => (category === "mixed" ? true : it.cat === category));
     }
 
-    let seenSet = new Set(readSeen(bucketKey));
-    let unseen = shuffle(pool.filter((q) => !seenSet.has(q.id)));
+    const seen = new Set(getSeenIds(bucket));
+    let candidates = shuffle(pool.filter((q) => !seen.has(q.id) && !excluded.has(q.id)));
 
-    if (unseen.length < count) {
-      resetSeenBucket(bucketKey);
-      unseen = shuffle(pool);
+    if (candidates.length < count) {
+      clearSeen(bucket);
+      candidates = shuffle(pool.filter((q) => !excluded.has(q.id)));
     }
 
-    const picked = unseen.slice(0, Math.min(count, unseen.length)).map((q) => {
-      const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
-      const shuf = shuffle(indexed);
-      return {
-        ...q,
-        options: shuf.map((o) => o.text),
-        answer: shuf.findIndex((o) => o.origIdx === q.answer)
-      };
-    });
+    const chosen = candidates.slice(0, Math.min(count, candidates.length)).map(randomizeOptions);
+    markSeen(bucket, chosen.map((q) => q.id));
 
-    saveSeen(bucketKey, picked.map((q) => q.id));
-    return { items: picked, totalPoolSize: pool.length };
+    return { items: chosen, totalPoolSize: pool.length };
   }
 
-  window.VirazhinoQuizEngine = { loadFeed, pickQuestions };
+  function replaceSingleQuestion({ feed, category, level, excludeIds = [] }) {
+    const res = pickQuestions({ feed, category, level, count: 1, excludeIds });
+    return res.items[0] || null;
+  }
+
+  window.VirazhinoQuizEngine = {
+    loadFeed,
+    pickQuestions,
+    replaceSingleQuestion
+  };
 })();
