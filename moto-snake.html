@@ -7,9 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050913;
-      --card: rgba(15, 23, 42, 0.92);
-      --border: rgba(56, 189, 248, 0.32);
+      --bg: #040711;
+      --panel: rgba(12, 19, 36, 0.84);
+      --border: rgba(125, 211, 252, 0.26);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -20,8 +20,8 @@
       margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
       font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(239, 68, 68, 0.2), transparent 42%),
-        radial-gradient(circle at 82% 16%, rgba(37, 99, 235, 0.24), transparent 44%),
+        radial-gradient(circle at 18% 12%, rgba(239, 68, 68, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(37, 99, 235, 0.28), transparent 44%),
         var(--bg);
       display: flex; justify-content: center;
     }
@@ -34,15 +34,15 @@
 
     .topbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .topbar button, .topbar a {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 6px; font-family: inherit; font-size: 12px;
-      font-weight: 700; text-align: center; text-decoration: none;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      backdrop-filter: blur(10px); border-radius: 12px; padding: 8px 6px;
+      font-family: inherit; font-size: 12px; font-weight: 800; text-align: center;
+      text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
     }
 
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .stat {
-      background: var(--card); border: 1px solid var(--border);
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
       border-radius: 14px; padding: 7px 6px; text-align: center;
     }
     .stat span { display: block; font-size: 10px; color: var(--muted); }
@@ -50,23 +50,24 @@
 
     .board-wrap {
       position: relative; min-height: 0; display: flex; align-items: center; justify-content: center;
-      background: #060b16; border: 1.5px solid rgba(56, 189, 248, 0.35);
-      border-radius: 18px; overflow: hidden;
-      box-shadow: 0 0 32px rgba(37, 99, 235, 0.16), inset 0 0 24px rgba(0, 0, 0, 0.65);
+      background: #050a14; border: 1.5px solid rgba(56, 189, 248, 0.38);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 36px rgba(37, 99, 235, 0.22);
     }
 
     canvas { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 1 / 1; display: block; }
 
     .overlay {
-      position: absolute; inset: 0; background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(4px); display: flex; flex-direction: column;
+      position: absolute; inset: 0; background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(6px); display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center;
     }
     .overlay.hidden { display: none; }
     .overlay h2 { margin: 0; font-size: 22px; font-weight: 900; }
-    .overlay p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .overlay p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+    .sync-badge { font-size: 11px; color: #38bdf8; font-weight: 700; min-height: 16px; }
 
-    .legend { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; font-size: 11px; color: #cbd5e1; }
+    .legend { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; font-size: 11px; color: #e2e8f0; }
     .legend span {
       display: inline-flex; align-items: center; gap: 5px;
       background: rgba(30, 41, 59, 0.85); padding: 4px 8px; border-radius: 999px;
@@ -78,12 +79,13 @@
     .dot.obs { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
     .btn-primary {
-      width: 100%; max-width: 230px; border: none; border-radius: 12px; padding: 11px;
+      width: 100%; max-width: 230px; border: none; border-radius: 13px; padding: 11px;
       font-family: inherit; font-size: 14px; font-weight: 900;
       background: linear-gradient(135deg, #2563eb, #ef4444); color: #fff; cursor: pointer;
+      box-shadow: 0 12px 24px rgba(239, 68, 68, 0.3);
     }
     .btn-secondary {
-      width: 100%; max-width: 230px; text-decoration: none; border-radius: 12px; padding: 10px;
+      width: 100%; max-width: 230px; text-decoration: none; border-radius: 13px; padding: 10px;
       font-size: 13px; font-weight: 700; background: rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.35); color: #fff;
     }
@@ -93,21 +95,18 @@
       justify-content: center; gap: 6px;
     }
     .dpad button {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       color: var(--text); font-size: 16px; font-weight: 900; cursor: pointer;
     }
     .dpad button:active { background: rgba(59, 130, 246, 0.35); transform: scale(0.95); }
     .dpad .empty { visibility: hidden; }
 
-    /* دسکتاپ متوازن: آمار در یک ردیف بالای بوم بزرگ */
     @media (min-width: 768px) {
       .shell {
         max-width: 680px; height: auto; min-height: 100dvh; padding: 20px 24px 32px;
         grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px;
       }
-      .topbar { gap: 10px; }
       .topbar button, .topbar a { padding: 10px 14px; font-size: 13px; }
-      .stats { gap: 10px; }
       .stat { padding: 10px 14px; }
       .stat strong { font-size: 20px; }
       .board-wrap { width: min(100%, 540px); aspect-ratio: 1 / 1; margin: 0 auto; }
@@ -130,7 +129,7 @@
     </div>
 
     <div class="board-wrap">
-      <canvas id="game" width="440" height="440"></canvas>
+      <canvas id="game" width="480" height="480"></canvas>
       <div class="overlay" id="overlay">
         <h2 id="ovTitle">🏍️ کاروان ویراژینو</h2>
         <p id="ovText">لیدر آبی را هدایت کن، موتورسواران قرمز را جمع کن و از موانع عبور کن.</p>
@@ -139,6 +138,7 @@
           <span><i class="dot red"></i> کاروان قرمز</span>
           <span><i class="dot obs"></i> مانع جاده</span>
         </div>
+        <div class="sync-badge" id="syncBadge"></div>
         <button class="btn-primary" id="startBtn">شروع مسابقه</button>
         <a class="btn-secondary" href="./index.html">🏠 بازگشت به خانه</a>
       </div>
@@ -163,17 +163,23 @@
     const CELL = canvas.width / GRID;
 
     let riders = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
+    let prevRiders = riders.map((r) => ({ ...r }));
     let dir = { x: 1, y: 0 };
     let nextDir = { x: 1, y: 0 };
     let targetRider = { x: 11, y: 8 };
     let obstacles = [];
+    let particles = [];
+    let roadOffset = 0;
+    let shake = 0;
+
     let score = 0;
     let best = hub.getLocalScores().moto_snake || 0;
     let running = false;
     let paused = false;
     let soundOn = true;
-    let timer = null;
-    let pulse = 0;
+    let stepMs = 155;
+    let lastTick = 0;
+    let animId = null;
 
     const scoreEl = document.getElementById("scoreVal");
     const bestEl = document.getElementById("bestVal");
@@ -181,6 +187,7 @@
     const overlay = document.getElementById("overlay");
     const ovTitle = document.getElementById("ovTitle");
     const ovText = document.getElementById("ovText");
+    const syncBadge = document.getElementById("syncBadge");
     const startBtn = document.getElementById("startBtn");
     const pauseBtn = document.getElementById("pauseBtn");
     const soundBtn = document.getElementById("soundBtn");
@@ -198,6 +205,20 @@
         o.connect(g); g.connect(ac.destination);
         o.start(); o.stop(ac.currentTime + dur);
       } catch (_) {}
+    }
+
+    function spawnBurst(gx, gy, color, count = 16) {
+      const cx = gx * CELL + CELL / 2;
+      const cy = gy * CELL + CELL / 2;
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 1.6 + Math.random() * 3.2;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+          life: 1, color
+        });
+      }
     }
 
     function generateObstacles(count) {
@@ -227,30 +248,94 @@
       }
     }
 
-    function drawRider(seg, isLeader, angle) {
-      const cx = seg.x * CELL + CELL / 2;
-      const cy = seg.y * CELL + CELL / 2;
-      const r = CELL * 0.44;
+    function drawTrack(now) {
+      roadOffset = (roadOffset + (running && !paused ? 1.8 : 0.35)) % CELL;
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, "#050b18");
+      grad.addColorStop(0.5, "#0b1426");
+      grad.addColorStop(1, "#050914");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      // خطوط آسفالت متحرک با عمق
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= GRID; i++) {
+        ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
+      }
+      for (let j = -1; j <= GRID; j++) {
+        const y = j * CELL + roadOffset;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // درخشش ملایم مرکز پیست
+      const glow = ctx.createRadialGradient(
+        canvas.width * 0.5, canvas.height * 0.5, 20,
+        canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.65
+      );
+      glow.addColorStop(0, "rgba(37, 99, 235, 0.08)");
+      glow.addColorStop(1, "rgba(0, 0, 0, 0.45)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      void now;
+    }
+
+    function drawRider(x, y, isLeader, angle) {
+      const cx = x * CELL + CELL / 2;
+      const cy = y * CELL + CELL / 2;
+      const r = CELL * 0.45;
+
+      // سایه سه‌بعدی روی آسفالت
       ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(cx + 2, cy + 5, r * 0.95, r * 0.62, angle, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.translate(cx, cy);
       ctx.rotate(angle);
 
+      // مخروط نور جلو برای لیدر آبی
+      if (isLeader) {
+        const beam = ctx.createLinearGradient(r * 0.8, 0, r * 3.1, 0);
+        beam.addColorStop(0, "rgba(186, 230, 253, 0.42)");
+        beam.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(r * 0.8, -r * 0.3);
+        ctx.lineTo(r * 3.1, -r * 1.15);
+        ctx.lineTo(r * 3.1, r * 1.15);
+        ctx.lineTo(r * 0.8, r * 0.3);
+        ctx.closePath();
+        ctx.fill();
+      }
+
       ctx.shadowColor = isLeader ? "#3b82f6" : "#ef4444";
-      ctx.shadowBlur = isLeader ? 14 : 10;
-      ctx.fillStyle = isLeader ? "#1d4ed8" : "#dc2626";
+      ctx.shadowBlur = isLeader ? 16 : 11;
+
+      const bodyGrad = ctx.createLinearGradient(-r, -r, r, r);
+      if (isLeader) {
+        bodyGrad.addColorStop(0, "#1d4ed8");
+        bodyGrad.addColorStop(1, "#38bdf8");
+      } else {
+        bodyGrad.addColorStop(0, "#991b1b");
+        bodyGrad.addColorStop(1, "#ef4444");
+      }
+      ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.roundRect(-r, -r * 0.62, r * 2, r * 1.24, 6);
+      ctx.roundRect(-r, -r * 0.64, r * 2, r * 1.28, 7);
       ctx.fill();
 
+      // کلاه ایمنی برجسته
       ctx.shadowBlur = 0;
-      ctx.fillStyle = isLeader ? "#93c5fd" : "#fca5a5";
+      ctx.fillStyle = isLeader ? "#e0f2fe" : "#fee2e2";
       ctx.beginPath();
-      ctx.arc(r * 0.15, 0, r * 0.34, 0, Math.PI * 2);
+      ctx.arc(r * 0.14, 0, r * 0.35, 0, Math.PI * 2);
       ctx.fill();
 
+      // چراغ جلو
       ctx.fillStyle = "#fef08a";
-      ctx.fillRect(r * 0.72, -r * 0.25, r * 0.26, r * 0.5);
+      ctx.fillRect(r * 0.72, -r * 0.25, r * 0.28, r * 0.5);
       ctx.restore();
     }
 
@@ -260,52 +345,90 @@
       const s = CELL - 6;
 
       ctx.save();
-      ctx.shadowColor = "#f59e0b";
-      ctx.shadowBlur = 8;
-      ctx.fillStyle = "#b45309";
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.beginPath();
-      ctx.roundRect(x, y, s, s, 5);
+      ctx.roundRect(x + 2, y + 5, s, s, 6);
       ctx.fill();
+
+      ctx.shadowColor = "#f59e0b";
+      ctx.shadowBlur = 10;
+      const g = ctx.createLinearGradient(x, y, x + s, y + s);
+      g.addColorStop(0, "#f59e0b");
+      g.addColorStop(1, "#92400e");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(x, y, s, s, 6);
+      ctx.fill();
+
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(x + 3, y + s * 0.38, s - 6, s * 0.24);
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(x + 4, y + s * 0.38, s - 8, s * 0.24);
       ctx.restore();
     }
 
-    function draw() {
-      pulse += 0.12;
-      ctx.fillStyle = "#060b16";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= GRID; i++) {
-        ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(canvas.width, i * CELL); ctx.stroke();
-      }
-
-      obstacles.forEach(drawObstacle);
-      drawRider(targetRider, false, Math.sin(pulse) * 0.2);
-
-      for (let i = riders.length - 1; i >= 0; i--) {
-        const seg = riders[i];
-        const prev = riders[i - 1] || seg;
-        const dx = i === 0 ? dir.x : prev.x - seg.x;
-        const dy = i === 0 ? dir.y : prev.y - seg.y;
-        drawRider(seg, i === 0, Math.atan2(dy, dx));
+    function drawParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.045;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2 * p.life + 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
     }
 
-    function endGame(reasonText) {
+    function renderFrame(now) {
+      const t = running && !paused ? Math.min(1, (now - lastTick) / stepMs) : 1;
+
+      ctx.save();
+      if (shake > 0) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+        shake *= 0.85;
+      }
+
+      drawTrack(now);
+      obstacles.forEach(drawObstacle);
+
+      const bob = Math.sin(now * 0.008) * 0.16;
+      drawRider(targetRider.x, targetRider.y, false, bob);
+
+      for (let i = riders.length - 1; i >= 0; i--) {
+        const cur = riders[i];
+        const prev = prevRiders[i] || cur;
+        const ix = prev.x + (cur.x - prev.x) * t;
+        const iy = prev.y + (cur.y - prev.y) * t;
+        const ref = riders[i - 1] || cur;
+        const dx = i === 0 ? dir.x : ref.x - cur.x;
+        const dy = i === 0 ? dir.y : ref.y - cur.y;
+        drawRider(ix, iy, i === 0, Math.atan2(dy, dx));
+      }
+
+      drawParticles();
+      ctx.restore();
+    }
+
+    async function endGame(reasonText) {
       running = false;
-      clearInterval(timer);
+      shake = 12;
+      spawnBurst(riders[0].x, riders[0].y, "#38bdf8", 24);
       stateEl.textContent = "پایان";
-      beep(180, 0.22);
+      beep(175, 0.24);
 
       const scores = hub.saveLocalScore("moto_snake", score);
       best = scores.moto_snake;
       bestEl.textContent = best;
-      hub.syncScoreToSupabase("moto_snake", best);
+      syncBadge.textContent = "در حال همگام‌سازی با Supabase...";
+
+      const res = await hub.syncScoreToSupabase("moto_snake", best);
+      syncBadge.textContent = res?.ok ? "✓ رکورد به‌صورت آنلاین ثبت شد" : "ذخیره محلی انجام شد";
 
       ovTitle.textContent = "🏁 پایان کاروان!";
       ovText.textContent = `${reasonText} | امتیاز: ${score} | بهترین: ${best}`;
@@ -314,8 +437,8 @@
     }
 
     function step() {
-      if (!running || paused) return;
       dir = nextDir;
+      prevRiders = riders.map((r) => ({ ...r }));
       const head = { x: riders[0].x + dir.x, y: riders[0].y + dir.y };
 
       if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) return endGame("خروج از پیست");
@@ -326,31 +449,43 @@
       if (head.x === targetRider.x && head.y === targetRider.y) {
         score += 10;
         scoreEl.textContent = score;
-        beep(720, 0.08);
+        spawnBurst(targetRider.x, targetRider.y, "#ef4444", 18);
+        beep(740, 0.08);
+        stepMs = Math.max(95, 155 - Math.floor(score / 20) * 6);
         if (score % 30 === 0 && obstacles.length < 14) generateObstacles(obstacles.length + 2);
         placeTargetRider();
       } else {
         riders.pop();
       }
-      draw();
+    }
+
+    function loop(now) {
+      if (running && !paused && now - lastTick >= stepMs) {
+        lastTick = now;
+        step();
+      }
+      renderFrame(now);
+      animId = requestAnimationFrame(loop);
     }
 
     function startGame() {
       riders = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
+      prevRiders = riders.map((r) => ({ ...r }));
       dir = { x: 1, y: 0 };
       nextDir = { x: 1, y: 0 };
+      particles = [];
       score = 0;
+      stepMs = 155;
       scoreEl.textContent = 0;
+      syncBadge.textContent = "";
       stateEl.textContent = "در حرکت";
       paused = false;
       running = true;
+      lastTick = performance.now();
       overlay.classList.add("hidden");
 
       generateObstacles(5);
       placeTargetRider();
-      draw();
-      clearInterval(timer);
-      timer = setInterval(step, 150);
     }
 
     function setDir(name) {
@@ -398,7 +533,7 @@
     }, { passive: true });
 
     generateObstacles(5);
-    draw();
+    animId = requestAnimationFrame(loop);
   </script>
 </body>
 </html>
