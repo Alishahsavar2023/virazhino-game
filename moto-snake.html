@@ -63,12 +63,14 @@
       background:rgba(255,42,95,.22); border:1px solid rgba(255,42,95,.7);
     }
     .pads {
+      direction:ltr;
       display:grid; grid-template-columns:repeat(3,64px); gap:8px; justify-content:center; margin-top:14px;
     }
     .pads button {
       height:52px; border-radius:12px; border:1px solid rgba(255,255,255,.2);
       background:rgba(15,23,42,.9); color:#fff; font-size:18px; cursor:pointer;
     }
+    .pads button:active { background:rgba(0,229,255,.25); }
     .pads .empty { visibility:hidden; }
   </style>
 </head>
@@ -100,13 +102,13 @@
       </div>
     </div>
 
-    <div class="pads">
+    <div class="pads" aria-label="کنترل جهت">
       <span class="empty"></span>
-      <button type="button" data-dir="up">▲</button>
+      <button type="button" data-dir="up" aria-label="بالا">▲</button>
       <span class="empty"></span>
-      <button type="button" data-dir="left">◀</button>
-      <button type="button" data-dir="down">▼</button>
-      <button type="button" data-dir="right">▶</button>
+      <button type="button" data-dir="left" aria-label="چپ">◀</button>
+      <button type="button" data-dir="down" aria-label="پایین">▼</button>
+      <button type="button" data-dir="right" aria-label="راست">▶</button>
     </div>
   </div>
 
@@ -139,7 +141,7 @@
     };
 
     let soundOn = true, paused = false, gameOver = false, started = false;
-    let snake, dir, queuedDir, food, score, best = loadBest(), timer = null;
+    let snake, dir, dirQueue, food, score, best = loadBest(), timer = null;
 
     const scoreEl = document.getElementById("scoreEl");
     const bestEl = document.getElementById("bestEl");
@@ -174,7 +176,7 @@
       timer = null;
       snake = [{ x: 10, y: 7 }, { x: 11, y: 7 }, { x: 12, y: 7 }];
       dir = { x: -1, y: 0 };
-      queuedDir = { x: -1, y: 0 };
+      dirQueue = [];
       food = spawnFood();
       score = 0; paused = false; gameOver = false; started = false;
       ovTitle.textContent = "🏍️ کاروان ویراژینو";
@@ -189,7 +191,7 @@
       clearInterval(timer);
       snake = [{ x: 10, y: 7 }, { x: 11, y: 7 }, { x: 12, y: 7 }];
       dir = { x: -1, y: 0 };
-      queuedDir = { x: -1, y: 0 };
+      dirQueue = [];
       food = spawnFood();
       score = 0; paused = false; gameOver = false; started = true;
       document.getElementById("pauseBtn").textContent = "⏸ مکث";
@@ -205,17 +207,20 @@
       stateEl.textContent = !started ? "صفحه شروع" : (gameOver ? "پایان" : (paused ? "مکث" : "در حال حرکت"));
     }
 
-    function setDir(next) {
+    function enqueueDir(next) {
       if (!started || paused || gameOver) return;
       const map = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
       const v = map[next];
-      if (!v || (v.x === -dir.x && v.y === -dir.y)) return;
-      queuedDir = v;
+      if (!v) return;
+      const refDir = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+      if (v.x === refDir.x && v.y === refDir.y) return;
+      if (v.x === -refDir.x && v.y === -refDir.y) return;
+      if (dirQueue.length < 2) dirQueue.push(v);
     }
 
     function step() {
       if (!started || paused || gameOver) return;
-      dir = queuedDir;
+      if (dirQueue.length) dir = dirQueue.shift();
       const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
       if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some(s => s.x === head.x && s.y === head.y)) {
@@ -313,10 +318,10 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (["ArrowUp","w","W"].includes(e.key)) setDir("up");
-      else if (["ArrowDown","s","S"].includes(e.key)) setDir("down");
-      else if (["ArrowLeft","a","A"].includes(e.key)) setDir("left");
-      else if (["ArrowRight","d","D"].includes(e.key)) setDir("right");
+      if (["ArrowUp","w","W"].includes(e.key)) { e.preventDefault(); enqueueDir("up"); }
+      else if (["ArrowDown","s","S"].includes(e.key)) { e.preventDefault(); enqueueDir("down"); }
+      else if (["ArrowLeft","a","A"].includes(e.key)) { e.preventDefault(); enqueueDir("left"); }
+      else if (["ArrowRight","d","D"].includes(e.key)) { e.preventDefault(); enqueueDir("right"); }
       else if (e.key === " " || e.key === "p" || e.key === "P") {
         e.preventDefault();
         if (!started || gameOver) return;
@@ -327,7 +332,10 @@
     });
 
     document.querySelectorAll(".pads button[data-dir]").forEach(btn => {
-      btn.addEventListener("click", () => setDir(btn.dataset.dir));
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        enqueueDir(btn.dataset.dir);
+      });
     });
 
     document.getElementById("pauseBtn").addEventListener("click", () => {
