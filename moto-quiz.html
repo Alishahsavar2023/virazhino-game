@@ -3,372 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>کوییز هوشمند موتور | آرکد ویراژینو</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <title>کوییز سه‌بعدی موتور | آرکد ویراژینو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #03060f;
-      --panel: rgba(9, 15, 30, 0.94);
-      --border: rgba(125, 211, 252, 0.35);
-      --cyan: #38bdf8;
-      --amber: #fbbf24;
-      --red: #ef4444;
-      --emerald: #34d399;
-      --text: #ffffff;
-      --muted: #cbd5e1;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
-      font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 45%),
-        var(--bg);
-      display: flex; justify-content: center; overflow-x: hidden;
-    }
-    .shell {
-      width: 100%; max-width: 440px; min-height: 100dvh;
-      padding: calc(10px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .topbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .topbar a {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 10px; color: var(--text); text-decoration: none; text-align: center;
-      font-size: 12px; font-weight: 800;
-    }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
-      padding: 16px; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-      animation: fadeUp 0.25s ease;
-    }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .hero { text-align: center; }
-    .badge {
-      display: inline-block; font-size: 11px; font-weight: 800; color: #fef08a;
-      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
-    .hero p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
-    .section-title { font-size: 13px; font-weight: 900; color: var(--cyan); margin: 14px 0 8px; text-align: right; }
-    .grid-pick { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .pick-btn {
-      background: #0b1326; color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.35);
-      border-radius: 14px; padding: 11px 13px; font-family: inherit; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between; text-align: right;
-    }
-    .pick-btn strong { font-size: 14px; display: block; }
-    .pick-btn span { font-size: 11.5px; color: var(--muted); }
-    .pick-btn.active { border-color: var(--cyan); background: rgba(29, 78, 216, 0.32); }
-    .btn-primary {
-      width: 100%; border: none; border-radius: 14px; padding: 12px; margin-top: 14px;
-      font-family: inherit; font-size: 15px; font-weight: 900; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, #1d4ed8, #dc2626); border: 1px solid rgba(255,255,255,0.22);
-    }
-    .btn-secondary {
-      width: 100%; border-radius: 14px; padding: 11px; margin-top: 8px;
-      font-family: inherit; font-size: 13.5px; font-weight: 800; color: #fff; cursor: pointer;
-      background: #1e293b; border: 1px solid rgba(148,163,184,0.4);
-    }
-    .hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 8px 4px; text-align: center; }
-    .stat span { display: block; font-size: 10px; color: var(--muted); }
-    .stat strong { font-size: 14.5px; font-weight: 900; }
-    .timer-bar { width: 100%; height: 9px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid rgba(148,163,184,0.25); margin-bottom: 12px; }
-    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--emerald), var(--amber), var(--red)); transition: width 0.15s linear; }
-    .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11.5px; color: var(--amber); font-weight: 800; }
-    .lifeline-btn { background: #1e293b; color: #fef08a; border: 1px solid rgba(251,191,36,0.5); border-radius: 10px; padding: 5px 10px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .lifeline-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .q-text { font-size: 16.5px; font-weight: 900; line-height: 1.65; margin: 0 0 14px; }
-    .options { display: grid; grid-template-columns: 1fr; gap: 9px; }
-    .opt-btn { background: #0b1326; color: #fff; border: 1.5px solid rgba(148,163,184,0.35); border-radius: 14px; padding: 12px 13px; font-family: inherit; font-size: 13.5px; font-weight: 700; text-align: right; line-height: 1.55; cursor: pointer; }
-    .opt-btn:hover { border-color: var(--cyan); }
-    .opt-btn.eliminated { opacity: 0.25; pointer-events: none; text-decoration: line-through; }
-    .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .review-item { background: #070d1b; border: 1px solid rgba(239,68,68,0.45); border-radius: 14px; padding: 12px; font-size: 12.5px; line-height: 1.6; }
-    .review-item h4 { margin: 0 0 6px; font-size: 13.5px; color: #fff; }
-    .rev-wrong { color: #fca5a5; font-weight: 700; }
-    .rev-right { color: #6ee7b7; font-weight: 800; }
-    .rev-why { color: var(--muted); margin-top: 5px; font-size: 12px; }
-    .rank-box { margin-top: 10px; padding: 12px; border-radius: 14px; background: rgba(29,78,216,0.22); border: 1px solid rgba(56,189,248,0.45); font-size: 13px; font-weight: 800; color: #e0f2fe; }
-    .sync-badge { font-size: 12px; color: #7dd3fc; font-weight: 800; text-align: center; margin-top: 8px; }
-    .hidden { display: none !important; }
-
-    @media (min-width: 900px) {
-      .shell { max-width: 1120px; padding: 24px 32px 44px; gap: 16px; }
-      .grid-pick.levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .grid-pick.cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .card { padding: 24px; }
-      .q-text { font-size: 19px; }
-      .stat strong { font-size: 19px; }
+    :root { --bg:#02050d; --border:rgba(125,211,252,0.35); --cyan:#38bdf8; --text:#fff; --muted:#cbd5e1; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { margin:0; padding:0; width:100%; min-height:100dvh; font-family:"Vazirmatn",system-ui,sans-serif; color:var(--text); background:var(--bg); overflow-x:hidden; display:flex; justify-content:center; }
+    .scene-3d { position:fixed; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(ellipse 75% 45% at 15% 12%,rgba(239,68,68,0.25),transparent 62%),radial-gradient(ellipse 80% 50% at 88% 18%,rgba(59,130,246,0.3),transparent 62%),linear-gradient(180deg,#02050d 0%,#071127 55%,#02040a 100%); }
+    .road-grid { position:absolute; left:-35%; right:-35%; bottom:-28%; height:70%; transform:perspective(640px) rotateX(65deg); background-image:linear-gradient(to right,rgba(56,189,248,0.2) 1px,transparent 1px),linear-gradient(to bottom,rgba(239,68,68,0.16) 1px,transparent 1px); background-size:48px 48px; animation:gridMove 5s linear infinite; mask-image:linear-gradient(to top,rgba(0,0,0,0.92),transparent 88%); }
+    @keyframes gridMove { from{background-position:0 0;} to{background-position:0 96px;} }
+    .shell { width:100%; max-width:440px; min-height:100dvh; padding:calc(10px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:12px; }
+    .topbar { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .topbar a { background:linear-gradient(180deg,rgba(25,42,82,0.9),rgba(8,15,32,0.96)); border:1px solid var(--border); border-radius:14px; padding:10px 12px; color:#fff; text-decoration:none; text-align:center; font-size:12.5px; font-weight:800; box-shadow:0 6px 0 rgba(2,6,16,0.9); }
+    .card-3d { background:linear-gradient(165deg,rgba(18,32,66,0.94),rgba(6,12,26,0.96)); border:1px solid rgba(125,211,252,0.38); border-radius:24px; padding:18px; box-shadow:0 10px 0 rgba(2,6,16,0.85),0 26px 55px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,255,255,0.16); animation:cardEnter 0.25s ease; }
+    @keyframes cardEnter { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+    .hero { text-align:center; }
+    .badge-3d { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:900; color:#fef08a; background:rgba(245,158,11,0.2); border:1px solid rgba(251,191,36,0.55); padding:5px 14px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 8px; font-size:24px; font-weight:900; }
+    .hero p { margin:0; font-size:13px; color:var(--muted); line-height:1.7; }
+    .section-title { font-size:13.5px; font-weight:900; color:#7dd3fc; margin:16px 0 9px; text-align:right; }
+    .grid-pick { display:grid; grid-template-columns:1fr; gap:9px; }
+    .pick-3d { background:linear-gradient(180deg,#132244,#091124); color:#fff; border:1.5px solid rgba(148,163,184,0.35); border-radius:16px; padding:12px 14px; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:right; box-shadow:0 5px 0 rgba(2,6,16,0.9); }
+    .pick-3d strong { font-size:14px; font-weight:900; display:block; }
+    .pick-3d small { font-size:11px; color:var(--muted); font-weight:600; display:block; margin-top:2px; }
+    .pick-tag { font-size:12px; font-weight:900; color:#e0f2fe; background:rgba(2,132,199,0.25); border:1px solid rgba(56,189,248,0.45); padding:4px 9px; border-radius:10px; white-space:nowrap; }
+    .pick-3d.active { border-color:var(--cyan); background:linear-gradient(180deg,rgba(37,99,235,0.48),rgba(14,116,144,0.38)); box-shadow:0 5px 0 #0c4a6e; }
+    .btn-3d { width:100%; border:none; border-radius:16px; padding:13px; margin-top:14px; font-family:inherit; font-size:15.5px; font-weight:900; color:#fff; cursor:pointer; background:linear-gradient(135deg,#2563eb,#0284c7 48%,#dc2626); border:1px solid rgba(255,255,255,0.28); box-shadow:0 6px 0 #0f172a; }
+    .btn-ghost-3d { width:100%; border-radius:15px; padding:11px; margin-top:8px; font-family:inherit; font-size:13.5px; font-weight:800; color:#fff; cursor:pointer; background:linear-gradient(180deg,#1e293b,#0f172a); border:1px solid rgba(148,163,184,0.45); box-shadow:0 4px 0 rgba(2,6,16,0.9); }
+    .hud { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+    .stat-3d { background:linear-gradient(180deg,rgba(20,35,70,0.95),rgba(7,13,28,0.98)); border:1px solid var(--border); border-radius:15px; padding:8px 4px; text-align:center; box-shadow:0 5px 0 rgba(2,6,16,0.85); }
+    .stat-3d span { display:block; font-size:10px; color:var(--muted); font-weight:700; }
+    .stat-3d strong { font-size:15px; font-weight:900; }
+    .timer-bar { width:100%; height:10px; background:#050a14; border-radius:999px; overflow:hidden; border:1px solid rgba(148,163,184,0.3); margin-bottom:12px; }
+    .timer-fill { height:100%; width:100%; background:linear-gradient(90deg,#34d399,#fbbf24,#ef4444); transition:width 0.15s linear; }
+    .q-meta { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:12px; color:#fde68a; font-weight:800; }
+    .tools-row { display:flex; gap:6px; }
+    .tool-btn { background:#172554; color:#fff; border:1px solid rgba(147,197,253,0.5); border-radius:11px; padding:6px 10px; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; }
+    .tool-btn.armed { background:#b45309; border-color:#fde047; }
+    .tool-btn:disabled { opacity:0.35; cursor:not-allowed; }
+    .q-text { font-size:17.5px; font-weight:900; line-height:1.7; margin:0 0 14px; }
+    .options { display:grid; grid-template-columns:1fr; gap:10px; }
+    .opt-3d { background:linear-gradient(180deg,#132244,#091124); color:#fff; border:1.5px solid rgba(148,163,184,0.38); border-radius:16px; padding:13px 14px; font-family:inherit; font-size:13.5px; font-weight:700; text-align:right; line-height:1.6; cursor:pointer; box-shadow:0 5px 0 rgba(2,6,16,0.9); }
+    .opt-3d:disabled { cursor:default; }
+    .opt-3d.eliminated { opacity:0.22; text-decoration:line-through; pointer-events:none; }
+    .opt-3d.correct-glow { background:linear-gradient(180deg,#1d4ed8,#1e3a8a); border-color:#7dd3fc; box-shadow:0 5px 0 #0c4a6e,0 0 26px rgba(59,130,246,0.85); }
+    .opt-3d.wrong-glow { background:linear-gradient(180deg,#dc2626,#7f1d1d); border-color:#fca5a5; box-shadow:0 5px 0 #450a0a,0 0 24px rgba(239,68,68,0.8); }
+    .review-list { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+    .review-item { background:#070d1b; border:1px solid rgba(239,68,68,0.5); border-radius:15px; padding:13px; font-size:12.5px; line-height:1.65; }
+    .review-item h4 { margin:0 0 6px; font-size:13.5px; }
+    .rev-wrong { color:#fca5a5; font-weight:800; } .rev-right { color:#7dd3fc; font-weight:900; } .rev-why { color:var(--muted); margin-top:6px; font-size:12px; }
+    .rank-box { margin-top:10px; padding:12px; border-radius:14px; background:rgba(29,78,216,0.25); border:1px solid rgba(56,189,248,0.5); font-size:13.5px; font-weight:900; color:#e0f2fe; }
+    .sync-badge { font-size:12px; color:#7dd3fc; font-weight:800; text-align:center; margin-top:8px; }
+    .hidden { display:none !important; }
+    @media (min-width:900px) {
+      .shell { max-width:1120px; padding:24px 32px 48px; gap:16px; }
+      .grid-pick.cats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .grid-pick.levels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .card-3d { padding:26px; }
+      .hero h1 { font-size:30px; }
+      .q-text { font-size:20px; }
+      .stat-3d strong { font-size:20px; }
     }
   </style>
 </head>
 <body>
+  <div class="scene-3d"><div class="road-grid"></div></div>
   <div class="shell">
-    <div class="topbar">
-      <a href="./index.html">🏠 بازگشت به خانه</a>
-      <a href="./index.html">🏆 لیدربورد</a>
-    </div>
+    <div class="topbar"><a href="./index.html">🏠 بازگشت به خانه</a><a href="./index.html">🏆 لیدربورد</a></div>
 
-    <div class="card hero" id="startView">
-      <div class="badge">ضدتکرار هوشمند • تایمر • مرور غلط‌ها در پایان</div>
+    <div class="card-3d hero" id="startView">
+      <div class="badge-3d">⚡ فیدبک آنی آبی/قرمز • سه‌بعدی • ضدتکرار</div>
       <h1>کوییز تخصصی موتورسواری</h1>
-      <p>سوالات هر دست با الگوریتم ضدتکرار و جابه‌جایی گزینه‌ها چیده می‌شوند. در میانهٔ بازی پاسخ درست لو نمی‌رود و فقط غلط‌ها در پایان لیست می‌شوند.</p>
-
+      <p>پاسخ درست با <strong>آبی</strong> و انتخاب غلط با <strong>قرمز</strong> بلافاصله مشخص می‌شود؛ در پایان هم لیست مرور غلط‌ها همراه با توضیح فنی می‌آید.</p>
       <div class="section-title">۱. انتخاب دسته‌بندی</div>
       <div class="grid-pick cats" id="catPicker">
-        <button class="pick-btn active" data-cat="general"><div><strong>اطلاعات عمومی موتور</strong><span>مفاهیم و قوانین</span></div><span>🏍️</span></button>
-        <button class="pick-btn" data-cat="trivia"><div><strong>دانستنی‌های جالب موتور</strong><span>حقایق و تاریخچه</span></div><span>⚡</span></button>
-        <button class="pick-btn" data-cat="parts"><div><strong>بدنه و قطعات موتور</strong><span>ایمنی، ترمز و زنجیر</span></div><span>🛠️</span></button>
-        <button class="pick-btn" data-cat="safety"><div><strong>ایمنی و تجهیزات راکب</strong><span>کلاه و استانداردها</span></div><span>🪖</span></button>
-        <button class="pick-btn" data-cat="mixed" style="grid-column: 1 / -1;"><div><strong>ترکیبی (آزمون جامع)</strong><span>میکس همه‌جانبه</span></div><span>🔥</span></button>
+        <button class="pick-3d active" data-cat="general"><div><strong>اطلاعات عمومی موتور</strong><small>مفاهیم و قوانین</small></div><span class="pick-tag">🏍️</span></button>
+        <button class="pick-3d" data-cat="trivia"><div><strong>دانستنی‌های جالب</strong><small>حقایق و تاریخچه</small></div><span class="pick-tag">⚡</span></button>
+        <button class="pick-3d" data-cat="parts"><div><strong>بدنه و قطعات موتور</strong><small>ایمنی، ترمز و زنجیر</small></div><span class="pick-tag">🛠️</span></button>
+        <button class="pick-3d" data-cat="safety"><div><strong>ایمنی و تجهیزات</strong><small>کلاه و استانداردها</small></div><span class="pick-tag">🪖</span></button>
+        <button class="pick-3d" data-cat="mixed" style="grid-column:1/-1;"><div><strong>ترکیبی (آزمون جامع)</strong><small>میکس همه‌جانبه از همه دسته‌ها</small></div><span class="pick-tag">🔥</span></button>
       </div>
-
       <div class="section-title">۲. انتخاب سطح سختی</div>
       <div class="grid-pick levels" id="levelPicker">
-        <button class="pick-btn active" data-level="easy"><div><strong>آسان</strong><span>۱۵ ثانیه</span></div><span>×۱</span></button>
-        <button class="pick-btn" data-level="medium"><div><strong>متوسط</strong><span>۱۲ ثانیه</span></div><span>×۱.۵</span></button>
-        <button class="pick-btn" data-level="hard"><div><strong>سخت</strong><span>۹ ثانیه</span></div><span>×۲</span></button>
+        <button class="pick-3d active" data-level="easy"><div><strong>آسان</strong><small>۱۵ ثانیه</small></div><span class="pick-tag">×۱</span></button>
+        <button class="pick-3d" data-level="medium"><div><strong>متوسط</strong><small>۱۲ ثانیه</small></div><span class="pick-tag">×۱.۵</span></button>
+        <button class="pick-3d" data-level="hard"><div><strong>سخت</strong><small>۹ ثانیه</small></div><span class="pick-tag">×۲</span></button>
       </div>
-
-      <button class="btn-primary" id="startBtn">شروع کوییز 🚀</button>
+      <button class="btn-3d" id="startBtn">شروع کوییز سه‌بعدی 🚀</button>
     </div>
 
-    <div id="quizView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+    <div id="quizView" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="hud">
-        <div class="stat"><span>سوال</span><strong id="progVal">1/4</strong></div>
-        <div class="stat"><span>زمان</span><strong id="timeVal">15s</strong></div>
-        <div class="stat"><span>استریک</span><strong id="streakVal">0</strong></div>
-        <div class="stat"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
+        <div class="stat-3d"><span>سوال</span><strong id="progVal">1/6</strong></div>
+        <div class="stat-3d"><span>زمان</span><strong id="timeVal">15s</strong></div>
+        <div class="stat-3d"><span>استریک</span><strong id="streakVal">0</strong></div>
+        <div class="stat-3d"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
       </div>
-
-      <div class="card">
+      <div class="card-3d">
         <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
         <div class="q-meta">
           <span id="catBadge">دسته</span>
-          <button class="lifeline-btn" id="fiftyBtn">⛽ ۵۰/۵۰ (حذف ۲ غلط)</button>
+          <div class="tools-row">
+            <button class="tool-btn" id="fiftyBtn">⛽ ۵۰/۵۰</button>
+            <button class="tool-btn" id="doubleBtn">🔥 ریسک ۲×</button>
+          </div>
         </div>
         <h2 class="q-text" id="qText">—</h2>
         <div class="options" id="optionsBox"></div>
       </div>
     </div>
 
-    <div class="card hidden" id="resultView">
+    <div class="card-3d hidden" id="resultView">
       <div class="hero">
-        <div class="badge">پایان کوییز</div>
-        <h1>کارنامهٔ تو</h1>
+        <div class="badge-3d">🏁 کارنامه نهایی</div>
+        <h1>نتیجهٔ کوییز</h1>
         <p id="resSummary">—</p>
         <div class="rank-box" id="rankBox">—</div>
         <div class="sync-badge" id="syncBadge"></div>
       </div>
-
       <div id="reviewContainer">
-        <h3 style="margin:14px 0 6px; font-size:15px;" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده:</h3>
+        <h3 style="margin:14px 0 6px;font-size:15px;" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده:</h3>
         <div class="review-list" id="reviewList"></div>
       </div>
-
-      <button class="btn-secondary hidden" id="practiceWrongBtn">🎯 تمرین دوبارهٔ فقط غلط‌ها (بدون تایمر)</button>
-      <button class="btn-primary" id="shareBtn">📋 کپی متن چالش برای دوستان</button>
-      <button class="btn-secondary" id="retryBtn">🔄 شروع کوییز جدید</button>
+      <button class="btn-ghost-3d hidden" id="practiceWrongBtn">🎯 تمرین دوبارهٔ فقط غلط‌ها (بدون تایمر)</button>
+      <button class="btn-3d" id="shareBtn">📋 کپی متن چالش برای دوستان</button>
+      <button class="btn-ghost-3d" id="retryBtn">🔄 شروع کوییز جدید</button>
     </div>
   </div>
 
   <script src="./config.js"></script>
-  <script src="./quiz-bank.js"></script>
   <script src="./quiz-engine.js"></script>
   <script>
-    const hub = window.VirazhinoHub;
-    const engine = window.VirazhinoQuizEngine;
-    const fallbackBank = window.VIRAZHINO_QUIZ_BANK;
+    const hub = window.VirazhinoHub, engine = window.VirazhinoQuizEngine;
+    const LEVEL_CFG = { easy:{time:15,mult:1,label:"آسان"}, medium:{time:12,mult:1.5,label:"متوسط"}, hard:{time:9,mult:2,label:"سخت"} };
+    const fallbackBank = { categories:{ general:{label:"اطلاعات عمومی موتور"}, trivia:{label:"دانستنی‌های جالب"}, parts:{label:"بدنه و قطعات موتور"}, safety:{label:"ایمنی و تجهیزات"} }, questions:{} };
 
-    const LEVEL_CFG = {
-      easy: { time: 15, mult: 1, label: "آسان" },
-      medium: { time: 12, mult: 1.5, label: "متوسط" },
-      hard: { time: 9, mult: 2, label: "سخت" }
-    };
+    let feedData = null, selectedCat = "general", selectedLevel = "easy";
+    let questions = [], idx = 0, score = 0, streak = 0, correctCount = 0, mistakes = [];
+    let fiftyUsed = false, doubleUsed = false, doubleArmed = false, locked = false, practiceMode = false;
+    let timeLeft = 15, timerId = null, advanceTimer = null;
 
-    let feedData = null;
-    let selectedCat = "general";
-    let selectedLevel = "easy";
-    let roundSeed = 1;
-    let questions = [];
-    let idx = 0;
-    let score = 0;
-    let streak = 0;
-    let correctCount = 0;
-    let mistakes = [];
-    let fiftyUsed = false;
-    let practiceMode = false;
-    let timeLeft = 15;
-    let timerId = null;
+    const startView = document.getElementById("startView"), quizView = document.getElementById("quizView"), resultView = document.getElementById("resultView");
+    const fiftyBtn = document.getElementById("fiftyBtn"), doubleBtn = document.getElementById("doubleBtn");
+    engine.loadFeed(fallbackBank).then((d) => { feedData = d; });
 
-    const startView = document.getElementById("startView");
-    const quizView = document.getElementById("quizView");
-    const resultView = document.getElementById("resultView");
-    const fiftyBtn = document.getElementById("fiftyBtn");
-
-    engine.loadFeed(fallbackBank).then((data) => { feedData = data; });
-
-    document.querySelectorAll("#catPicker .pick-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedCat = btn.dataset.cat;
-        document.querySelectorAll("#catPicker .pick-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      });
-    });
-
-    document.querySelectorAll("#levelPicker .pick-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedLevel = btn.dataset.level;
-        document.querySelectorAll("#levelPicker .pick-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      });
-    });
+    document.querySelectorAll("#catPicker .pick-3d").forEach((b) => b.addEventListener("click", () => { selectedCat = b.dataset.cat; document.querySelectorAll("#catPicker .pick-3d").forEach((x) => x.classList.toggle("active", x===b)); }));
+    document.querySelectorAll("#levelPicker .pick-3d").forEach((b) => b.addEventListener("click", () => { selectedLevel = b.dataset.level; document.querySelectorAll("#levelPicker .pick-3d").forEach((x) => x.classList.toggle("active", x===b)); }));
 
     async function startQuiz(wrongItems = null) {
+      clearInterval(timerId); clearTimeout(advanceTimer);
       if (!feedData) feedData = await engine.loadFeed(fallbackBank);
       practiceMode = Array.isArray(wrongItems) && wrongItems.length > 0;
-      roundSeed++;
-
-      questions = practiceMode
-        ? wrongItems.map((m) => m.raw)
-        : engine.pickNonRepeatingQuestions({
-            feed: feedData,
-            category: selectedCat,
-            level: selectedLevel,
-            count: 6,
-            roundSeed
-          });
-
-      idx = 0; score = 0; streak = 0; correctCount = 0; mistakes = []; fiftyUsed = false;
-      fiftyBtn.disabled = practiceMode;
-
-      startView.classList.add("hidden");
-      resultView.classList.add("hidden");
-      quizView.classList.remove("hidden");
-      document.getElementById("scoreVal").textContent = "0";
-      document.getElementById("streakVal").textContent = "0";
+      questions = practiceMode ? wrongItems.map((m) => m.raw) : engine.pickNonRepeatingQuestions({ feed:feedData, category:selectedCat, level:selectedLevel, count:6 });
+      idx = 0; score = 0; streak = 0; correctCount = 0; mistakes = [];
+      fiftyUsed = false; doubleUsed = false; doubleArmed = false; locked = false;
+      fiftyBtn.disabled = practiceMode; doubleBtn.disabled = practiceMode; doubleBtn.classList.remove("armed");
+      startView.classList.add("hidden"); resultView.classList.add("hidden"); quizView.classList.remove("hidden");
+      document.getElementById("scoreVal").textContent = "0"; document.getElementById("streakVal").textContent = "0";
       showQuestion();
     }
 
     function showQuestion() {
-      clearInterval(timerId);
-      const cfg = LEVEL_CFG[selectedLevel];
-      const q = questions[idx];
-      const catLabel = feedData?.categories?.[selectedCat]?.label || fallbackBank.categories[selectedCat]?.label || "کوییز";
-
-      document.getElementById("progVal").textContent = `${idx + 1}/${questions.length}`;
+      clearInterval(timerId); locked = false; doubleArmed = false; doubleBtn.classList.remove("armed");
+      const cfg = LEVEL_CFG[selectedLevel], q = questions[idx];
+      const catLabel = feedData?.categories?.[selectedCat]?.label || "کوییز";
+      document.getElementById("progVal").textContent = `${idx+1}/${questions.length}`;
       document.getElementById("catBadge").textContent = practiceMode ? "تمرین مجدد غلط‌ها" : `${catLabel} • ${cfg.label}`;
       document.getElementById("qText").textContent = q.q;
-
       const box = document.getElementById("optionsBox");
-      box.innerHTML = q.options.map((opt, i) => `<button class="opt-btn" data-i="${i}">${opt}</button>`).join("");
-      box.querySelectorAll(".opt-btn").forEach((btn) => btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.i))));
-
-      if (practiceMode) {
-        document.getElementById("timeVal").textContent = "∞";
-        document.getElementById("timerFill").style.width = "100%";
-        return;
-      }
-
-      timeLeft = cfg.time;
-      updateTimerUI(cfg.time);
-      timerId = setInterval(() => {
-        timeLeft -= 0.1;
-        if (timeLeft <= 0) { timeLeft = 0; clearInterval(timerId); submitAnswer(-1); }
-        updateTimerUI(cfg.time);
-      }, 100);
+      box.innerHTML = q.options.map((opt, i) => `<button class="opt-3d" data-i="${i}">${opt}</button>`).join("");
+      box.querySelectorAll(".opt-3d").forEach((btn) => btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.i))));
+      if (practiceMode) { document.getElementById("timeVal").textContent = "∞"; document.getElementById("timerFill").style.width = "100%"; return; }
+      timeLeft = cfg.time; updateTimerUI(cfg.time);
+      timerId = setInterval(() => { timeLeft -= 0.1; if (timeLeft <= 0) { timeLeft = 0; clearInterval(timerId); submitAnswer(-1); } updateTimerUI(cfg.time); }, 100);
     }
 
     function updateTimerUI(total) {
-      document.getElementById("timerFill").style.width = `${Math.max(0, (timeLeft / total) * 100)}%`;
+      document.getElementById("timerFill").style.width = `${Math.max(0,(timeLeft/total)*100)}%`;
       document.getElementById("timeVal").textContent = `${Math.ceil(timeLeft)}s`;
     }
 
     fiftyBtn.addEventListener("click", () => {
-      if (fiftyUsed || practiceMode) return;
+      if (fiftyUsed || practiceMode || locked) return;
       fiftyUsed = true; fiftyBtn.disabled = true;
       const q = questions[idx];
-      const wrong = [0, 1, 2, 3].filter((i) => i !== q.answer).sort(() => Math.random() - 0.5).slice(0, 2);
-      document.querySelectorAll("#optionsBox .opt-btn").forEach((btn) => {
-        if (wrong.includes(Number(btn.dataset.i))) btn.classList.add("eliminated");
-      });
+      const wrong = [0,1,2,3].filter((i) => i !== q.answer).sort(() => Math.random()-0.5).slice(0,2);
+      document.querySelectorAll("#optionsBox .opt-3d").forEach((btn) => { if (wrong.includes(Number(btn.dataset.i))) btn.classList.add("eliminated"); });
+    });
+
+    doubleBtn.addEventListener("click", () => {
+      if (doubleUsed || practiceMode || locked) return;
+      doubleUsed = true; doubleArmed = true; doubleBtn.disabled = true; doubleBtn.classList.add("armed");
     });
 
     function submitAnswer(choiceIdx) {
-      clearInterval(timerId);
-      const q = questions[idx];
-      const cfg = LEVEL_CFG[selectedLevel];
+      if (locked) return; locked = true; clearInterval(timerId);
+      const q = questions[idx], cfg = LEVEL_CFG[selectedLevel];
+      const btns = Array.from(document.querySelectorAll("#optionsBox .opt-3d"));
+      btns.forEach((b) => (b.disabled = true));
+      if (btns[q.answer]) btns[q.answer].classList.add("correct-glow");
+      if (choiceIdx >= 0 && choiceIdx !== q.answer && btns[choiceIdx]) btns[choiceIdx].classList.add("wrong-glow");
 
       if (choiceIdx === q.answer) {
         correctCount++; streak++;
         if (!practiceMode) {
-          const streakMult = streak >= 3 ? 1.25 : 1;
-          const lifelinePen = fiftyUsed ? 0.8 : 1;
-          score += Math.round((20 + Math.round(timeLeft * 2)) * cfg.mult * streakMult * lifelinePen);
+          const sm = streak >= 3 ? 1.25 : 1, lp = fiftyUsed ? 0.85 : 1, rm = doubleArmed ? 2 : 1;
+          score += Math.round((20 + Math.round(timeLeft*2)) * cfg.mult * sm * lp * rm);
         }
       } else {
         streak = 0;
-        mistakes.push({
-          raw: q, q: q.q,
-          userAns: choiceIdx === -1 ? "زمان تمام شد" : q.options[choiceIdx],
-          rightAns: q.options[q.answer], why: q.why
-        });
+        if (!practiceMode && doubleArmed) score = Math.max(0, score - 25);
+        mistakes.push({ raw:q, q:q.q, userAns:choiceIdx===-1?"زمان تمام شد":q.options[choiceIdx], rightAns:q.options[q.answer], why:q.why });
       }
 
       document.getElementById("streakVal").textContent = streak;
       document.getElementById("scoreVal").textContent = score;
-
-      idx++;
-      if (idx < questions.length) showQuestion();
-      else finishQuiz();
+      advanceTimer = setTimeout(() => { idx++; if (idx < questions.length) showQuestion(); else finishQuiz(); }, 1150);
     }
 
-    function getRiderRank(accuracy) {
-      if (accuracy >= 90) return "🏁 استاد آسفالت ویراژینو";
-      if (accuracy >= 70) return "🛠️ تکنسین کاروان";
-      if (accuracy >= 45) return "⚡ راکب نیمه‌حرفه‌ای";
+    function getRiderRank(acc) {
+      if (acc >= 90) return "🏁 استاد آسفالت ویراژینو";
+      if (acc >= 70) return "🛠️ تکنسین کاروان";
+      if (acc >= 45) return "⚡ راکب نیمه‌حرفه‌ای";
       return "🏍️ تازه‌کار پیست";
     }
 
     async function finishQuiz() {
-      quizView.classList.add("hidden");
-      resultView.classList.remove("hidden");
-
-      const total = questions.length;
-      const accuracy = Math.round((correctCount / total) * 100);
-      document.getElementById("resSummary").textContent = `درست: ${correctCount} از ${total} (${accuracy}%) | امتیاز: ${score}`;
-      document.getElementById("rankBox").textContent = `درجهٔ شما: ${getRiderRank(accuracy)}`;
-
-      const reviewList = document.getElementById("reviewList");
-      const practiceBtn = document.getElementById("practiceWrongBtn");
-
+      quizView.classList.add("hidden"); resultView.classList.remove("hidden");
+      const total = questions.length, acc = Math.round((correctCount/total)*100);
+      document.getElementById("resSummary").textContent = `درست: ${correctCount} از ${total} (${acc}%) | امتیاز: ${score}`;
+      document.getElementById("rankBox").textContent = `درجهٔ شما: ${getRiderRank(acc)}`;
+      const reviewList = document.getElementById("reviewList"), practiceBtn = document.getElementById("practiceWrongBtn");
       if (mistakes.length === 0) {
-        document.getElementById("reviewHeading").textContent = "🔥 عالی! هیچ سوال غلطی نداشتی.";
-        reviewList.innerHTML = "";
-        practiceBtn.classList.add("hidden");
+        document.getElementById("reviewHeading").textContent = "🔥 بی‌نقص! هیچ سوال غلطی نداشتی.";
+        reviewList.innerHTML = ""; practiceBtn.classList.add("hidden");
       } else {
         document.getElementById("reviewHeading").textContent = `مرور ${mistakes.length} سوال غلط / تایم‌اوت‌شده:`;
-        reviewList.innerHTML = mistakes.map((m, i) => `
-          <div class="review-item">
-            <h4>${i + 1}. ${m.q}</h4>
-            <div class="rev-wrong">✗ انتخاب تو: ${m.userAns}</div>
-            <div class="rev-right">✓ پاسخ صحیح: ${m.rightAns}</div>
-            <div class="rev-why">${m.why}</div>
-          </div>
-        `).join("");
+        reviewList.innerHTML = mistakes.map((m,i) => `<div class="review-item"><h4>${i+1}. ${m.q}</h4><div class="rev-wrong">✗ انتخاب تو: ${m.userAns}</div><div class="rev-right">✓ پاسخ صحیح: ${m.rightAns}</div><div class="rev-why">${m.why}</div></div>`).join("");
         practiceBtn.classList.remove("hidden");
       }
-
       const syncBadge = document.getElementById("syncBadge");
       if (practiceMode) { syncBadge.textContent = "حالت تمرینی بود؛ رکورد آنلاین تغییر نکرد."; return; }
-
       const scores = hub.saveLocalScore("moto_quiz", score);
       syncBadge.textContent = "در حال ثبت رکورد آنلاین...";
       const res = await hub.syncScoreToSupabase("moto_quiz", scores.moto_quiz);
-      syncBadge.textContent = res?.ok ? "✓ رکورد به‌صورت آنلاین ثبت شد" : "ذخیره محلی انجام شد";
+      syncBadge.textContent = res?.ok ? "✓ رکورد آنلاین ثبت شد" : "در صف همگام‌سازی محلی";
     }
 
     document.getElementById("startBtn").addEventListener("click", () => startQuiz(null));
@@ -376,8 +258,7 @@
     document.getElementById("retryBtn").addEventListener("click", () => { resultView.classList.add("hidden"); startView.classList.remove("hidden"); });
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const catLabel = feedData?.categories?.[selectedCat]?.label || "کوییز";
-      const lvlLabel = LEVEL_CFG[selectedLevel].label;
-      const text = `من در کوییز «${catLabel}» (سطح ${lvlLabel}) در آرکد ویراژینو امتیاز ${score} گرفتم! تو چند می‌زنی؟\nhttps://alishahsavar2023.github.io/virazhino-game/moto-quiz.html`;
+      const text = `من در کوییز سه‌بعدی «${catLabel}» (سطح ${LEVEL_CFG[selectedLevel].label}) در آرکد ویراژینو امتیاز ${score} گرفتم! تو چند می‌زنی؟\nhttps://alishahsavar2023.github.io/virazhino-game/moto-quiz.html`;
       try { await navigator.clipboard.writeText(text); } catch (_) {}
       document.getElementById("shareBtn").textContent = "✓ متن چالش کپی شد";
     });
