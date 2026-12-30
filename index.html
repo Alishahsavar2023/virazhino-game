@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تست رفلکس استارت | ویراژینو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(255, 0, 0, 0.16), transparent 40%),
+        linear-gradient(180deg, #060b16 0%, #02040a 100%);
+      color: #ffffff;
+      padding: 16px;
+    }
+
+    .game-wrap {
+      width: 100%;
+      max-width: 680px;
+      padding: 3.5px;
+      border-radius: 28px;
+      background: linear-gradient(125deg, #00e5ff, #0066ff, #0a0f1d, #dc2626, #ff0000, #00e5ff);
+      background-size: 300% 300%;
+      animation: borderMove 7s ease infinite;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(0, 229, 255, 0.3), 0 0 32px rgba(255, 0, 0, 0.25);
+    }
+
+    @keyframes borderMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #0a1426 0%, #040812 100%);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+    }
+
+    .brand .v { color: #00e5ff; text-shadow: 0 0 14px rgba(0,229,255,0.8); }
+    .brand .z { color: #ff1a1a; text-shadow: 0 0 14px rgba(255,0,0,0.85); }
+
+    .best-badge {
+      background: rgba(2, 6, 23, 0.9);
+      border: 1.5px solid rgba(0, 229, 255, 0.5);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .best-badge span { color: #00e5ff; font-weight: 900; }
+
+    /* چراغ‌های استارت MotoGP */
+    .lights-box {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      background: #020617;
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 16px 12px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    .pod {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: #0b1220;
+      border-radius: 14px;
+      padding: 10px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bulb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #334155;
+      transition: all 0.08s ease;
+    }
+
+    .bulb.red-on {
+      background: #ff0000;
+      border-color: #fecaca;
+      box-shadow: 0 0 18px #ff0000, 0 0 36px rgba(255, 0, 0, 0.8);
+    }
+
+    .bulb.go-on {
+      background: #00e5ff;
+      border-color: #e0f2fe;
+      box-shadow: 0 0 20px #00e5ff, 0 0 40px rgba(0, 229, 255, 0.9);
+    }
+
+    /* ناحیه کلیک / لمس */
+    .pad {
+      width: 100%;
+      min-height: 190px;
+      border-radius: 22px;
+      border: 2px solid rgba(0, 229, 255, 0.45);
+      border-bottom: 6px solid #0369a1;
+      background: linear-gradient(180deg, #0d1b33 0%, #050b18 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pad:active { transform: translateY(2px); }
+
+    .pad.waiting {
+      border-color: #ff0000;
+      border-bottom-color: #7f1d1d;
+      background: linear-gradient(180deg, #2a0a0a 0%, #0c0404 100%);
+    }
+
+    .pad.go {
+      border-color: #00e5ff;
+      border-bottom-color: #0284c7;
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.65);
+    }
+
+    .pad.early {
+      border-color: #ff0000;
+      border-bottom-color: #7f1d1d;
+      background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%);
+    }
+
+    .pad-title {
+      font-size: 26px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .pad-sub {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .ms-result {
+      font-size: 46px;
+      font-weight: 900;
+      color: #00e5ff;
+      text-shadow: 0 0 24px rgba(0, 229, 255, 0.7);
+      line-height: 1.1;
+    }
+
+    .rank-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 0, 0, 0.22);
+      border: 1px solid #ff0000;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fecaca;
+    }
+
+    /* تاریخچه تلاش‌ها */
+    .history {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .hist-items {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hist-chip {
+      background: #0f172a;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 500px) {
+      .bulb { width: 24px; height: 24px; }
+      .pad-title { font-size: 21px; }
+      .ms-result { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrap">
+    <div class="panel">
+      <div class="header">
+        <div class="brand">🏁 تست رفلکس استارت <span class="v">ویرا</span><span class="z">ژینو</span></div>
+        <div class="best-badge">بهترین رکورد: <span id="bestScore">---</span></div>
+      </div>
+
+      <div class="lights-box" id="lightsBox">
+        <div class="pod"><div class="bulb"></div><div class="bulb"></div></div>
+        <div class="pod"><div class="bulb"></div><div class="bulb"></div></div>
+        <div class="pod"><div class="bulb"></div><div class="bulb"></div></div>
+        <div class="pod"><div class="bulb"></div><div class="bulb"></div></div>
+        <div class="pod"><div class="bulb"></div><div class="bulb"></div></div>
+      </div>
+
+      <div class="pad" id="pad" role="button" tabindex="0">
+        <div class="pad-title" id="padTitle">برای شروع کلیک کن</div>
+        <div class="pad-sub" id="padSub">تا ۵ چراغ قرمز روشن بشن صبر کن؛ به محض آبی شدن سریع بزن!</div>
+      </div>
+
+      <div class="history">
+        <span>۵ تلاش آخر:</span>
+        <div class="hist-items" id="historyItems"><span>هنوز رکوردی ثبت نشده</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pad = document.getElementById('pad');
+    const padTitle = document.getElementById('padTitle');
+    const padSub = document.getElementById('padSub');
+    const bestScoreEl = document.getElementById('bestScore');
+    const historyItemsEl = document.getElementById('historyItems');
+    const pods = document.querySelectorAll('.pod');
+
+    let state = 'idle'; // idle | waiting | go | result
+    let timers = [];
+    let goTime = 0;
+    let bestScore = localStorage.getItem('vz_best_ms') ? Number(localStorage.getItem('vz_best_ms')) : null;
+    let history = [];
+
+    if (bestScore) bestScoreEl.textContent = bestScore + ' ms';
+
+    // افکت صوتی ساده با Web Audio API
+    let audioCtx = null;
+    function beep(freq, duration = 0.09, type = 'sine') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function clearTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function resetLights() {
+      pods.forEach(pod => {
+        pod.querySelectorAll('.bulb').forEach(b => {
+          b.classList.remove('red-on', 'go-on');
+        });
+      });
+    }
+
+    function setPodRed(index) {
+      if (!pods[index]) return;
+      pods[index].querySelectorAll('.bulb').forEach(b => b.classList.add('red-on'));
+      beep(320 + index * 35, 0.08, 'triangle');
+    }
+
+    function setAllGo() {
+      pods.forEach(pod => {
+        pod.querySelectorAll('.bulb').forEach(b => {
+          b.classList.remove('red-on');
+          b.classList.add('go-on');
+        });
+      });
+      beep(880, 0.16, 'square');
+    }
+
+    function getRank(ms) {
+      if (ms < 180) return '⚡ رفلکس قهرمان MotoGP!';
+      if (ms < 230) return '🔥 استارتِ فوق‌سریع و حرفه‌ای';
+      if (ms < 290) return '🏍️ عالی! آمادهٔ مسابقه';
+      if (ms < 360) return '👌 خوبه، ولی می‌تونی سریع‌تر باشی';
+      return '🐢 یه بار دیگه تمرکز کن و بزن!';
+    }
+
+    function updateHistory(ms) {
+      history.unshift(ms);
+      if (history.length > 5) history.pop();
+      historyItemsEl.innerHTML = history.map(v => `<span class="hist-chip">${v} ms</span>`).join('');
+    }
+
+    function startRound() {
+      clearTimers();
+      resetLights();
+      state = 'waiting';
+      pad.className = 'pad waiting';
+      padTitle.textContent = 'صبر کن...';
+      padSub.textContent = 'دستت آماده باشه، الان استارت میخوره!';
+
+      for (let i = 0; i < 5; i++) {
+        timers.push(setTimeout(() => setPodRed(i), 500 + i * 550));
+      }
+
+      const randomDelay = 900 + Math.random() * 2200;
+      const goAt = 500 + 4 * 550 + randomDelay;
+
+      timers.push(setTimeout(() => {
+        state = 'go';
+        setAllGo();
+        goTime = performance.now();
+        pad.className = 'pad go';
+        padTitle.textContent = 'بزن!! گاز بده!';
+        padSub.textContent = 'الان کلیک کن!';
+      }, goAt));
+    }
+
+    function handlePress() {
+      if (state === 'idle' || state === 'result') {
+        startRound();
+        return;
+      }
+
+      if (state === 'waiting') {
+        clearTimers();
+        resetLights();
+        beep(150, 0.25, 'sawtooth');
+        state = 'result';
+        pad.className = 'pad early';
+        padTitle.textContent = '❌ خطای استارت! زود زدی!';
+        padSub.textContent = 'برای تلاش دوباره کلیک کن';
+        return;
+      }
+
+      if (state === 'go') {
+        const ms = Math.round(performance.now() - goTime);
+        state = 'result';
+        pad.className = 'pad';
+        padTitle.innerHTML = `<div class="ms-result">${ms} ms</div><div class="rank-tag">${getRank(ms)}</div>`;
+        padSub.textContent = 'برای رکورد زدن دوباره کلیک کن';
+
+        if (!bestScore || ms < bestScore) {
+          bestScore = ms;
+          localStorage.setItem('vz_best_ms', String(bestScore));
+          bestScoreEl.textContent = bestScore + ' ms';
+        }
+        updateHistory(ms);
+      }
+    }
+
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handlePress();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        handlePress();
+      }
+    });
+  </script>
+</body>
+</html>
