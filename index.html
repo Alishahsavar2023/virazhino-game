@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجموعه بازی‌های ویراژینو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.2), transparent 42%),
+        linear-gradient(180deg, #070a12 0%, #0d1324 100%);
+      padding: 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(12, 18, 34, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.15), -6px 0 20px rgba(239, 68, 68, 0.14);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+    }
+    .brand-title { font-size: 18px; font-weight: 900; }
+    .hero { text-align: center; margin-bottom: 22px; }
+    .hero p { color: #cbd5e1; font-size: 14px; margin-top: 6px; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .filter-btn.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(155deg, rgba(18, 26, 48, 0.95), rgba(9, 13, 24, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 0 #050811, 0 16px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .tag.red { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .card h3 { font-size: 17px; font-weight: 900; margin-bottom: 6px; }
+    .card p { color: #cbd5e1; font-size: 13.5px; line-height: 1.7; }
+    .play-btn {
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      color: #06101d;
+    }
+    .play-btn.disabled {
+      pointer-events: none;
+      background: rgba(148, 163, 184, 0.2);
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-title">🎮 مجموعه بازی‌های ویراژینو</div>
+      <a class="back-btn" href="https://virazhino.ir">← بازگشت به ویراژینو</a>
+    </div>
+
+    <div class="hero">
+      <h1>چالش‌های سرعت و موتورسواری</h1>
+      <p>یک دسته انتخاب کن، رکوردم را بزن و دوباره به فروشگاه برگرد.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">همه بازی‌ها</button>
+      <button class="filter-btn" onclick="filterCards('speed', this)">سرعت و رفلکس</button>
+      <button class="filter-btn" onclick="filterCards('retro', this)">نوستالژی و کاروان</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-cat="speed">
+        <div>
+          <span class="tag">سرعت و رفلکس</span>
+          <h3>تست رفلکس استارت</h3>
+          <p>منتظر ۵ چراغ قرمز بمان و به محض تغییر رنگ، سریع‌ترین استارت را ثبت کن.</p>
+        </div>
+        <a class="play-btn" href="reflex.html">شروع بازی</a>
+      </div>
+
+      <div class="card" data-cat="retro">
+        <div>
+          <span class="tag red">نوستالژی و کاروان</span>
+          <h3>کاروان ویراژینو (به‌زودی)</h3>
+          <p>نسخه موتورسواریِ بازی مار با دسته موتورسوارهای قرمز و آبی و روغن موتور.</p>
+        </div>
+        <a class="play-btn disabled" href="#">در حال ساخت</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
