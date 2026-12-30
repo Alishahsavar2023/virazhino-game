@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کاروان ویراژینو | آرکید ویراژینو</title>
+  <script src="./config.js"></script>
+  <style>
+    :root { --bg:#060913; --panel:#0d1428; --blue:#00e5ff; --red:#ff2a5f; --gold:#ffd166; --text:#eef6ff; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; font-family:Tahoma,sans-serif; color:var(--text);
+      background:radial-gradient(circle at 50% 0%, rgba(0,229,255,.16), transparent 45%), var(--bg);
+      display:flex; flex-direction:column; align-items:center; padding:16px;
+    }
+    .top { width:min(760px,100%); display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; }
+    .btn {
+      background:rgba(255,255,255,.08); color:var(--text); border:1px solid rgba(255,255,255,.18);
+      padding:8px 14px; border-radius:12px; text-decoration:none; cursor:pointer; font-size:14px;
+    }
+    .btn.primary { background:linear-gradient(135deg,var(--blue),#0077ff); color:#04101c; font-weight:700; border:none; }
+    .hud {
+      width:min(760px,100%); display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;
+    }
+    .card { background:var(--panel); border:1px solid rgba(0,229,255,.22); border-radius:14px; padding:10px; text-align:center; }
+    .card small { display:block; opacity:.75; font-size:12px; }
+    .card strong { font-size:18px; color:var(--blue); }
+    canvas {
+      width:min(760px,100%); aspect-ratio:4/3; background:#090f20;
+      border:2px solid rgba(0,229,255,.35); border-radius:18px; box-shadow:0 0 30px rgba(0,229,255,.14);
+      touch-action:none;
+    }
+    .pad { display:none; margin-top:12px; gap:8px; grid-template-columns:repeat(3,64px); }
+    .pad button { height:52px; border-radius:12px; border:1px solid rgba(255,255,255,.2); background:var(--panel); color:#fff; font-size:20px; }
+    @media (max-width:700px) { .pad { display:grid; } .hud { grid-template-columns:repeat(2,1fr); } }
+    .overlay {
+      position:fixed; inset:0; background:rgba(4,7,16,.82); display:flex; align-items:center; justify-content:center; padding:16px;
+    }
+    .modal {
+      width:min(460px,100%); background:var(--panel); border:1px solid rgba(0,229,255,.35);
+      border-radius:20px; padding:22px; text-align:center;
+    }
+    .modal h1 { margin:0 0 8px; font-size:24px; }
+    .modal p { opacity:.85; line-height:1.7; margin:0 0 16px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="btn" href="./index.html">← بازگشت به هاب</a>
+    <button class="btn" id="soundBtn" type="button">🔊 صدا: روشن</button>
+  </div>
+
+  <div class="hud">
+    <div class="card"><small>امتیاز</small><strong id="scoreEl">0</strong></div>
+    <div class="card"><small>مرحله (از ۵)</small><strong id="stageEl">1</strong></div>
+    <div class="card"><small>رکورد من</small><strong id="bestEl">0</strong></div>
+    <div class="card"><small>وضعیت</small><strong id="statusEl">آماده</strong></div>
+  </div>
+
+  <canvas id="game" width="800" height="600"></canvas>
+
+  <div class="pad" aria-label="کنترل لمسی">
+    <div></div><button type="button" data-dir="up">▲</button><div></div>
+    <button type="button" data-dir="left">◀</button><button type="button" data-dir="down">▼</button><button type="button" data-dir="right">▶</button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h1 id="modalTitle">🏍️ کاروان ویراژینو</h1>
+      <p id="modalDesc">قوطی‌های روغن (🛢️) را جمع کن تا کاروانت بزرگ‌تر شود و به مرحله ۵ برسی. به دیوار یا بدنهٔ کاروان نخور!</p>
+      <button class="btn primary" id="startBtn" type="button">شروع بازی</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const grid = 40, cols = canvas.width / grid, rows = canvas.height / grid;
+
+    let soundOn = true, audioCtx = null;
+    function beep(freq = 520, dur = 0.08) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = freq; g.gain.value = 0.06;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    const hub = window.VirazhinoHub;
+    let state = hub ? hub.loadState() : { scores: {} };
+    let bestScore = state.scores?.moto_snake?.bestScore || 0;
+
+    let snake, dir, nextDir, oil, score, stage, timer, running = false;
+
+    function updateHud(status = "در حال بازی") {
+      document.getElementById("scoreEl").textContent = score;
+      document.getElementById("stageEl").textContent = stage;
+      document.getElementById("bestEl").textContent = bestScore;
+      document.getElementById("statusEl").textContent = status;
+    }
+
+    function spawnOil() {
+      while (true) {
+        const x = Math.floor(Math.random() * cols);
+        const y = Math.floor(Math.random() * rows);
+        if (!snake.some(p => p.x === x && p.y === y)) { oil = { x, y }; break; }
+      }
+    }
+
+    function resetGame() {
+      snake = [{ x: 10, y: 7 }, { x: 9, y: 7 }, { x: 8, y: 7 }];
+      dir = { x: 1, y: 0 };
+      nextDir = { x: 1, y: 0 };
+      score = 0;
+      stage = 1;
+      spawnOil();
+      updateHud("در حال بازی");
+    }
+
+    function tick() {
+      if (!running) return;
+      dir = nextDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      const hitWall = head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows;
+      const hitSelf = snake.some(p => p.x === head.x && p.y === head.y);
+      if (hitWall || hitSelf) return gameOver();
+
+      snake.unshift(head);
+      if (head.x === oil.x && head.y === oil.y) {
+        score += 10 * stage;
+        stage = Math.min(5, 1 + Math.floor(score / 60));
+        beep(740, 0.09);
+        spawnOil();
+        scheduleLoop();
+      } else {
+        snake.pop();
+      }
+      if (score > bestScore) bestScore = score;
+      updateHud("در حال بازی");
+      draw();
+    }
+
+    function scheduleLoop() {
+      clearInterval(timer);
+      const speed = Math.max(85, 195 - (stage - 1) * 26);
+      timer = setInterval(tick, speed);
+    }
+
+    function gameOver() {
+      running = false;
+      clearInterval(timer);
+      beep(210, 0.25);
+      if (hub) {
+        const saved = hub.saveScore("moto_snake", score, stage);
+        bestScore = saved.bestScore;
+      }
+      updateHud("پایان");
+      document.getElementById("modalTitle").textContent = "🏁 پایان کاروان!";
+      document.getElementById("modalDesc").textContent = `امتیاز شما: ${score} | مرحلهٔ رسیده: ${stage} از ۵ | بهترین رکورد: ${bestScore}`;
+      document.getElementById("startBtn").textContent = "بازی مجدد";
+      document.getElementById("overlay").style.display = "flex";
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(0,229,255,0.06)";
+      for (let x = 0; x <= canvas.width; x += grid) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+      for (let y = 0; y <= canvas.height; y += grid) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+
+      ctx.font = "28px Tahoma";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🛢️", oil.x * grid + grid/2, oil.y * grid + grid/2);
+
+      snake.forEach((seg, i) => {
+        ctx.fillStyle = i === 0 ? "#00e5ff" : (i % 2 ? "#ff2a5f" : "#ffd166");
+        ctx.beginPath();
+        ctx.roundRect(seg.x * grid + 4, seg.y * grid + 4, grid - 8, grid - 8, 10);
+        ctx.fill();
+      });
+    }
+
+    function setDir(d) {
+      const map = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
+      const v = map[d];
+      if (!v || (v.x === -dir.x && v.y === -dir.y)) return;
+      nextDir = v;
+    }
+
+    window.addEventListener("keydown", e => {
+      if (["ArrowUp","w","W"].includes(e.key)) setDir("up");
+      if (["ArrowDown","s","S"].includes(e.key)) setDir("down");
+      if (["ArrowLeft","a","A"].includes(e.key)) setDir("left");
+      if (["ArrowRight","d","D"].includes(e.key)) setDir("right");
+    });
+
+    document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => setDir(b.dataset.dir)));
+    document.getElementById("soundBtn").addEventListener("click", e => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 صدا: روشن" : "🔇 صدا: خاموش";
+    });
+    document.getElementById("startBtn").addEventListener("click", () => {
+      document.getElementById("overlay").style.display = "none";
+      resetGame();
+      running = true;
+      draw();
+      scheduleLoop();
+    });
+
+    resetGame();
+    draw();
+  </script>
+</body>
+</html>
