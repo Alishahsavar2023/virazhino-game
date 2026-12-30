@@ -123,7 +123,7 @@
     const hub = window.VirazhinoHub;
     let bestMs = Number(localStorage.getItem("vz_reflex_best") || hub?.loadState?.()?.scores?.reflex?.bestMs || 0);
     let phase = "lobby"; // lobby | waiting | go | done
-    let timers = [], goAt = 0;
+    let timers = [], goAt = 0, roundLocked = false;
 
     function syncHud(lastMs = null) {
       lastEl.textContent = lastMs ? `${lastMs} ms` : "—";
@@ -147,6 +147,7 @@
     function showLobby() {
       clearTimers();
       phase = "lobby";
+      roundLocked = false;
       setLamps(0);
       padBtn.className = "pad";
       padBtn.textContent = "در انتظار شروع";
@@ -160,6 +161,7 @@
     function startRound() {
       clearTimers();
       phase = "waiting";
+      roundLocked = false;
       setLamps(0);
       padBtn.className = "pad waiting";
       padBtn.textContent = "خطای زودهنگام نده! صبر کن...";
@@ -168,13 +170,13 @@
 
       for (let i = 1; i <= 5; i++) {
         timers.push(setTimeout(() => {
-          if (phase === "waiting") setLamps(i);
+          if (phase === "waiting" && !roundLocked) setLamps(i);
         }, i * 520));
       }
 
       const delay = 2900 + Math.floor(Math.random() * 1600);
       timers.push(setTimeout(() => {
-        if (phase !== "waiting") return;
+        if (phase !== "waiting" || roundLocked) return;
         phase = "go";
         goAt = performance.now();
         setLamps("go");
@@ -185,8 +187,9 @@
     }
 
     function handleTap() {
-      if (phase === "lobby") return;
+      if (phase === "lobby" || phase === "done" || roundLocked) return;
       if (phase === "waiting") {
+        roundLocked = true;
         clearTimers();
         phase = "done";
         setLamps(0);
@@ -198,6 +201,7 @@
         return;
       }
       if (phase === "go") {
+        roundLocked = true;
         const ms = Math.max(1, Math.round(performance.now() - goAt));
         phase = "done";
         if (!bestMs || ms < bestMs) {
@@ -215,11 +219,17 @@
       }
     }
 
-    startBtn.addEventListener("click", startRound);
+    startBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startRound();
+    });
     padBtn.addEventListener("click", handleTap);
-    document.getElementById("resetLobbyBtn").addEventListener("click", showLobby);
+    document.getElementById("resetLobbyBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      showLobby();
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.code === "Space") {
+      if (e.code === "Space" && !e.repeat) {
         e.preventDefault();
         handleTap();
       }
