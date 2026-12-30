@@ -3,485 +3,348 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آرکید ویراژینو | مجموعه بازی‌های ۳ بعدی</title>
+  <title>کاروان ویراژینو | آرکید ویراژینو</title>
   <script src="./config.js"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --blue: #00e5ff;
-      --red: #ff2a5f;
-      --bg: #04060d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    :root { --blue:#00e5ff; --red:#ff2a5f; --bg:#050814; }
+    * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      min-height: 100vh;
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      color: #f8fafc;
-      background: var(--bg);
-      overflow-x: hidden;
-      padding: 22px 16px 70px;
+      min-height:100vh;
+      font-family:'Vazirmatn',Tahoma,sans-serif;
+      color:#f8fafc;
+      background:radial-gradient(ellipse 70% 45% at 15% 5%, rgba(0,229,255,.18), transparent 60%),
+                 radial-gradient(ellipse 70% 45% at 85% 5%, rgba(255,42,95,.2), transparent 60%),
+                 var(--bg);
+      padding:18px 14px 40px;
     }
-
-    .stage-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(ellipse 65% 45% at 12% 10%, rgba(0, 229, 255, 0.22), transparent 65%),
-        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(255, 42, 95, 0.24), transparent 65%),
-        linear-gradient(180deg, #050814 0%, #090d1f 55%, #06040c 100%);
+    .wrap { max-width:920px; margin:0 auto; }
+    .top {
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+      margin-bottom:14px;
     }
-
-    .track-floor {
-      position: fixed;
-      left: -40%;
-      right: -40%;
-      bottom: -18%;
-      height: 58vh;
-      z-index: -1;
-      background-image:
-        linear-gradient(90deg, rgba(0, 229, 255, 0.22) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255, 42, 95, 0.22) 1px, transparent 1px);
-      background-size: 54px 54px;
-      transform: perspective(340px) rotateX(70deg);
-      transform-origin: center top;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
-      animation: trackScroll 6s linear infinite;
+    .btn {
+      font-family:inherit; font-weight:800; font-size:13px; color:#fff; text-decoration:none;
+      padding:10px 16px; border-radius:12px; cursor:pointer;
+      background:rgba(15,23,42,.9); border:1px solid rgba(0,229,255,.35);
     }
-
-    @keyframes trackScroll {
-      from { background-position: 0 0; }
-      to { background-position: 0 54px; }
-    }
-
-    .wrap { max-width: 1100px; margin: 0 auto; }
-
     .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 14px 20px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(16, 24, 48, 0.92), rgba(7, 11, 24, 0.96));
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      box-shadow:
-        0 10px 0 #02040a,
-        0 20px 40px rgba(0, 0, 0, 0.7),
-        0 0 26px rgba(0, 229, 255, 0.2),
-        -10px 0 26px rgba(255, 42, 95, 0.16);
-      margin-bottom: 24px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;
     }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .emblem {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background: linear-gradient(135deg, var(--blue), #0b132b 55%, var(--red));
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 0 #040814, 0 0 20px rgba(0, 229, 255, 0.45);
+    .stat {
+      background:rgba(13,20,40,.9); border:1px solid rgba(148,163,184,.25);
+      border-radius:14px; padding:10px 12px; text-align:center;
     }
-
-    .hud-title {
-      font-size: 19px;
-      font-weight: 900;
-      color: #fff;
-      text-shadow:
-        0 1px 0 #cbd5e1,
-        0 2px 0 #64748b,
-        0 4px 0 #0f172a,
-        0 0 18px rgba(0, 229, 255, 0.55);
+    .stat small { display:block; color:#94a3b8; font-size:11px; }
+    .stat strong { font-size:18px; color:#fff; }
+    .board-wrap {
+      position:relative; border-radius:18px; overflow:hidden;
+      border:1.5px solid rgba(0,229,255,.45);
+      box-shadow:0 18px 45px rgba(0,0,0,.65);
+      background:#070c1c;
     }
-
-    .hud-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6ee7b7;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
+    canvas { display:block; width:100%; height:auto; aspect-ratio:16/10; touch-action:none; }
+    .overlay {
+      position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+      gap:14px; background:rgba(4,7,18,.94); backdrop-filter:blur(6px); text-align:center; padding:24px; z-index:10;
     }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-    }
-
-    .btn-back {
-      text-decoration: none;
-      color: #fff;
-      font-weight: 900;
-      font-size: 13.5px;
-      padding: 11px 20px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #ff416c, #c81e3a);
-      border-top: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 0 #68091b, 0 0 24px rgba(255, 42, 95, 0.5);
-      transition: transform 0.14s ease;
-    }
-    .btn-back:hover { transform: translateY(-2px); }
-    .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
-
-    /* نوار پروفایل یک‌خطی و ضدِباگ در RTL */
-    .player-bar {
-      width: 100%;
-      margin: 0 auto 32px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(13, 20, 40, 0.92);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: nowrap;
-    }
-    .player-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .player-meta strong,
-    .player-meta small {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .btn-edit-profile {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      background: rgba(0, 229, 255, 0.12);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-edit-profile:hover { background: rgba(0, 229, 255, 0.22); }
-
-    .hero { text-align: center; margin-bottom: 36px; }
-
-    .ribbon {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #e0f2fe;
-      background: rgba(6, 14, 30, 0.9);
-      border: 1px solid rgba(0, 229, 255, 0.5);
-      box-shadow: 0 4px 0 #020611, 0 0 18px rgba(0, 229, 255, 0.25);
-      margin-bottom: 18px;
-    }
-
-    .title-3d {
-      font-size: clamp(32px, 5.6vw, 58px);
-      font-weight: 900;
-      line-height: 1.2;
-      color: #ffffff;
-      letter-spacing: -0.5px;
-      text-shadow:
-        0 1px 0 #94a3b8,
-        0 2px 0 #64748b,
-        0 3px 0 #475569,
-        0 4px 0 #334155,
-        0 5px 0 #1e293b,
-        0 6px 0 #0f172a,
-        0 10px 18px rgba(0, 0, 0, 0.9),
-        -10px 0 28px rgba(0, 229, 255, 0.45),
-        10px 0 28px rgba(255, 42, 95, 0.45);
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.85;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .tab {
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 13.5px;
-      padding: 11px 22px;
-      border-radius: 14px;
-      color: #cbd5e1;
-      background: linear-gradient(180deg, #131c36, #0a0f1f);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      box-shadow: 0 5px 0 #03060e;
-      transition: all 0.16s ease;
-    }
-
-    .tab:hover { transform: translateY(-2px); color: #fff; }
-
-    .tab.active {
-      color: #fff;
-      border-color: var(--blue);
-      background: linear-gradient(180deg, #0284c7, #0c4a6e);
-      box-shadow: 0 5px 0 #05263a, 0 0 22px rgba(0, 229, 255, 0.45);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 28px;
-      perspective: 1400px;
-    }
-
-    .card-3d {
-      position: relative;
-      border-radius: 26px;
-      padding: 28px;
-      background:
-        linear-gradient(160deg, rgba(22, 34, 66, 0.92) 0%, rgba(8, 13, 27, 0.96) 65%, rgba(5, 8, 18, 0.98) 100%);
-      border: 1.5px solid rgba(0, 229, 255, 0.55);
-      box-shadow:
-        0 14px 0 #030610,
-        0 28px 55px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(0, 229, 255, 0.22),
-        inset 0 2px 0 rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card-3d.red {
-      border-color: rgba(255, 42, 95, 0.62);
-      box-shadow:
-        0 14px 0 #030610,
-        0 28px 55px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(255, 42, 95, 0.24),
-        inset 0 2px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      transform: translateZ(26px);
-    }
-
-    .icon-cube {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 30px;
-      background: linear-gradient(145deg, rgba(0, 229, 255, 0.25), rgba(3, 10, 24, 0.95));
-      border: 1.5px solid rgba(0, 229, 255, 0.65);
-      box-shadow: 0 7px 0 #031526, 0 0 22px rgba(0, 229, 255, 0.35);
-    }
-
-    .card-3d.red .icon-cube {
-      background: linear-gradient(145deg, rgba(255, 42, 95, 0.28), rgba(20, 5, 14, 0.95));
-      border-color: rgba(255, 42, 95, 0.7);
-      box-shadow: 0 7px 0 #290410, 0 0 22px rgba(255, 42, 95, 0.35);
-    }
-
-    .badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 900;
-      background: rgba(0, 229, 255, 0.14);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: #bae6fd;
-    }
-
-    .card-3d.red .badge {
-      background: rgba(255, 42, 95, 0.16);
-      border-color: rgba(255, 42, 95, 0.5);
-      color: #fecdd3;
-    }
-
-    .card-3d h3 {
-      font-size: 23px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 10px;
-      transform: translateZ(34px);
-      text-shadow:
-        0 1px 0 #94a3b8,
-        0 2px 0 #475569,
-        0 4px 0 #0f172a,
-        0 8px 16px rgba(0, 0, 0, 0.85);
-    }
-
-    .card-3d p {
-      color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.85;
-      transform: translateZ(18px);
-    }
-
+    .overlay.show { display:flex; }
+    .overlay h2 { font-size:26px; font-weight:900; }
+    .overlay p { color:#cbd5e1; max-width:440px; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; }
     .cta {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 15px;
-      padding: 14px 18px;
-      border-radius: 15px;
-      color: #041322;
-      background: linear-gradient(180deg, #5ef2ff, #00b8e6);
-      border-top: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 7px 0 #005573, 0 0 26px rgba(0, 229, 255, 0.45);
-      transform: translateZ(30px);
-      transition: transform 0.14s ease;
+      font-family:inherit; font-weight:900; font-size:15px; border:0; border-radius:13px;
+      padding:12px 24px; cursor:pointer; color:#041322; text-decoration:none;
+      background:linear-gradient(180deg,#5ef2ff,#00b8e6);
     }
-
-    .cta:hover { transform: translateZ(36px) translateY(-2px); }
-    .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
+    .home-btn {
+      font-family:inherit; font-weight:800; font-size:14px; border-radius:13px;
+      padding:12px 20px; text-decoration:none; color:#fff;
+      background:rgba(255,42,95,.22); border:1px solid rgba(255,42,95,.7);
+    }
+    .pads {
+      display:grid; grid-template-columns:repeat(3,64px); gap:8px; justify-content:center; margin-top:14px;
+    }
+    .pads button {
+      height:52px; border-radius:12px; border:1px solid rgba(255,255,255,.2);
+      background:rgba(15,23,42,.9); color:#fff; font-size:18px; cursor:pointer;
+    }
+    .pads .empty { visibility:hidden; }
   </style>
 </head>
 <body>
-  <div class="stage-bg"></div>
-  <div class="track-floor"></div>
-
   <div class="wrap">
-    <header class="hud">
-      <div class="brand">
-        <div class="emblem">🏍️</div>
-        <div>
-          <div class="hud-title">آرکید ویراژینو</div>
-          <div class="hud-sub"><span class="dot"></span> آماده برای ثبت رکورد</div>
-        </div>
+    <div class="top">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="pauseBtn" type="button">⏸ مکث</button>
+        <button class="btn" id="soundBtn" type="button">🔊 صدا: روشن</button>
       </div>
-      <a class="btn-back" href="https://virazhino.ir">← بازگشت به فروشگاه</a>
-    </header>
-
-    <div id="playerBar" class="player-bar">
-      <div class="player-meta">
-        <span id="pAvatar" style="font-size:22px;">🏍️</span>
-        <strong id="pName">مهمان ویراژینو</strong>
-        <small id="pBest" style="opacity:.85;">| رکورد کاروان: 0</small>
-      </div>
-      <button id="editProfileBtn" type="button" class="btn-edit-profile">ویرایش پروفایل</button>
+      <a class="btn" href="./index.html">🏠 بازگشت به خانه</a>
     </div>
 
-    <section class="hero">
-      <div class="ribbon">⚡ نئون ۳ بعدی • سرعت • نوستالژی</div>
-      <h1 class="title-3d">مجموعه بازی‌های ویراژینو</h1>
-      <p>چالش‌های سرعتی و خاطره‌انگیز موتورسواری را تجربه کن، رکوردم را بزن و هر لحظه به فروشگاه برگرد.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab active" onclick="filterGames('all', this)">همه بازی‌ها (۲)</button>
-      <button class="tab" onclick="filterGames('speed', this)">سرعت و رفلکس</button>
-      <button class="tab" onclick="filterGames('retro', this)">نوستالژی و کاروان</button>
+    <div class="hud">
+      <div class="stat"><small>امتیاز</small><strong id="scoreEl">0</strong></div>
+      <div class="stat"><small>رکورد من</small><strong id="bestEl">0</strong></div>
+      <div class="stat"><small>وضعیت</small><strong id="stateEl">صفحه شروع</strong></div>
     </div>
 
-    <main class="cards">
-      <article class="card-3d tilt" data-cat="speed">
-        <div>
-          <div class="card-top">
-            <div class="icon-cube">🚦</div>
-            <span class="badge">سرعت و رفلکس</span>
-          </div>
-          <h3>تست رفلکس استارت</h3>
-          <p>منتظر ۵ چراغ قرمز بمان و به محض تغییر رنگ، سریع‌ترین استارت را به نام خودت ثبت کن.</p>
+    <div class="board-wrap">
+      <canvas id="game" width="800" height="500"></canvas>
+      <div class="overlay show" id="overlay">
+        <h2 id="ovTitle">🏍️ کاروان ویراژینو</h2>
+        <p id="ovSub">بشکهٔ روغن را جمع کن تا کاروان موتورهای آبی و قرمز بزرگ‌تر شود. سرعت ثابت و بدون مراحل سخت است.</p>
+        <div class="actions">
+          <button class="cta" id="startBtn" type="button">⚡ شروع کاروان</button>
+          <a class="home-btn" href="./index.html">🏠 بازگشت به خانه</a>
         </div>
-        <a class="cta" href="reflex.html">شروع چالش ⚡</a>
-      </article>
+      </div>
+    </div>
 
-      <article class="card-3d red tilt" data-cat="retro">
-        <div>
-          <div class="card-top">
-            <div class="icon-cube">🛢️</div>
-            <span class="badge">نوستالژی و کاروان</span>
-          </div>
-          <h3>کاروان ویراژینو</h3>
-          <p>بازی مار به سبک موتورسوارها! روغن موتور بخور و به کاروان قرمز و آبی اضافه کن.</p>
-        </div>
-        <a class="cta" href="./moto-snake.html">⚡ شروع کاروان</a>
-      </article>
-    </main>
+    <div class="pads">
+      <span class="empty"></span>
+      <button type="button" data-dir="up">▲</button>
+      <span class="empty"></span>
+      <button type="button" data-dir="left">◀</button>
+      <button type="button" data-dir="down">▼</button>
+      <button type="button" data-dir="right">▶</button>
+    </div>
   </div>
 
   <script>
-    function filterGames(cat, el) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
-      document.querySelectorAll('.card-3d').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-      });
+  (() => {
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const COLS = 24, ROWS = 15;
+    const CELL_X = canvas.width / COLS, CELL_Y = canvas.height / ROWS;
+    const TICK_MS = 135;
+
+    const hub = window.VirazhinoHub;
+    const loadBest = () => Math.max(
+      Number(hub?.loadState?.()?.scores?.moto_snake?.bestScore || 0),
+      Number(localStorage.getItem("vz_snake_best") || 0)
+    );
+    const saveBest = (val) => {
+      const prev = loadBest();
+      const next = Math.max(prev, Number(val || 0));
+      localStorage.setItem("vz_snake_best", String(next));
+      if (hub?.saveScore) {
+        try { hub.saveScore("moto_snake", next, 1); } catch (_) {}
+      }
+      if (hub?.loadState && hub?.saveState) {
+        const s = hub.loadState();
+        s.scores = s.scores || {};
+        s.scores.moto_snake = { ...(s.scores.moto_snake || {}), bestScore: next };
+        hub.saveState(s);
+      }
+    };
+
+    let soundOn = true, paused = false, gameOver = false, started = false;
+    let snake, dir, queuedDir, food, score, best = loadBest(), timer = null;
+
+    const scoreEl = document.getElementById("scoreEl");
+    const bestEl = document.getElementById("bestEl");
+    const stateEl = document.getElementById("stateEl");
+    const overlay = document.getElementById("overlay");
+    const ovTitle = document.getElementById("ovTitle");
+    const ovSub = document.getElementById("ovSub");
+    const startBtn = document.getElementById("startBtn");
+
+    function beep(freq = 520, dur = 0.07) {
+      if (!soundOn) return;
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = "triangle"; osc.frequency.value = freq;
+        g.gain.value = 0.08;
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(); osc.stop(ac.currentTime + dur);
+      } catch (_) {}
     }
 
-    document.querySelectorAll('.tilt').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const rx = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 9;
-        const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 9;
-        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
-  </script>
-  <script>
-    (function(){
-      const hub = window.VirazhinoHub;
-      const render = () => {
-        const s = hub?.loadState ? hub.loadState() : null;
-        const best = Math.max(
-          Number(s?.scores?.moto_snake?.bestScore || 0),
-          Number(localStorage.getItem("vz_snake_best") || 0)
-        );
-        document.getElementById("pAvatar").textContent = s?.profile?.avatar || "🏍️";
-        document.getElementById("pName").textContent = s?.profile?.username || "مهمان ویراژینو";
-        document.getElementById("pBest").textContent = `| رکورد کاروان: ${best}`;
-      };
-      render();
-      window.addEventListener("focus", render);
+    function spawnFood() {
+      while (true) {
+        const p = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
+        if (!snake.some(s => s.x === p.x && s.y === p.y)) return p;
+      }
+    }
 
-      document.getElementById("editProfileBtn").addEventListener("click", () => {
-        const cur = hub?.loadState ? hub.loadState() : { profile: {} };
-        const name = prompt("نام یا لقب شما:", cur.profile?.username || "مهمان ویراژینو");
-        if (name === null) return;
-        const avatar = prompt("یک ایموجی/نماد (مثلاً 🏍️ یا ⚡):", cur.profile?.avatar || "🏍️");
-        if (avatar === null) return;
-        cur.profile = { ...(cur.profile || {}), username: name.trim() || "مهمان ویراژینو", avatar: avatar.trim() || "🏍️" };
-        if (hub?.saveState) hub.saveState(cur);
-        render();
-      });
-    })();
+    function prepareLobby() {
+      clearInterval(timer);
+      timer = null;
+      snake = [{ x: 10, y: 7 }, { x: 11, y: 7 }, { x: 12, y: 7 }];
+      dir = { x: -1, y: 0 };
+      queuedDir = { x: -1, y: 0 };
+      food = spawnFood();
+      score = 0; paused = false; gameOver = false; started = false;
+      ovTitle.textContent = "🏍️ کاروان ویراژینو";
+      ovSub.textContent = "بشکهٔ روغن را جمع کن تا کاروان موتورهای آبی و قرمز بزرگ‌تر شود. سرعت ثابت و بدون مراحل سخت است.";
+      startBtn.textContent = "⚡ شروع کاروان";
+      overlay.classList.add("show");
+      syncHud();
+      draw();
+    }
+
+    function startGame() {
+      clearInterval(timer);
+      snake = [{ x: 10, y: 7 }, { x: 11, y: 7 }, { x: 12, y: 7 }];
+      dir = { x: -1, y: 0 };
+      queuedDir = { x: -1, y: 0 };
+      food = spawnFood();
+      score = 0; paused = false; gameOver = false; started = true;
+      document.getElementById("pauseBtn").textContent = "⏸ مکث";
+      overlay.classList.remove("show");
+      syncHud();
+      draw();
+      timer = setInterval(step, TICK_MS);
+    }
+
+    function syncHud() {
+      scoreEl.textContent = score;
+      bestEl.textContent = best;
+      stateEl.textContent = !started ? "صفحه شروع" : (gameOver ? "پایان" : (paused ? "مکث" : "در حال حرکت"));
+    }
+
+    function setDir(next) {
+      if (!started || paused || gameOver) return;
+      const map = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
+      const v = map[next];
+      if (!v || (v.x === -dir.x && v.y === -dir.y)) return;
+      queuedDir = v;
+    }
+
+    function step() {
+      if (!started || paused || gameOver) return;
+      dir = queuedDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+      if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some(s => s.x === head.x && s.y === head.y)) {
+        gameOver = true;
+        clearInterval(timer);
+        timer = null;
+        if (score > best) { best = score; saveBest(best); }
+        beep(170, 0.2);
+        ovTitle.textContent = "🏁 پایان کاروان!";
+        ovSub.textContent = `امتیاز شما: ${score} | بهترین رکورد: ${best}`;
+        startBtn.textContent = "🔄 شروع دوباره";
+        overlay.classList.add("show");
+        syncHud();
+        return;
+      }
+
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score += 10;
+        if (score > best) { best = score; saveBest(best); }
+        food = spawnFood();
+        beep(740, 0.08);
+      } else {
+        snake.pop();
+      }
+      syncHud();
+      draw();
+    }
+
+    function drawMoto(seg, i) {
+      const cx = seg.x * CELL_X + CELL_X / 2;
+      const cy = seg.y * CELL_Y + CELL_Y / 2;
+      const isHead = i === 0;
+      const isRed = i % 2 === 1;
+      const mainColor = isHead ? "#00e5ff" : (isRed ? "#ff2a5f" : "#00b8e6");
+      const accentColor = isRed ? "#00e5ff" : "#ff2a5f";
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      let angle = 0;
+      if (isHead) {
+        if (dir.x === 1) angle = 0;
+        else if (dir.x === -1) angle = Math.PI;
+        else if (dir.y === -1) angle = -Math.PI / 2;
+        else if (dir.y === 1) angle = Math.PI / 2;
+      }
+      ctx.rotate(angle);
+
+      ctx.shadowColor = mainColor;
+      ctx.shadowBlur = isHead ? 14 : 6;
+
+      ctx.fillStyle = "#0b1120";
+      ctx.fillRect(-13, -12, 9, 5);
+      ctx.fillRect(-13, 7, 9, 5);
+      ctx.fillRect(5, -12, 9, 5);
+      ctx.fillRect(5, 7, 9, 5);
+
+      ctx.fillStyle = mainColor;
+      ctx.beginPath();
+      ctx.roundRect(-14, -8, 28, 16, 7);
+      ctx.fill();
+
+      ctx.fillStyle = accentColor;
+      ctx.fillRect(-8, -3, 14, 6);
+
+      if (isHead) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(13, 0, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(148,163,184,.08)";
+      for (let x = 0; x <= COLS; x++) {
+        ctx.beginPath(); ctx.moveTo(x * CELL_X, 0); ctx.lineTo(x * CELL_X, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= ROWS; y++) {
+        ctx.beginPath(); ctx.moveTo(0, y * CELL_Y); ctx.lineTo(canvas.width, y * CELL_Y); ctx.stroke();
+      }
+
+      const fx = food.x * CELL_X + 6, fy = food.y * CELL_Y + 6;
+      const fw = CELL_X - 12, fh = CELL_Y - 12;
+      ctx.fillStyle = "#ff2a5f";
+      ctx.beginPath();
+      ctx.roundRect(fx, fy, fw, fh, 6);
+      ctx.fill();
+      ctx.fillStyle = "#00e5ff";
+      ctx.fillRect(fx, fy + fh * 0.36, fw, fh * 0.28);
+
+      for (let i = snake.length - 1; i >= 0; i--) drawMoto(snake[i], i);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowUp","w","W"].includes(e.key)) setDir("up");
+      else if (["ArrowDown","s","S"].includes(e.key)) setDir("down");
+      else if (["ArrowLeft","a","A"].includes(e.key)) setDir("left");
+      else if (["ArrowRight","d","D"].includes(e.key)) setDir("right");
+      else if (e.key === " " || e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        if (!started || gameOver) return;
+        paused = !paused;
+        document.getElementById("pauseBtn").textContent = paused ? "▶ ادامه" : "⏸ مکث";
+        syncHud();
+      }
+    });
+
+    document.querySelectorAll(".pads button[data-dir]").forEach(btn => {
+      btn.addEventListener("click", () => setDir(btn.dataset.dir));
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if (!started || gameOver) return;
+      paused = !paused;
+      document.getElementById("pauseBtn").textContent = paused ? "▶ ادامه" : "⏸ مکث";
+      syncHud();
+    });
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊 صدا: روشن" : "🔇 صدا: خاموش";
+    });
+
+    startBtn.addEventListener("click", startGame);
+    prepareLobby();
+  })();
   </script>
 </body>
 </html>
