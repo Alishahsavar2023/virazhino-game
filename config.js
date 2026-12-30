@@ -5,34 +5,32 @@ window.VIRAZHINO_SUPABASE = {
 };
 
 (function () {
-  const STORAGE_KEYS = {
+  const KEYS = {
     playerId: "virazhino_player_id_v1",
     profile: "virazhino_profile_v1",
     scores: "virazhino_scores_v1",
-    pendingQueue: "virazhino_pending_sync_v1"
+    queue: "virazhino_pending_sync_v1"
   };
 
   function getPlayerId() {
-    let id = localStorage.getItem(STORAGE_KEYS.playerId);
+    let id = localStorage.getItem(KEYS.playerId);
     if (!id) {
       id = "p_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
-      localStorage.setItem(STORAGE_KEYS.playerId, id);
+      localStorage.setItem(KEYS.playerId, id);
     }
     return id;
   }
 
   function getProfile() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.profile);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          username: (parsed.username || "مهمان ویراژینو").trim().slice(0, 24) || "مهمان ویراژینو",
-          avatar: parsed.avatar || "🏍️"
-        };
-      }
-    } catch (_) {}
-    return { username: "مهمان ویراژینو", avatar: "🏍️" };
+      const p = JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
+      return {
+        username: (p.username || "مهمان ویراژینو").trim().slice(0, 24) || "مهمان ویراژینو",
+        avatar: p.avatar || "🏍️"
+      };
+    } catch (_) {
+      return { username: "مهمان ویراژینو", avatar: "🏍️" };
+    }
   }
 
   function saveProfile(profile) {
@@ -40,18 +38,17 @@ window.VIRAZHINO_SUPABASE = {
       username: (profile?.username || "مهمان ویراژینو").trim().slice(0, 24) || "مهمان ویراژینو",
       avatar: profile?.avatar || "🏍️"
     };
-    localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(clean));
+    localStorage.setItem(KEYS.profile, JSON.stringify(clean));
     return clean;
   }
 
   function getLocalScores() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEYS.scores);
-      const parsed = raw ? JSON.parse(raw) : {};
+      const s = JSON.parse(localStorage.getItem(KEYS.scores) || "{}");
       return {
-        moto_snake: Number(parsed.moto_snake) || 0,
-        reflex: Number(parsed.reflex) || 0,
-        moto_quiz: Number(parsed.moto_quiz) || 0
+        moto_snake: Number(s.moto_snake) || 0,
+        reflex: Number(s.reflex) || 0,
+        moto_quiz: Number(s.moto_quiz) || 0
       };
     } catch (_) {
       return { moto_snake: 0, reflex: 0, moto_quiz: 0 };
@@ -60,28 +57,23 @@ window.VIRAZHINO_SUPABASE = {
 
   function saveLocalScore(game, score) {
     const scores = getLocalScores();
-    const numeric = Number(score) || 0;
+    const num = Number(score) || 0;
     if (game === "reflex") {
-      if (numeric > 0 && (!scores.reflex || numeric < scores.reflex)) {
-        scores.reflex = numeric;
-      }
-    } else if (numeric > (scores[game] || 0)) {
-      scores[game] = numeric;
+      if (num > 0 && (!scores.reflex || num < scores.reflex)) scores.reflex = num;
+    } else if (num > (scores[game] || 0)) {
+      scores[game] = num;
     }
-    localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(scores));
+    localStorage.setItem(KEYS.scores, JSON.stringify(scores));
     return scores;
   }
 
   function readQueue() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.pendingQueue) || "[]");
-    } catch (_) {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem(KEYS.queue) || "[]"); }
+    catch (_) { return []; }
   }
 
-  function writeQueue(queue) {
-    localStorage.setItem(STORAGE_KEYS.pendingQueue, JSON.stringify(queue.slice(-30)));
+  function writeQueue(q) {
+    localStorage.setItem(KEYS.queue, JSON.stringify(q.slice(-30)));
   }
 
   async function postPayload(payload) {
@@ -101,23 +93,24 @@ window.VIRAZHINO_SUPABASE = {
 
   async function flushPendingSync() {
     const queue = readQueue();
-    if (!queue.length) return;
-    const remaining = [];
+    if (!queue.length) return { ok: true, flushed: 0 };
+    const left = [];
+    let flushed = 0;
     for (const item of queue) {
       try {
-        const ok = await postPayload(item);
-        if (!ok) remaining.push(item);
+        if (await postPayload(item)) flushed++;
+        else left.push(item);
       } catch (_) {
-        remaining.push(item);
+        left.push(item);
       }
     }
-    writeQueue(remaining);
+    writeQueue(left);
+    return { ok: left.length === 0, flushed, remaining: left.length };
   }
 
   async function syncScoreToSupabase(game, bestScore) {
     const cfg = window.VIRAZHINO_SUPABASE;
-    if (!cfg?.url || !cfg?.key) return { ok: false, reason: "missing_config" };
-
+    if (!cfg?.url || !cfg?.key) return { ok: false };
     const profile = getProfile();
     const payload = {
       player_id: getPlayerId(),
@@ -127,7 +120,6 @@ window.VIRAZHINO_SUPABASE = {
       best_score: Number(bestScore) || 0,
       updated_at: new Date().toISOString()
     };
-
     try {
       const ok = await postPayload(payload);
       if (!ok) {
@@ -138,50 +130,34 @@ window.VIRAZHINO_SUPABASE = {
       }
       await flushPendingSync();
       return { ok: true };
-    } catch (err) {
+    } catch (_) {
       const q = readQueue().filter((x) => x.game !== game);
       q.push(payload);
       writeQueue(q);
-      return { ok: false, queued: true, reason: String(err) };
+      return { ok: false, queued: true };
     }
   }
 
   async function fetchLeaderboard(game, limit = 10) {
     const cfg = window.VIRAZHINO_SUPABASE;
     if (!cfg?.url || !cfg?.key) return [];
-
     const gameFilter = game ? `&game=eq.${encodeURIComponent(game)}` : "";
     const order = game === "reflex" ? "best_score.asc,updated_at.asc" : "best_score.desc,updated_at.asc";
-    const url =
-      `${cfg.url}/rest/v1/${cfg.table}?select=player_id,username,avatar,game,best_score,updated_at` +
-      `${gameFilter}&order=${order}&limit=${limit}`;
-
     try {
-      const res = await fetch(url, {
-        headers: {
-          apikey: cfg.key,
-          Authorization: `Bearer ${cfg.key}`
-        }
-      });
-      if (!res.ok) return [];
-      return await res.json();
+      const res = await fetch(
+        `${cfg.url}/rest/v1/${cfg.table}?select=player_id,username,avatar,game,best_score,updated_at${gameFilter}&order=${order}&limit=${limit}`,
+        { headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` } }
+      );
+      return res.ok ? await res.json() : [];
     } catch (_) {
       return [];
     }
   }
 
-  window.addEventListener("online", () => {
-    flushPendingSync();
-  });
+  window.addEventListener("online", () => { flushPendingSync(); });
 
   window.VirazhinoHub = {
-    getPlayerId,
-    getProfile,
-    saveProfile,
-    getLocalScores,
-    saveLocalScore,
-    syncScoreToSupabase,
-    flushPendingSync,
-    fetchLeaderboard
+    getPlayerId, getProfile, saveProfile, getLocalScores, saveLocalScore,
+    syncScoreToSupabase, flushPendingSync, fetchLeaderboard
   };
 })();
