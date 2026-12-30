@@ -21,67 +21,39 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      font-family: "Vazirmatn", system-ui, sans-serif;
-      color: var(--text);
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
       background:
         radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.16), transparent 45%),
         radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.2), transparent 45%),
         var(--bg);
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
+      display: flex; justify-content: center; overflow-x: hidden;
     }
 
     .shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100dvh;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 12px;
     }
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand h1 { margin: 0; font-size: 18px; font-weight: 900; color: var(--cyan); }
     .brand span { font-size: 11px; color: var(--muted); }
 
     .btn-shop {
       background: linear-gradient(135deg, #2563eb, #dc2626);
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid rgba(255,255,255,0.16);
     }
 
     .profile-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .profile-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar-badge {
       width: 40px; height: 40px; border-radius: 12px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35);
       display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
     .profile-text { min-width: 0; }
@@ -89,16 +61,10 @@
     .profile-score { font-size: 11px; color: var(--amber); }
 
     .btn-outline {
-      background: rgba(30, 41, 59, 0.9);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
+      background: rgba(30, 41, 59, 0.9); color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; font-family: inherit;
+      cursor: pointer; white-space: nowrap;
     }
 
     .hero { text-align: center; padding: 6px 4px; }
@@ -113,39 +79,65 @@
 
     .games-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .game-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
     .game-tag {
       align-self: flex-start; font-size: 11px; font-weight: 700;
       color: var(--cyan); background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.32); padding: 3px 9px; border-radius: 999px;
     }
     .game-card h3 { margin: 6px 0 4px; font-size: 18px; font-weight: 900; }
     .game-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
     .game-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); font-weight: 700; }
     .btn-play {
       display: block; text-align: center; text-decoration: none;
-      background: linear-gradient(135deg, #2563eb, #ef4444);
-      color: #fff; font-weight: 900; font-size: 14px;
-      padding: 11px; border-radius: 12px; margin-top: 8px;
+      background: linear-gradient(135deg, #2563eb, #ef4444); color: #fff;
+      font-weight: 900; font-size: 14px; padding: 11px; border-radius: 12px; margin-top: 8px;
     }
 
+    /* لیدربورد آنلاین */
+    .leaderboard-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .lb-head h3 { margin: 0; font-size: 16px; font-weight: 900; }
+    .lb-controls { display: flex; align-items: center; gap: 6px; }
+    .lb-tabs { display: flex; background: #070d1a; border: 1px solid rgba(148,163,184,0.22); border-radius: 11px; padding: 3px; }
+    .lb-tab {
+      background: transparent; border: none; color: var(--muted); font-family: inherit;
+      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .lb-tab.active { background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; }
+    .lb-refresh {
+      background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(148,163,184,0.3);
+      color: var(--text); border-radius: 10px; padding: 6px 10px; font-family: inherit;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .lb-list { display: flex; flex-direction: column; gap: 7px; }
+    .lb-row {
+      display: grid; grid-template-columns: 36px 32px minmax(0, 1fr) auto;
+      align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px;
+      background: rgba(7, 13, 26, 0.85); border: 1px solid rgba(148,163,184,0.16);
+      font-size: 13px;
+    }
+    .lb-row.me { border-color: rgba(56, 189, 248, 0.65); background: rgba(37, 99, 235, 0.16); }
+    .lb-rank { font-weight: 900; color: var(--amber); text-align: center; }
+    .lb-av { font-size: 18px; text-align: center; }
+    .lb-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-score { font-weight: 900; color: var(--cyan); direction: ltr; }
+    .lb-empty { text-align: center; color: var(--muted); font-size: 12px; padding: 14px 8px; }
+
     @media (min-width: 768px) {
-      .shell { max-width: 960px; padding: 28px 24px 40px; gap: 18px; }
+      .shell { max-width: 960px; padding: 28px 24px 42px; gap: 18px; }
       .brand h1 { font-size: 24px; }
       .brand span { font-size: 13px; }
       .hero h2 { font-size: 32px; }
       .hero p { font-size: 15px; }
       .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-      .game-card { padding: 22px; border-radius: 22px; }
+      .game-card, .leaderboard-card { padding: 22px; border-radius: 22px; }
       .game-card h3 { font-size: 21px; }
     }
 
@@ -237,6 +229,22 @@
         </div>
       </div>
     </div>
+
+    <div class="leaderboard-card">
+      <div class="lb-head">
+        <h3>🏆 لیدربورد آنلاین</h3>
+        <div class="lb-controls">
+          <div class="lb-tabs">
+            <button class="lb-tab active" data-game="moto_snake">کاروان</button>
+            <button class="lb-tab" data-game="reflex">رفلکس</button>
+          </div>
+          <button class="lb-refresh" id="refreshLbBtn">↻ بروزرسانی</button>
+        </div>
+      </div>
+      <div class="lb-list" id="lbList">
+        <div class="lb-empty">در حال دریافت رده‌بندی...</div>
+      </div>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="profileModal">
@@ -261,8 +269,9 @@
   <script>
     const hub = window.VirazhinoHub;
     let selectedAvatar = "🏍️";
+    let activeGame = "moto_snake";
 
-    function render() {
+    function renderProfile() {
       const profile = hub.getProfile();
       const scores = hub.getLocalScores();
       document.getElementById("avatarBadge").textContent = profile.avatar;
@@ -270,6 +279,48 @@
       document.getElementById("profileScore").textContent = `رکورد کاروان: ${scores.moto_snake || 0}`;
       document.getElementById("snakeBest").textContent = scores.moto_snake || 0;
       document.getElementById("reflexBest").textContent = scores.reflex ? `${scores.reflex} ms` : "—";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function loadLeaderboard() {
+      const listEl = document.getElementById("lbList");
+      const refreshBtn = document.getElementById("refreshLbBtn");
+      listEl.innerHTML = `<div class="lb-empty">در حال دریافت رده‌بندی...</div>`;
+      refreshBtn.disabled = true;
+
+      const rows = await hub.fetchLeaderboard(activeGame, 10);
+      refreshBtn.disabled = false;
+
+      if (!Array.isArray(rows) || rows.length === 0) {
+        listEl.innerHTML = `<div class="lb-empty">هنوز رکوردی در این بخش ثبت نشده است.</div>`;
+        return;
+      }
+
+      const sorted = activeGame === "reflex"
+        ? [...rows].filter((r) => Number(r.best_score) > 0).sort((a, b) => Number(a.best_score) - Number(b.best_score))
+        : [...rows].sort((a, b) => Number(b.best_score) - Number(a.best_score));
+
+      const myId = hub.getPlayerId();
+      const medals = ["🥇", "🥈", "🥉"];
+
+      listEl.innerHTML = sorted.slice(0, 10).map((row, i) => {
+        const isMe = row.player_id === myId;
+        const rankLabel = medals[i] || `#${i + 1}`;
+        const scoreLabel = activeGame === "reflex" ? `${row.best_score} ms` : `${row.best_score}`;
+        return `
+          <div class="lb-row ${isMe ? "me" : ""}">
+            <div class="lb-rank">${rankLabel}</div>
+            <div class="lb-av">${escapeHtml(row.avatar || "🏍️")}</div>
+            <div class="lb-name">${escapeHtml(row.username || "مهمان ویراژینو")}${isMe ? " (شما)" : ""}</div>
+            <div class="lb-score">${scoreLabel}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     const modal = document.getElementById("profileModal");
@@ -294,13 +345,28 @@
     });
 
     document.getElementById("closeProfileBtn").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
       hub.saveProfile({ username: input.value, avatar: selectedAvatar });
       modal.classList.remove("open");
-      render();
+      renderProfile();
+      const scores = hub.getLocalScores();
+      if (scores.moto_snake) await hub.syncScoreToSupabase("moto_snake", scores.moto_snake);
+      if (scores.reflex) await hub.syncScoreToSupabase("reflex", scores.reflex);
+      loadLeaderboard();
     });
 
-    render();
+    document.querySelectorAll(".lb-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeGame = tab.dataset.game;
+        document.querySelectorAll(".lb-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        loadLeaderboard();
+      });
+    });
+
+    document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
+
+    renderProfile();
+    loadLeaderboard();
   </script>
 </body>
 </html>
