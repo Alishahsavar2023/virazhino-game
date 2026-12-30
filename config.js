@@ -1,6 +1,6 @@
 window.VIRAZHINO_SUPABASE = {
   url: "https://jaoypokgavkwrgncpjaj.supabase.co",
-  key: "sb_publishable_0PCuU9rceiSvhuLWZgCtrA_0XAjz4yA",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imphb3lwb2tnYXZrd3JnbmNwamFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NTAzNjUsImV4cCI6MjExNDIyNjM2NX0.wIOwsXJcSzWWWhMwts_V3hzMSewp8aOpQbigcusWV5c",
   table: "arcade_scores"
 };
 
