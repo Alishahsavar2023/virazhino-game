@@ -6,15 +6,15 @@
   <title>کوییز هایپر سه‌بعدی | آرکد ویراژینو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #02040a;
-      --neon-blue: #38bdf8;
-      --deep-blue: #2563eb;
-      --neon-red: #ff3b5c;
-      --neon-amber: #ffbe2e;
-      --neon-green: #10f9a2;
+      --bg: #02040b;
+      --blue: #38bdf8;
+      --deep-blue: #1d4ed8;
+      --red: #ff2a55;
+      --gold: #ffbe2e;
+      --green: #10f9a2;
       --text: #ffffff;
       --muted: #e2e8f0;
     }
@@ -25,190 +25,195 @@
       background: var(--bg); overflow-x: hidden; display: flex; justify-content: center;
     }
 
-    /* محیط هایپر سه‌بعدی */
-    .hyper-bg {
+    /* محیط سه‌بعدی لایه‌لایه */
+    .stage-bg {
       position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(circle at 12% 14%, rgba(255, 59, 92, 0.34), transparent 48%),
-        radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.38), transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.28), transparent 55%),
-        linear-gradient(180deg, #02040a 0%, #07122b 52%, #02040a 100%);
+        radial-gradient(circle at 12% 10%, rgba(255, 42, 85, 0.36), transparent 46%),
+        radial-gradient(circle at 88% 14%, rgba(56, 189, 248, 0.42), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(29, 78, 216, 0.35), transparent 58%),
+        linear-gradient(180deg, #02040b 0%, #07132f 52%, #02040b 100%);
     }
-    .hyper-grid {
-      position: absolute; left: -45%; right: -45%; bottom: -32%; height: 74%;
-      transform: perspective(560px) rotateX(68deg);
+    .grid-3d {
+      position: absolute; left: -50%; right: -50%; bottom: -34%; height: 76%;
+      transform: perspective(520px) rotateX(69deg);
       background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.34) 1.5px, transparent 1.5px),
-        linear-gradient(to bottom, rgba(255, 59, 92, 0.28) 1.5px, transparent 1.5px);
-      background-size: 52px 52px;
-      animation: roadFlow 3.6s linear infinite;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.96), transparent 86%);
+        linear-gradient(to right, rgba(56, 189, 248, 0.38) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(255, 42, 85, 0.3) 1.5px, transparent 1.5px);
+      background-size: 54px 54px;
+      animation: gridRun 3.2s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.98), transparent 85%);
     }
-    @keyframes roadFlow { from { background-position: 0 0; } to { background-position: 0 104px; } }
+    @keyframes gridRun { from { background-position: 0 0; } to { background-position: 0 108px; } }
 
     .shell {
       width: 100%; max-width: 450px; min-height: 100dvh;
-      padding: calc(10px + env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));
       display: flex; flex-direction: column; gap: 12px; align-items: center;
     }
 
     .topbar { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .topbar a, .topbar button {
-      background: linear-gradient(180deg, #1d356b, #081024);
-      border: 1.5px solid rgba(125, 211, 252, 0.55); border-radius: 15px;
+      background: linear-gradient(180deg, #233f7e, #091229);
+      border: 1.5px solid rgba(125, 211, 252, 0.65); border-radius: 16px;
       padding: 10px 6px; color: #fff; text-decoration: none; font-family: inherit;
       font-size: 12px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 6px 0 #020612, 0 0 18px rgba(56, 189, 248, 0.22);
-      transition: transform 0.1s ease;
+      box-shadow: 0 6px 0 #020510, 0 0 20px rgba(56, 189, 248, 0.25);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
     }
-    .topbar a:active, .topbar button:active { transform: translateY(3px); box-shadow: 0 3px 0 #020612; }
 
-    .hyper-card {
+    .panel-3d {
       width: 100%;
-      background: linear-gradient(160deg, rgba(20, 38, 82, 0.96), rgba(6, 12, 28, 0.98));
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      border-radius: 28px; padding: 20px 16px;
+      background: linear-gradient(155deg, rgba(24, 45, 96, 0.96), rgba(6, 12, 28, 0.99));
+      border: 1.5px solid rgba(125, 211, 252, 0.65);
+      border-radius: 30px; padding: 22px 16px;
       box-shadow:
-        0 12px 0 #020612,
-        0 28px 65px rgba(0, 0, 0, 0.78),
-        0 0 35px rgba(37, 99, 235, 0.25),
-        inset 0 2px 0 rgba(255, 255, 255, 0.22);
-      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+        0 14px 0 #020510,
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(37, 99, 235, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.28);
+      animation: cardPop 0.28s ease;
     }
-    @keyframes popIn { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cardPop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    .badge-hyper {
+    .pill-gold {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       font-size: 12px; font-weight: 900; color: #090d16;
-      background: linear-gradient(90deg, #ffe066, #ffbe2e, #ff7b54);
+      background: linear-gradient(90deg, #fff099, #ffbe2e, #ff6b6b);
       padding: 6px 16px; border-radius: 999px; margin-bottom: 10px;
-      box-shadow: 0 0 22px rgba(255, 190, 46, 0.65);
+      box-shadow: 0 4px 0 #78350f, 0 0 24px rgba(255, 190, 46, 0.7);
     }
 
-    h1 {
+    /* فونت برجسته و دارای عمق واقعی */
+    .title-3d {
       margin: 0 0 8px;
       font-family: "Lalezar", "Vazirmatn", sans-serif;
-      font-size: clamp(28px, 7vw, 38px); font-weight: 400; letter-spacing: 0.3px;
-      background: linear-gradient(180deg, #ffffff 10%, #7dd3fc 65%, #38bdf8 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.55));
+      font-size: clamp(30px, 7.6vw, 42px); font-weight: 400; letter-spacing: 0.4px;
+      color: #ffffff;
+      text-shadow:
+        0 1px 0 #7dd3fc,
+        0 2px 0 #0284c7,
+        0 3px 0 #1e3a8a,
+        0 6px 0 #050b1c,
+        0 12px 24px rgba(56, 189, 248, 0.65);
     }
 
-    .lead { margin: 0 auto; max-width: 660px; font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.75; }
+    .desc-3d {
+      margin: 0 auto; max-width: 700px; font-size: 14px; font-weight: 800; color: var(--muted);
+      line-height: 1.8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
 
-    .sec-title {
-      margin: 18px 0 10px; font-size: 14px; font-weight: 900; color: #ffe066;
-      text-shadow: 0 0 12px rgba(255, 224, 102, 0.45);
+    .sec-3d {
+      margin: 18px 0 10px; font-size: 15px; font-weight: 900; color: #ffe066;
+      text-shadow: 0 2px 0 #78350f, 0 0 16px rgba(255, 224, 102, 0.55);
     }
 
     .grid-pick { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .choice-3d {
-      background: linear-gradient(180deg, #172b5e, #0a142e);
-      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.42);
-      border-radius: 18px; padding: 14px 12px; font-family: inherit; cursor: pointer;
+    .btn-choice {
+      background: linear-gradient(180deg, #1b316b, #0a142e);
+      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.48);
+      border-radius: 19px; padding: 14px 12px; font-family: inherit; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      box-shadow: 0 7px 0 #020612, 0 12px 24px rgba(0, 0, 0, 0.5);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 7px 0 #020510, 0 14px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+      transition: transform 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease;
     }
-    .choice-3d:hover { transform: translateY(-3px); border-color: var(--neon-blue); }
-    .choice-3d:active { transform: translateY(4px); box-shadow: 0 3px 0 #020612; }
-    .choice-3d strong { font-size: 15px; font-weight: 900; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
-    .choice-3d small { font-size: 11.5px; color: #cbd5e1; font-weight: 700; }
-    .choice-3d.active {
-      border-color: #7dd3fc;
-      background: linear-gradient(180deg, #2563eb, #0e7490);
-      box-shadow: 0 7px 0 #082f49, 0 0 28px rgba(56, 189, 248, 0.72);
+    .btn-choice:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .btn-choice:active { transform: translateY(4px); box-shadow: 0 3px 0 #020510; }
+    .btn-choice strong { font-size: 15.5px; font-weight: 900; text-shadow: 0 2px 0 #050b1c; }
+    .btn-choice small { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+    .btn-choice.active {
+      border-color: #bae6fd;
+      background: linear-gradient(180deg, #2563eb, #0369a1);
+      box-shadow: 0 7px 0 #082f49, 0 0 30px rgba(56, 189, 248, 0.8);
     }
 
-    .btn-launch {
-      width: 100%; border: none; border-radius: 18px; padding: 14px; margin-top: 16px;
-      font-family: "Lalezar", "Vazirmatn", sans-serif; font-size: 22px; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 45%, #ff3b5c 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      box-shadow: 0 8px 0 #090d16, 0 0 32px rgba(56, 189, 248, 0.5);
-      transition: transform 0.12s ease;
+    .btn-go {
+      width: 100%; border: none; border-radius: 20px; padding: 15px; margin-top: 16px;
+      font-family: "Lalezar", "Vazirmatn", sans-serif; font-size: 24px; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 45%, #ff2a55 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 9px 0 #070c1a, 0 0 36px rgba(56, 189, 248, 0.55);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
     }
-    .btn-launch:active { transform: translateY(4px); box-shadow: 0 4px 0 #090d16; }
+    .btn-go:active { transform: translateY(4px); box-shadow: 0 4px 0 #070c1a; }
 
-    .btn-sub {
-      width: 100%; border-radius: 16px; padding: 12px; margin-top: 9px;
+    .btn-ghost {
+      width: 100%; border-radius: 17px; padding: 12px; margin-top: 9px;
       font-family: inherit; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer;
       background: linear-gradient(180deg, #1e293b, #0b1326);
-      border: 1.5px solid rgba(148, 163, 184, 0.5);
-      box-shadow: 0 5px 0 #020612;
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      box-shadow: 0 6px 0 #020510;
     }
 
     .hud { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
-    .hud-box {
-      background: linear-gradient(180deg, #192f66, #070e22);
-      border: 1.5px solid rgba(125, 211, 252, 0.48); border-radius: 16px; padding: 9px 4px;
-      box-shadow: 0 6px 0 #020612;
+    .hud-item {
+      background: linear-gradient(180deg, #1e3573, #070e22);
+      border: 1.5px solid rgba(125, 211, 252, 0.55); border-radius: 17px; padding: 9px 4px;
+      box-shadow: 0 6px 0 #020510;
     }
-    .hud-box span { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
-    .hud-box strong { font-size: 17px; font-weight: 900; color: #ffe066; text-shadow: 0 0 12px rgba(255, 224, 102, 0.45); }
+    .hud-item span { display: block; font-size: 10.5px; color: #cbd5e1; font-weight: 800; }
+    .hud-item strong { font-size: 18px; font-weight: 900; color: #ffe066; text-shadow: 0 2px 0 #78350f; }
 
     .timer-track {
-      width: 100%; height: 12px; background: #030712; border-radius: 999px; overflow: hidden;
-      border: 1.5px solid rgba(125, 211, 252, 0.4); margin-bottom: 14px;
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.85);
+      width: 100%; height: 12px; background: #020612; border-radius: 999px; overflow: hidden;
+      border: 1.5px solid rgba(125, 211, 252, 0.45); margin-bottom: 14px;
     }
     .timer-fill {
       height: 100%; width: 100%;
-      background: linear-gradient(90deg, var(--neon-green), var(--neon-amber), var(--neon-red));
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
       transition: width 0.14s linear;
     }
 
     .q-tools { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .q-cat { font-size: 12.5px; font-weight: 900; color: #7dd3fc; }
+    .q-cat { font-size: 13px; font-weight: 900; color: #7dd3fc; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
     .tools-bar { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
-    .tool-chip {
-      background: linear-gradient(180deg, #1d356b, #0c1733); color: #fff;
-      border: 1.5px solid rgba(255, 224, 102, 0.6); border-radius: 12px;
+    .tool-btn {
+      background: linear-gradient(180deg, #213c7d, #0d1836); color: #fff;
+      border: 1.5px solid rgba(255, 224, 102, 0.65); border-radius: 13px;
       padding: 6px 11px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 4px 0 #020612;
+      box-shadow: 0 4px 0 #020510;
     }
-    .tool-chip.armed { background: linear-gradient(180deg, #f59e0b, #b45309); color: #090d16; }
-    .tool-chip:disabled { opacity: 0.35; cursor: not-allowed; }
+    .tool-btn.armed { background: linear-gradient(180deg, #fbbf24, #b45309); color: #090d16; }
+    .tool-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .question-box {
-      margin: 0 0 16px; font-size: clamp(17px, 4.6vw, 22px); font-weight: 900; line-height: 1.75;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+    .q-text {
+      margin: 0 0 16px; font-size: clamp(18px, 4.8vw, 23px); font-weight: 900; line-height: 1.8;
+      text-shadow: 0 2px 0 #050b1c, 0 6px 20px rgba(0, 0, 0, 0.85);
     }
 
     .options-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
-    .opt-hyper {
-      background: linear-gradient(180deg, #162959, #091229);
-      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.45);
-      border-radius: 18px; padding: 14px 12px; font-family: inherit;
-      font-size: 14px; font-weight: 800; line-height: 1.65; cursor: pointer;
-      box-shadow: 0 6px 0 #020612, 0 12px 24px rgba(0,0,0,0.45);
-      transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    .opt-btn {
+      background: linear-gradient(180deg, #192e64, #091229);
+      color: #fff; border: 1.5px solid rgba(148, 163, 184, 0.48);
+      border-radius: 19px; padding: 14px 12px; font-family: inherit;
+      font-size: 14.5px; font-weight: 800; line-height: 1.68; cursor: pointer;
+      box-shadow: 0 6px 0 #020510, 0 12px 24px rgba(0,0,0,0.5);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.75);
     }
-    .opt-hyper:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--neon-blue); }
-    .opt-hyper:disabled { cursor: default; }
-    .opt-hyper.eliminated { opacity: 0.2; text-decoration: line-through; pointer-events: none; }
+    .opt-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.eliminated { opacity: 0.2; text-decoration: line-through; pointer-events: none; }
 
     /* آبی برای درست، قرمز برای انتخاب غلط */
-    .opt-hyper.is-correct {
+    .opt-btn.is-correct {
       background: linear-gradient(180deg, #2563eb, #0284c7);
-      border-color: #bae6fd; color: #fff;
-      box-shadow: 0 6px 0 #0c4a6e, 0 0 34px rgba(56, 189, 248, 0.95);
+      border-color: #e0f2fe; color: #fff;
+      box-shadow: 0 6px 0 #082f49, 0 0 36px rgba(56, 189, 248, 0.98);
       transform: scale(1.02);
     }
-    .opt-hyper.is-wrong {
-      background: linear-gradient(180deg, #ff3b5c, #991b1b);
-      border-color: #fecdd3; color: #fff;
-      box-shadow: 0 6px 0 #450a0a, 0 0 34px rgba(255, 59, 92, 0.95);
-      animation: shakeIt 0.32s ease;
+    .opt-btn.is-wrong {
+      background: linear-gradient(180deg, #ff2a55, #991b1b);
+      border-color: #ffe4e6; color: #fff;
+      box-shadow: 0 6px 0 #450a0a, 0 0 36px rgba(255, 42, 85, 0.98);
+      animation: shakeOpt 0.3s ease;
     }
-    @keyframes shakeIt { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+    @keyframes shakeOpt { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
 
     .review-list { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
     .review-card {
-      background: linear-gradient(180deg, #130b1d, #060b18);
-      border: 1.5px solid rgba(255, 59, 92, 0.65); border-radius: 18px; padding: 14px;
-      font-size: 13px; line-height: 1.7; box-shadow: 0 6px 0 #020612;
+      background: linear-gradient(180deg, #160c22, #060b18);
+      border: 1.5px solid rgba(255, 42, 85, 0.72); border-radius: 19px; padding: 14px;
+      font-size: 13px; line-height: 1.75; box-shadow: 0 6px 0 #020510;
     }
     .review-card h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 900; }
     .rev-wrong { color: #fda4af; font-weight: 900; }
@@ -217,25 +222,25 @@
 
     .rank-banner {
       margin-top: 12px; padding: 13px; border-radius: 16px;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.45), rgba(255, 59, 92, 0.35));
-      border: 1.5px solid #7dd3fc; font-size: 15px; font-weight: 900;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(255, 42, 85, 0.4));
+      border: 1.5px solid #bae6fd; font-size: 15.5px; font-weight: 900;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.4);
     }
     .sync-msg { margin-top: 8px; font-size: 12.5px; font-weight: 900; color: #ffe066; }
     .hidden { display: none !important; }
 
     @media (min-width: 900px) {
-      .shell { max-width: 1120px; padding: 22px 32px 48px; gap: 16px; }
+      .shell { max-width: 1140px; padding: 22px 32px 48px; gap: 16px; }
       .grid-pick.cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-pick.levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-      .hyper-card { padding: 28px 26px; }
-      .hud-box strong { font-size: 21px; }
+      .panel-3d { padding: 30px 28px; }
+      .hud-item strong { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="hyper-bg"><div class="hyper-grid"></div></div>
+  <div class="stage-bg"><div class="grid-3d"></div></div>
 
   <div class="shell">
     <div class="topbar">
@@ -244,68 +249,68 @@
       <button id="soundToggle">🔊 صدا روشن</button>
     </div>
 
-    <div class="hyper-card" id="startView">
-      <div class="badge-hyper">🔥 هایپر سه‌بعدی • فیدبک آبی/قرمز • ضدتکرار</div>
-      <h1>کوییز تخصصی موتورسواری</h1>
-      <p class="lead">پاسخ درست با <strong>آبی نئونی</strong> و انتخاب غلط با <strong>قرمز</strong> بلافاصله مشخص می‌شود؛ در پایان هم لیست مرور غلط‌ها همراه با توضیح فنی می‌آید.</p>
+    <div class="panel-3d" id="startView">
+      <div class="pill-gold">🔥 بانک پویای ضدتکرار • فیدبک آبی/قرمز • سه‌بعدی</div>
+      <h1 class="title-3d">کوییز تخصصی موتورسواری</h1>
+      <p class="desc-3d">پاسخ درست با <strong>آبی نئونی</strong> و انتخاب غلط با <strong>قرمز</strong> بلافاصله مشخص می‌شود؛ در پایان هم لیست مرور غلط‌ها همراه با توضیح فنی می‌آید.</p>
 
-      <div class="sec-title">۱. انتخاب دسته‌بندی</div>
+      <div class="sec-3d">۱. انتخاب دسته‌بندی</div>
       <div class="grid-pick cats" id="catPicker">
-        <button class="choice-3d active" data-cat="general"><strong>🏍️ اطلاعات عمومی موتور</strong><small>مفاهیم و قوانین</small></button>
-        <button class="choice-3d" data-cat="trivia"><strong>⚡ دانستنی‌های جالب</strong><small>حقایق و تاریخچه</small></button>
-        <button class="choice-3d" data-cat="parts"><strong>🛠️ بدنه و قطعات موتور</strong><small>ایمنی، ترمز و زنجیر</small></button>
-        <button class="choice-3d" data-cat="safety"><strong>🪖 ایمنی و تجهیزات</strong><small>کلاه و استانداردها</small></button>
-        <button class="choice-3d" data-cat="mixed" style="grid-column:1/-1;"><strong>🔥 ترکیبی (آزمون جامع)</strong><small>میکس همه‌جانبه از همه دسته‌ها</small></button>
+        <button class="btn-choice active" data-cat="general"><strong>🏍️ اطلاعات عمومی موتور</strong><small>مفاهیم و قوانین</small></button>
+        <button class="btn-choice" data-cat="trivia"><strong>⚡ دانستنی‌های جالب</strong><small>حقایق و تاریخچه</small></button>
+        <button class="btn-choice" data-cat="parts"><strong>🛠️ بدنه و قطعات موتور</strong><small>ایمنی، ترمز و زنجیر</small></button>
+        <button class="btn-choice" data-cat="safety"><strong>🪖 ایمنی و تجهیزات</strong><small>کلاه و استانداردها</small></button>
+        <button class="btn-choice" data-cat="mixed" style="grid-column:1/-1;"><strong>🔥 ترکیبی (آزمون جامع)</strong><small>میکس همه‌جانبه از همه دسته‌ها</small></button>
       </div>
 
-      <div class="sec-title">۲. انتخاب سطح سختی</div>
+      <div class="sec-3d">۲. انتخاب سطح سختی</div>
       <div class="grid-pick levels" id="levelPicker">
-        <button class="choice-3d active" data-level="easy"><strong>آسان • ×۱</strong><small>۱۵ ثانیه</small></button>
-        <button class="choice-3d" data-level="medium"><strong>متوسط • ×۱.۵</strong><small>۱۲ ثانیه</small></button>
-        <button class="choice-3d" data-level="hard"><strong>سخت • ×۲</strong><small>۹ ثانیه</small></button>
+        <button class="btn-choice active" data-level="easy"><strong>آسان • ×۱</strong><small>۱۵ ثانیه</small></button>
+        <button class="btn-choice" data-level="medium"><strong>متوسط • ×۱.۵</strong><small>۱۲ ثانیه</small></button>
+        <button class="btn-choice" data-level="hard"><strong>سخت • ×۲</strong><small>۹ ثانیه</small></button>
       </div>
 
-      <button class="btn-launch" id="startBtn">🚀 شروع مسابقه کوییز</button>
+      <button class="btn-go" id="startBtn">🚀 شروع مسابقه کوییز</button>
     </div>
 
     <div id="quizView" class="hidden" style="width:100%;display:flex;flex-direction:column;gap:12px;">
       <div class="hud">
-        <div class="hud-box"><span>سوال</span><strong id="progVal">1/6</strong></div>
-        <div class="hud-box"><span>زمان</span><strong id="timeVal">15s</strong></div>
-        <div class="hud-box"><span>استریک</span><strong id="streakVal">0</strong></div>
-        <div class="hud-box"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
+        <div class="hud-item"><span>سوال</span><strong id="progVal">1/6</strong></div>
+        <div class="hud-item"><span>زمان</span><strong id="timeVal">15s</strong></div>
+        <div class="hud-item"><span>استریک</span><strong id="streakVal">0</strong></div>
+        <div class="hud-item"><span>امتیاز</span><strong id="scoreVal">0</strong></div>
       </div>
 
-      <div class="hyper-card">
+      <div class="panel-3d">
         <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
         <div class="q-tools">
           <div class="q-cat" id="catBadge">دسته</div>
           <div class="tools-bar">
-            <button class="tool-chip" id="fiftyBtn">⛽ ۵۰/۵۰</button>
-            <button class="tool-chip" id="freezeBtn">❄️ +۵ ثانیه</button>
-            <button class="tool-chip" id="doubleBtn">🔥 ریسک ۲×</button>
+            <button class="tool-btn" id="fiftyBtn">⛽ ۵۰/۵۰</button>
+            <button class="tool-btn" id="freezeBtn">❄️ +۵ ثانیه</button>
+            <button class="tool-btn" id="doubleBtn">🔥 ریسک ۲×</button>
           </div>
         </div>
-        <h2 class="question-box" id="qText">—</h2>
+        <h2 class="q-text" id="qText">—</h2>
         <div class="options-grid" id="optionsBox"></div>
       </div>
     </div>
 
-    <div class="hyper-card hidden" id="resultView">
-      <div class="badge-hyper">🏁 کارنامه نهایی</div>
-      <h1>نتیجهٔ کوییز</h1>
-      <p class="lead" id="resSummary">—</p>
+    <div class="panel-3d hidden" id="resultView">
+      <div class="pill-gold">🏁 کارنامه نهایی</div>
+      <h1 class="title-3d">نتیجهٔ کوییز</h1>
+      <p class="desc-3d" id="resSummary">—</p>
       <div class="rank-banner" id="rankBox">—</div>
       <div class="sync-msg" id="syncBadge"></div>
 
       <div id="reviewContainer">
-        <h3 class="sec-title" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده</h3>
+        <h3 class="sec-3d" id="reviewHeading">مرور سوالات اشتباه و تایم‌اوت‌شده</h3>
         <div class="review-list" id="reviewList"></div>
       </div>
 
-      <button class="btn-sub hidden" id="practiceWrongBtn">🎯 تمرین دوبارهٔ فقط غلط‌ها (بدون تایمر)</button>
-      <button class="btn-launch" id="shareBtn">📋 کپی متن چالش برای دوستان</button>
-      <button class="btn-sub" id="retryBtn">🔄 شروع کوییز جدید</button>
+      <button class="btn-ghost hidden" id="practiceWrongBtn">🎯 تمرین دوبارهٔ فقط غلط‌ها (بدون تایمر)</button>
+      <button class="btn-go" id="shareBtn">📋 کپی متن چالش برای دوستان</button>
+      <button class="btn-ghost" id="retryBtn">🔄 شروع کوییز جدید</button>
     </div>
   </div>
 
@@ -340,13 +345,13 @@
       e.target.textContent = soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
     });
 
-    document.querySelectorAll("#catPicker .choice-3d").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#catPicker .btn-choice").forEach((b) => b.addEventListener("click", () => {
       selectedCat = b.dataset.cat;
-      document.querySelectorAll("#catPicker .choice-3d").forEach((x) => x.classList.toggle("active", x===b));
+      document.querySelectorAll("#catPicker .btn-choice").forEach((x) => x.classList.toggle("active", x===b));
     }));
-    document.querySelectorAll("#levelPicker .choice-3d").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#levelPicker .btn-choice").forEach((b) => b.addEventListener("click", () => {
       selectedLevel = b.dataset.level;
-      document.querySelectorAll("#levelPicker .choice-3d").forEach((x) => x.classList.toggle("active", x===b));
+      document.querySelectorAll("#levelPicker .btn-choice").forEach((x) => x.classList.toggle("active", x===b));
     }));
 
     async function startQuiz(wrongItems = null) {
@@ -371,8 +376,8 @@
       document.getElementById("catBadge").textContent = practiceMode ? "🎯 تمرین مجدد غلط‌ها" : `${catLabel} • ${cfg.label}`;
       document.getElementById("qText").textContent = q.q;
       const box = document.getElementById("optionsBox");
-      box.innerHTML = q.options.map((opt, i) => `<button class="opt-hyper" data-i="${i}">${opt}</button>`).join("");
-      box.querySelectorAll(".opt-hyper").forEach((btn) => btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.i))));
+      box.innerHTML = q.options.map((opt, i) => `<button class="opt-btn" data-i="${i}">${opt}</button>`).join("");
+      box.querySelectorAll(".opt-btn").forEach((btn) => btn.addEventListener("click", () => submitAnswer(Number(btn.dataset.i))));
       if (practiceMode) { document.getElementById("timeVal").textContent = "∞"; document.getElementById("timerFill").style.width = "100%"; return; }
       timeLeft = cfg.time; updateTimerUI(cfg.time);
       timerId = setInterval(() => { timeLeft -= 0.1; if (timeLeft <= 0) { timeLeft = 0; clearInterval(timerId); submitAnswer(-1); } updateTimerUI(cfg.time); }, 100);
@@ -388,7 +393,7 @@
       fiftyUsed = true; fiftyBtn.disabled = true; tone(600, 0.06);
       const q = questions[idx];
       const wrong = [0,1,2,3].filter((i) => i !== q.answer).sort(() => Math.random()-0.5).slice(0,2);
-      document.querySelectorAll("#optionsBox .opt-hyper").forEach((btn) => { if (wrong.includes(Number(btn.dataset.i))) btn.classList.add("eliminated"); });
+      document.querySelectorAll("#optionsBox .opt-btn").forEach((btn) => { if (wrong.includes(Number(btn.dataset.i))) btn.classList.add("eliminated"); });
     });
 
     freezeBtn.addEventListener("click", () => {
@@ -406,7 +411,7 @@
     function submitAnswer(choiceIdx) {
       if (locked) return; locked = true; clearInterval(timerId);
       const q = questions[idx], cfg = LEVEL_CFG[selectedLevel];
-      const btns = Array.from(document.querySelectorAll("#optionsBox .opt-hyper"));
+      const btns = Array.from(document.querySelectorAll("#optionsBox .opt-btn"));
       btns.forEach((b) => (b.disabled = true));
       if (btns[q.answer]) btns[q.answer].classList.add("is-correct");
       if (choiceIdx >= 0 && choiceIdx !== q.answer && btns[choiceIdx]) btns[choiceIdx].classList.add("is-wrong");
