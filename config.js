@@ -1,37 +1,132 @@
-window.VirazhinoHub = {
-  // کلیدهای Supabase را بعداً اینجا می‌گذاریم (فعلاً خالی بماند)
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-
-  storageKey: "virazhino_arcade_v1",
-
-  loadState() {
-    try {
-      const raw = localStorage.getItem(this.storageKey);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return {
-      profile: { username: "مهمان ویراژینو", avatar: "🏍️", bio: "" },
-      scores: {}
-    };
-  },
-
-  saveState(state) {
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(state));
-    } catch (e) {}
-  },
-
-  saveScore(gameSlug, score, stage = 1) {
-    const state = this.loadState();
-    const prev = state.scores[gameSlug] || { bestScore: 0, bestStage: 1, plays: 0 };
-    state.scores[gameSlug] = {
-      bestScore: Math.max(prev.bestScore, Number(score) || 0),
-      bestStage: Math.max(prev.bestStage, Number(stage) || 1),
-      plays: prev.plays + 1,
-      updatedAt: new Date().toISOString()
-    };
-    this.saveState(state);
-    return state.scores[gameSlug];
-  }
+window.VIRAZHINO_SUPABASE = {
+  url: "https://jaoypokgavkwrgncpjaj.supabase.co",
+  key: "sb_publishable_0PCuU9rceiSvhuLWZgCtrA_0XAjz4yA",
+  table: "arcade_scores"
 };
+
+(function () {
+  const STORAGE_KEYS = {
+    playerId: "virazhino_player_id_v1",
+    profile: "virazhino_profile_v1",
+    scores: "virazhino_scores_v1"
+  };
+
+  function getPlayerId() {
+    let id = localStorage.getItem(STORAGE_KEYS.playerId);
+    if (!id) {
+      id = "p_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      localStorage.setItem(STORAGE_KEYS.playerId, id);
+    }
+    return id;
+  }
+
+  function getProfile() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.profile);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          username: parsed.username || "مهمان ویراژینو",
+          avatar: parsed.avatar || "🏍️"
+        };
+      }
+    } catch (_) {}
+    return { username: "مهمان ویراژینو", avatar: "🏍️" };
+  }
+
+  function saveProfile(profile) {
+    const clean = {
+      username: (profile?.username || "مهمان ویراژینو").trim() || "مهمان ویراژینو",
+      avatar: profile?.avatar || "🏍️"
+    };
+    localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(clean));
+    return clean;
+  }
+
+  function getLocalScores() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.scores);
+      return raw ? JSON.parse(raw) : { moto_snake: 0, reflex: 0 };
+    } catch (_) {
+      return { moto_snake: 0, reflex: 0 };
+    }
+  }
+
+  function saveLocalScore(game, score) {
+    const scores = getLocalScores();
+    const numeric = Number(score) || 0;
+    if (numeric > (scores[game] || 0)) {
+      scores[game] = numeric;
+    }
+    localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(scores));
+    return scores;
+  }
+
+  async function syncScoreToSupabase(game, bestScore) {
+    const cfg = window.VIRAZHINO_SUPABASE;
+    if (!cfg?.url || !cfg?.key) return { ok: false, reason: "missing_config" };
+
+    const profile = getProfile();
+    const playerId = getPlayerId();
+    const payload = {
+      player_id: playerId,
+      username: profile.username,
+      avatar: profile.avatar,
+      game,
+      best_score: Number(bestScore) || 0,
+      updated_at: new Date().toISOString()
+    };
+
+    try {
+      const res = await fetch(
+        `${cfg.url}/rest/v1/${cfg.table}?on_conflict=player_id,game`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: cfg.key,
+            Authorization: `Bearer ${cfg.key}`,
+            Prefer: "resolution=merge-duplicates,return=representation"
+          },
+          body: JSON.stringify(payload)
+        }
+      );
+      return { ok: res.ok, status: res.status };
+    } catch (err) {
+      return { ok: false, reason: String(err) };
+    }
+  }
+
+  async function fetchLeaderboard(game, limit = 10) {
+    const cfg = window.VIRAZHINO_SUPABASE;
+    if (!cfg?.url || !cfg?.key) return [];
+
+    const gameFilter = game ? `&game=eq.${encodeURIComponent(game)}` : "";
+    const url =
+      `${cfg.url}/rest/v1/${cfg.table}?select=player_id,username,avatar,game,best_score,updated_at` +
+      `${gameFilter}&order=best_score.desc,updated_at.asc&limit=${limit}`;
+
+    try {
+      const res = await fetch(url, {
+        headers: {
+          apikey: cfg.key,
+          Authorization: `Bearer ${cfg.key}`
+        }
+      });
+      if (!res.ok) return [];
+      return await res.json();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  window.VirazhinoHub = {
+    getPlayerId,
+    getProfile,
+    saveProfile,
+    getLocalScores,
+    saveLocalScore,
+    syncScoreToSupabase,
+    fetchLeaderboard
+  };
+})();
