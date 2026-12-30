@@ -8,7 +8,8 @@ window.VIRAZHINO_SUPABASE = {
   const STORAGE_KEYS = {
     playerId: "virazhino_player_id_v1",
     profile: "virazhino_profile_v1",
-    scores: "virazhino_scores_v1"
+    scores: "virazhino_scores_v1",
+    pendingQueue: "virazhino_pending_sync_v1"
   };
 
   function getPlayerId() {
@@ -26,7 +27,7 @@ window.VIRAZHINO_SUPABASE = {
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          username: (parsed.username || "مهمان ویراژینو").trim() || "مهمان ویراژینو",
+          username: (parsed.username || "مهمان ویراژینو").trim().slice(0, 24) || "مهمان ویراژینو",
           avatar: parsed.avatar || "🏍️"
         };
       }
@@ -36,7 +37,7 @@ window.VIRAZHINO_SUPABASE = {
 
   function saveProfile(profile) {
     const clean = {
-      username: (profile?.username || "مهمان ویراژینو").trim() || "مهمان ویراژینو",
+      username: (profile?.username || "مهمان ویراژینو").trim().slice(0, 24) || "مهمان ویراژینو",
       avatar: profile?.avatar || "🏍️"
     };
     localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(clean));
@@ -46,9 +47,14 @@ window.VIRAZHINO_SUPABASE = {
   function getLocalScores() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.scores);
-      return raw ? JSON.parse(raw) : { moto_snake: 0, reflex: 0 };
+      const parsed = raw ? JSON.parse(raw) : {};
+      return {
+        moto_snake: Number(parsed.moto_snake) || 0,
+        reflex: Number(parsed.reflex) || 0,
+        moto_quiz: Number(parsed.moto_quiz) || 0
+      };
     } catch (_) {
-      return { moto_snake: 0, reflex: 0 };
+      return { moto_snake: 0, reflex: 0, moto_quiz: 0 };
     }
   }
 
@@ -66,14 +72,55 @@ window.VIRAZHINO_SUPABASE = {
     return scores;
   }
 
+  function readQueue() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.pendingQueue) || "[]");
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeQueue(queue) {
+    localStorage.setItem(STORAGE_KEYS.pendingQueue, JSON.stringify(queue.slice(-30)));
+  }
+
+  async function postPayload(payload) {
+    const cfg = window.VIRAZHINO_SUPABASE;
+    const res = await fetch(`${cfg.url}/rest/v1/${cfg.table}?on_conflict=player_id,game`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: cfg.key,
+        Authorization: `Bearer ${cfg.key}`,
+        Prefer: "resolution=merge-duplicates,return=representation"
+      },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  }
+
+  async function flushPendingSync() {
+    const queue = readQueue();
+    if (!queue.length) return;
+    const remaining = [];
+    for (const item of queue) {
+      try {
+        const ok = await postPayload(item);
+        if (!ok) remaining.push(item);
+      } catch (_) {
+        remaining.push(item);
+      }
+    }
+    writeQueue(remaining);
+  }
+
   async function syncScoreToSupabase(game, bestScore) {
     const cfg = window.VIRAZHINO_SUPABASE;
     if (!cfg?.url || !cfg?.key) return { ok: false, reason: "missing_config" };
 
     const profile = getProfile();
-    const playerId = getPlayerId();
     const payload = {
-      player_id: playerId,
+      player_id: getPlayerId(),
       username: profile.username,
       avatar: profile.avatar,
       game,
@@ -82,22 +129,20 @@ window.VIRAZHINO_SUPABASE = {
     };
 
     try {
-      const res = await fetch(
-        `${cfg.url}/rest/v1/${cfg.table}?on_conflict=player_id,game`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: cfg.key,
-            Authorization: `Bearer ${cfg.key}`,
-            Prefer: "resolution=merge-duplicates,return=representation"
-          },
-          body: JSON.stringify(payload)
-        }
-      );
-      return { ok: res.ok, status: res.status };
+      const ok = await postPayload(payload);
+      if (!ok) {
+        const q = readQueue().filter((x) => x.game !== game);
+        q.push(payload);
+        writeQueue(q);
+        return { ok: false, queued: true };
+      }
+      await flushPendingSync();
+      return { ok: true };
     } catch (err) {
-      return { ok: false, reason: String(err) };
+      const q = readQueue().filter((x) => x.game !== game);
+      q.push(payload);
+      writeQueue(q);
+      return { ok: false, queued: true, reason: String(err) };
     }
   }
 
@@ -125,6 +170,10 @@ window.VIRAZHINO_SUPABASE = {
     }
   }
 
+  window.addEventListener("online", () => {
+    flushPendingSync();
+  });
+
   window.VirazhinoHub = {
     getPlayerId,
     getProfile,
@@ -132,6 +181,7 @@ window.VIRAZHINO_SUPABASE = {
     getLocalScores,
     saveLocalScore,
     syncScoreToSupabase,
+    flushPendingSync,
     fetchLeaderboard
   };
 })();
