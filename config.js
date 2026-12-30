@@ -55,7 +55,11 @@ window.VIRAZHINO_SUPABASE = {
   function saveLocalScore(game, score) {
     const scores = getLocalScores();
     const numeric = Number(score) || 0;
-    if (numeric > (scores[game] || 0)) {
+    if (game === "reflex") {
+      if (numeric > 0 && (!scores.reflex || numeric < scores.reflex)) {
+        scores.reflex = numeric;
+      }
+    } else if (numeric > (scores[game] || 0)) {
       scores[game] = numeric;
     }
     localStorage.setItem(STORAGE_KEYS.scores, JSON.stringify(scores));
@@ -102,9 +106,10 @@ window.VIRAZHINO_SUPABASE = {
     if (!cfg?.url || !cfg?.key) return [];
 
     const gameFilter = game ? `&game=eq.${encodeURIComponent(game)}` : "";
+    const order = game === "reflex" ? "best_score.asc,updated_at.asc" : "best_score.desc,updated_at.asc";
     const url =
       `${cfg.url}/rest/v1/${cfg.table}?select=player_id,username,avatar,game,best_score,updated_at` +
-      `${gameFilter}&order=best_score.desc,updated_at.asc&limit=${limit}`;
+      `${gameFilter}&order=${order}&limit=${limit}`;
 
     try {
       const res = await fetch(url, {
