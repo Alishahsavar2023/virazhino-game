@@ -136,7 +136,6 @@
     .btn-back:hover { transform: translateY(-2px); }
     .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
 
-    /* نوار پروفایل یک‌خطی و ضدِباگ در RTL */
     .player-bar {
       width: 100%;
       margin: 0 auto 32px;
@@ -145,27 +144,30 @@
       background: rgba(13, 20, 40, 0.92);
       border: 1px solid rgba(0, 229, 255, 0.35);
       display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: nowrap;
+      gap: 10px;
     }
     .player-meta {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+      width: auto;
+      overflow: hidden;
+    }
+    .player-meta strong,
+    .player-meta small {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .player-meta strong,
-    .player-meta small {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .btn-edit-profile {
-      flex-shrink: 0;
+      flex: 0 0 auto;
+      width: auto;
+      margin: 0;
       padding: 8px 14px;
       border-radius: 12px;
       border: 1px solid rgba(0, 229, 255, 0.4);
@@ -368,6 +370,24 @@
 
     .cta:hover { transform: translateZ(36px) translateY(-2px); }
     .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
+
+    #playerBar, .player-bar {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+    }
+    #playerBar > *, .player-bar > * {
+      width: auto !important;
+      min-width: 0 !important;
+    }
+    #editProfileBtn, .btn-edit-profile {
+      flex: 0 0 auto !important;
+      margin: 0 !important;
+      width: auto !important;
+    }
   </style>
 </head>
 <body>
