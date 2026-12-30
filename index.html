@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --card: rgba(15, 23, 42, 0.9);
-      --border: rgba(56, 189, 248, 0.28);
-      --cyan: #22d3ee;
-      --amber: #fbbf24;
+      --bg: #050913;
+      --card: rgba(15, 23, 42, 0.92);
+      --border: rgba(56, 189, 248, 0.3);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -28,8 +28,8 @@
       font-family: "Vazirmatn", system-ui, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 15%, rgba(251, 113, 133, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.2), transparent 45%),
         var(--bg);
       display: flex;
       justify-content: center;
@@ -52,20 +52,11 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--cyan);
-    }
-    .brand span {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 900; color: var(--cyan); }
+    .brand span { font-size: 11px; color: var(--muted); }
 
     .btn-shop {
-      background: linear-gradient(135deg, #e11d48, #be123c);
+      background: linear-gradient(135deg, #2563eb, #dc2626);
       color: #fff;
       text-decoration: none;
       padding: 9px 14px;
@@ -86,36 +77,16 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .profile-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .profile-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .avatar-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(34, 211, 238, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
     .profile-text { min-width: 0; }
-    .profile-name {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .profile-score {
-      font-size: 11px;
-      color: var(--amber);
-    }
+    .profile-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-score { font-size: 11px; color: var(--amber); }
 
     .btn-outline {
       background: rgba(30, 41, 59, 0.9);
@@ -130,40 +101,17 @@
       white-space: nowrap;
     }
 
-    .hero {
-      text-align: center;
-      padding: 8px 6px 2px;
-    }
+    .hero { text-align: center; padding: 6px 4px; }
     .pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--amber);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-block; font-size: 11px; font-weight: 700;
+      color: var(--amber); background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .hero h2 {
-      margin: 0 0 6px;
-      font-size: 23px;
-      font-weight: 900;
-    }
-    .hero p {
-      margin: 0 auto;
-      max-width: 560px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
+    .hero h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+    .hero p { margin: 0 auto; max-width: 580px; font-size: 13px; color: var(--muted); line-height: 1.65; }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
+    .games-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .game-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -175,129 +123,59 @@
       gap: 10px;
     }
     .game-tag {
-      align-self: flex-start;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      padding: 3px 9px;
-      border-radius: 999px;
+      align-self: flex-start; font-size: 11px; font-weight: 700;
+      color: var(--cyan); background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 3px 9px; border-radius: 999px;
     }
-    .game-card h3 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 900;
-    }
-    .game-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .game-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--amber);
-      font-weight: 700;
-    }
+    .game-card h3 { margin: 6px 0 4px; font-size: 18px; font-weight: 900; }
+    .game-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .game-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); font-weight: 700; }
     .btn-play {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, #06b6d4, #22d3ee);
-      color: #06131f;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 11px;
-      border-radius: 12px;
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #2563eb, #ef4444);
+      color: #fff; font-weight: 900; font-size: 14px;
+      padding: 11px; border-radius: 12px; margin-top: 8px;
     }
 
-    /* چیدمان دسکتاپ */
     @media (min-width: 768px) {
-      .shell {
-        max-width: 960px;
-        padding: 28px 24px 40px;
-        gap: 18px;
-      }
+      .shell { max-width: 960px; padding: 28px 24px 40px; gap: 18px; }
       .brand h1 { font-size: 24px; }
       .brand span { font-size: 13px; }
       .hero h2 { font-size: 32px; }
       .hero p { font-size: 15px; }
-      .games-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
+      .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
       .game-card { padding: 22px; border-radius: 22px; }
       .game-card h3 { font-size: 21px; }
     }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 360px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      width: 100%; max-width: 360px; background: #0f172a;
+      border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
     }
     .modal h3 { margin: 0; font-size: 16px; }
     .modal input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(148,163,184,0.35);
-      background: #020617;
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.35); background: #020617;
+      color: #fff; font-family: inherit; font-size: 14px;
     }
-    .avatar-picker {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
+    .avatar-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .avatar-opt {
-      background: #1e293b;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 8px 0;
-      font-size: 20px;
-      cursor: pointer;
+      background: #1e293b; border: 1px solid transparent;
+      border-radius: 10px; padding: 8px 0; font-size: 20px; cursor: pointer;
     }
-    .avatar-opt.active {
-      border-color: var(--cyan);
-      background: rgba(34, 211, 238, 0.16);
-    }
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .avatar-opt.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-save {
-      background: linear-gradient(135deg, #06b6d4, #22d3ee);
-      color: #06131f;
-      border: none;
-      border-radius: 10px;
-      padding: 9px;
-      font-family: inherit;
-      font-weight: 900;
-      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff; border: none; border-radius: 10px; padding: 9px;
+      font-family: inherit; font-weight: 900; cursor: pointer;
     }
   </style>
 </head>
@@ -323,7 +201,7 @@
     </div>
 
     <div class="hero">
-      <div class="pill">نئون • سرعت • نوستالژی</div>
+      <div class="pill">قرمز و آبی • سرعت • نوستالژی</div>
       <h2>مجموعه بازی‌های ویراژینو</h2>
       <p>چالش‌های سرعتی و خاطره‌انگیز موتورسواری را تجربه کن و رکوردت را ثبت کن.</p>
     </div>
@@ -340,7 +218,7 @@
             <span>بهترین زمان من</span>
             <span id="reflexBest">—</span>
           </div>
-          <a class="btn-play" href="./reflex.html" style="margin-top: 8px;">شروع چالش ⚡</a>
+          <a class="btn-play" href="./reflex.html">شروع چالش ⚡</a>
         </div>
       </div>
 
@@ -348,14 +226,14 @@
         <div>
           <span class="game-tag">نوستالژی و کاروان</span>
           <h3>کاروان ویراژینو</h3>
-          <p>با موتورهایت از میان موانع عبور کن، قطعات را جمع کن و رکورد کاروان را بشکن.</p>
+          <p>با لیدر آبی موتورسواران قرمز را جمع کن و از موانع جاده عبور کن.</p>
         </div>
         <div>
           <div class="game-meta">
             <span>بهترین رکورد من</span>
             <span id="snakeBest">0</span>
           </div>
-          <a class="btn-play" href="./moto-snake.html" style="margin-top: 8px;">شروع بازی 🏍️</a>
+          <a class="btn-play" href="./moto-snake.html">شروع بازی 🏍️</a>
         </div>
       </div>
     </div>
