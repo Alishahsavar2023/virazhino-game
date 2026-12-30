@@ -136,49 +136,47 @@
     .btn-back:hover { transform: translateY(-2px); }
     .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
 
-    .player-bar {
-      width: 100%;
-      margin: 0 auto 32px;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(13, 20, 40, 0.92);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    #playerBar, .player-bar {
+      width: 100% !important;
+      margin: 0 auto 32px !important;
+      padding: 12px 18px !important;
+      border-radius: 16px !important;
+      background: rgba(13, 20, 40, 0.92) !important;
+      border: 1px solid rgba(0, 229, 255, 0.35) !important;
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      align-items: center !important;
+      gap: 12px !important;
     }
     .player-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      width: auto;
-      overflow: hidden;
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
     }
     .player-meta strong,
     .player-meta small {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
     }
-    .btn-edit-profile {
-      flex: 0 0 auto;
-      width: auto;
-      margin: 0;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      background: rgba(0, 229, 255, 0.12);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+    #editProfileBtn, .btn-edit-profile {
+      grid-column: 2 !important;
+      justify-self: end !important;
+      width: auto !important;
+      margin: 0 !important;
+      padding: 8px 14px !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(0, 229, 255, 0.4) !important;
+      background: rgba(0, 229, 255, 0.12) !important;
+      color: #fff !important;
+      font-family: inherit !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      white-space: nowrap !important;
     }
-    .btn-edit-profile:hover { background: rgba(0, 229, 255, 0.22); }
+    .btn-edit-profile:hover { background: rgba(0, 229, 255, 0.22) !important; }
 
     .hero { text-align: center; margin-bottom: 36px; }
 
@@ -370,24 +368,6 @@
 
     .cta:hover { transform: translateZ(36px) translateY(-2px); }
     .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
-
-    #playerBar, .player-bar {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-    }
-    #playerBar > *, .player-bar > * {
-      width: auto !important;
-      min-width: 0 !important;
-    }
-    #editProfileBtn, .btn-edit-profile {
-      flex: 0 0 auto !important;
-      margin: 0 !important;
-      width: auto !important;
-    }
   </style>
 </head>
 <body>
