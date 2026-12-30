@@ -7,10 +7,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
+      --bg: #050913;
       --card: rgba(15, 23, 42, 0.92);
-      --border: rgba(56, 189, 248, 0.28);
-      --cyan: #22d3ee;
+      --border: rgba(56, 189, 248, 0.32);
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --red: #ef4444;
+      --amber: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -26,8 +29,8 @@
       font-family: "Vazirmatn", system-ui, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 10%, rgba(251, 113, 133, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.16), transparent 40%),
+        radial-gradient(circle at 18% 12%, rgba(239, 68, 68, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(37, 99, 235, 0.24), transparent 44%),
         var(--bg);
       display: flex;
       justify-content: center;
@@ -86,10 +89,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #04070e;
-      border: 1px solid var(--border);
+      background: #070d1a;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
       border-radius: 18px;
       overflow: hidden;
+      box-shadow: 0 0 32px rgba(37, 99, 235, 0.14), inset 0 0 24px rgba(0, 0, 0, 0.65);
     }
 
     canvas {
@@ -104,7 +108,8 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(2, 6, 23, 0.86);
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -115,7 +120,29 @@
     }
     .overlay.hidden { display: none; }
     .overlay h2 { margin: 0; font-size: 22px; font-weight: 900; }
-    .overlay p { margin: 0; font-size: 13px; color: var(--muted); }
+    .overlay p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot.blue { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+    .dot.red { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .dot.obs { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
     .btn-primary {
       width: 100%;
@@ -126,8 +153,8 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 900;
-      background: linear-gradient(135deg, #06b6d4, #22d3ee);
-      color: #06131f;
+      background: linear-gradient(135deg, #2563eb, #ef4444);
+      color: #fff;
       cursor: pointer;
     }
     .btn-secondary {
@@ -138,8 +165,8 @@
       padding: 10px;
       font-size: 13px;
       font-weight: 700;
-      background: rgba(159, 18, 57, 0.45);
-      border: 1px solid rgba(251, 113, 133, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       color: #fff;
     }
 
@@ -159,12 +186,15 @@
       font-weight: 900;
       cursor: pointer;
     }
+    .dpad button:active {
+      background: rgba(59, 130, 246, 0.35);
+      transform: scale(0.95);
+    }
     .dpad .empty { visibility: hidden; }
 
-    /* چیدمان دسکتاپ */
     @media (min-width: 768px) {
       .shell {
-        max-width: 820px;
+        max-width: 840px;
         height: auto;
         min-height: 100dvh;
         padding: 24px;
@@ -179,7 +209,7 @@
       .stat { padding: 14px; }
       .stat span { font-size: 12px; }
       .stat strong { font-size: 22px; }
-      .board-wrap { aspect-ratio: 1 / 1; max-height: 540px; width: 100%; }
+      .board-wrap { aspect-ratio: 1 / 1; max-height: 560px; width: 100%; }
       .dpad { display: none; }
     }
   </style>
@@ -199,11 +229,16 @@
     </div>
 
     <div class="board-wrap">
-      <canvas id="game" width="420" height="420"></canvas>
+      <canvas id="game" width="440" height="440"></canvas>
       <div class="overlay" id="overlay">
         <h2 id="ovTitle">🏍️ کاروان ویراژینو</h2>
-        <p id="ovText">با کلیدهای جهت‌دار یا لمس صفحه حرکت کن و امتیاز بگیر.</p>
-        <button class="btn-primary" id="startBtn">شروع بازی</button>
+        <p id="ovText">موتورسوار آبی را هدایت کن، موتورسواران قرمز را به کاروان اضافه کن و از موانع عبور کن.</p>
+        <div class="legend">
+          <span><i class="dot blue"></i> لیدر آبی</span>
+          <span><i class="dot red"></i> کاروان قرمز</span>
+          <span><i class="dot obs"></i> مانع جاده</span>
+        </div>
+        <button class="btn-primary" id="startBtn">شروع مسابقه</button>
         <a class="btn-secondary" href="./index.html">🏠 بازگشت به خانه</a>
       </div>
     </div>
@@ -223,19 +258,21 @@
     const hub = window.VirazhinoHub;
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
-    const GRID = 18;
+    const GRID = 16;
     const CELL = canvas.width / GRID;
 
-    let snake = [];
+    let riders = [];
     let dir = { x: 1, y: 0 };
     let nextDir = { x: 1, y: 0 };
-    let food = { x: 12, y: 9 };
+    let targetRider = { x: 11, y: 8 };
+    let obstacles = [];
     let score = 0;
     let best = hub.getLocalScores().moto_snake || 0;
     let running = false;
     let paused = false;
     let soundOn = true;
     let timer = null;
+    let pulse = 0;
 
     const scoreEl = document.getElementById("scoreVal");
     const bestEl = document.getElementById("bestVal");
@@ -249,7 +286,7 @@
 
     bestEl.textContent = best;
 
-    function beep(freq = 520, dur = 0.06) {
+    function beep(freq = 540, dur = 0.07) {
       if (!soundOn) return;
       try {
         const ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -262,38 +299,128 @@
       } catch (_) {}
     }
 
-    function placeFood() {
-      do {
-        food = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
-      } while (snake.some((s) => s.x === food.x && s.y === food.y));
+    function isOccupied(x, y) {
+      return (
+        riders.some((r) => r.x === x && r.y === y) ||
+        obstacles.some((o) => o.x === x && o.y === y) ||
+        (targetRider.x === x && targetRider.y === y)
+      );
+    }
+
+    function generateObstacles(count) {
+      obstacles = [];
+      let guard = 0;
+      while (obstacles.length < count && guard < 400) {
+        guard++;
+        const x = Math.floor(Math.random() * GRID);
+        const y = Math.floor(Math.random() * GRID);
+        // فاصله امن از محل شروع لیدر آبی
+        if (Math.abs(x - 6) <= 2 && Math.abs(y - 8) <= 2) continue;
+        if (!isOccupied(x, y)) obstacles.push({ x, y });
+      }
+    }
+
+    function placeTargetRider() {
+      let guard = 0;
+      while (guard < 400) {
+        guard++;
+        const x = Math.floor(Math.random() * GRID);
+        const y = Math.floor(Math.random() * GRID);
+        if (!riders.some((r) => r.x === x && r.y === y) && !obstacles.some((o) => o.x === x && o.y === y)) {
+          targetRider = { x, y };
+          return;
+        }
+      }
+    }
+
+    function drawRider(seg, isLeader, angle) {
+      const cx = seg.x * CELL + CELL / 2;
+      const cy = seg.y * CELL + CELL / 2;
+      const r = CELL * 0.44;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+
+      // هاله نئونی
+      ctx.shadowColor = isLeader ? "#3b82f6" : "#ef4444";
+      ctx.shadowBlur = isLeader ? 14 : 10;
+
+      // بدنه موتور
+      ctx.fillStyle = isLeader ? "#1d4ed8" : "#dc2626";
+      ctx.beginPath();
+      ctx.roundRect(-r, -r * 0.62, r * 2, r * 1.24, 6);
+      ctx.fill();
+
+      // کلاه ایمنی و شیشه
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = isLeader ? "#93c5fd" : "#fca5a5";
+      ctx.beginPath();
+      ctx.arc(r * 0.15, 0, r * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // چراغ جلو
+      ctx.fillStyle = isLeader ? "#fef08a" : "#fde047";
+      ctx.fillRect(r * 0.72, -r * 0.25, r * 0.26, r * 0.5);
+
+      ctx.restore();
+    }
+
+    function drawObstacle(obs) {
+      const x = obs.x * CELL + 3;
+      const y = obs.y * CELL + 3;
+      const s = CELL - 6;
+
+      ctx.save();
+      ctx.shadowColor = "#f59e0b";
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = "#b45309";
+      ctx.beginPath();
+      ctx.roundRect(x, y, s, s, 5);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(x + 3, y + s * 0.38, s - 6, s * 0.24);
+      ctx.restore();
     }
 
     function draw() {
-      ctx.fillStyle = "#04070e";
+      pulse += 0.12;
+      ctx.fillStyle = "#060b16";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = "rgba(56,189,248,0.08)";
+      // خطوط پیست
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+      ctx.lineWidth = 1;
       for (let i = 0; i <= GRID; i++) {
         ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, canvas.height); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(canvas.width, i * CELL); ctx.stroke();
       }
 
-      ctx.fillStyle = "#fb7185";
-      ctx.beginPath();
-      ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL * 0.36, 0, Math.PI * 2);
-      ctx.fill();
+      // موانع
+      obstacles.forEach(drawObstacle);
 
-      snake.forEach((seg, idx) => {
-        ctx.fillStyle = idx === 0 ? "#22d3ee" : "#0891b2";
-        ctx.fillRect(seg.x * CELL + 2, seg.y * CELL + 2, CELL - 4, CELL - 4);
-      });
+      // موتورسوار هدف (قرمز درخشان)
+      const tAngle = Math.sin(pulse) * 0.2;
+      drawRider(targetRider, false, tAngle);
+
+      // کاروان موتورسواران (از انتها به ابتدا تا لیدر آبی روی همه قرار گیرد)
+      for (let i = riders.length - 1; i >= 0; i--) {
+        const seg = riders[i];
+        const prev = riders[i - 1] || seg;
+        const dx = i === 0 ? dir.x : prev.x - seg.x;
+        const dy = i === 0 ? dir.y : prev.y - seg.y;
+        const angle = Math.atan2(dy, dx);
+        drawRider(seg, i === 0, angle);
+      }
     }
 
-    function endGame() {
+    function endGame(reasonText) {
       running = false;
       clearInterval(timer);
       stateEl.textContent = "پایان";
-      beep(190, 0.2);
+      beep(180, 0.22);
 
       const scores = hub.saveLocalScore("moto_snake", score);
       best = scores.moto_snake;
@@ -301,46 +428,62 @@
       hub.syncScoreToSupabase("moto_snake", best);
 
       ovTitle.textContent = "🏁 پایان کاروان!";
-      ovText.textContent = `امتیاز شما: ${score} | بهترین رکورد: ${best}`;
-      startBtn.textContent = "🔄 شروع دوباره";
+      ovText.textContent = `${reasonText} | امتیاز: ${score} | بهترین: ${best}`;
+      startBtn.textContent = "🔄 شروع مجدد";
       overlay.classList.remove("hidden");
     }
 
     function step() {
       if (!running || paused) return;
       dir = nextDir;
-      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      const head = { x: riders[0].x + dir.x, y: riders[0].y + dir.y };
 
-      if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID || snake.some((s) => s.x === head.x && s.y === head.y)) {
-        return endGame();
+      if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) {
+        return endGame("خروج از پیست");
+      }
+      if (obstacles.some((o) => o.x === head.x && o.y === head.y)) {
+        return endGame("برخورد با مانع جاده");
+      }
+      if (riders.some((r) => r.x === head.x && r.y === head.y)) {
+        return endGame("برخورد با کاروان");
       }
 
-      snake.unshift(head);
-      if (head.x === food.x && head.y === food.y) {
+      riders.unshift(head);
+      if (head.x === targetRider.x && head.y === targetRider.y) {
         score += 10;
         scoreEl.textContent = score;
-        beep(660, 0.07);
-        placeFood();
+        beep(720, 0.08);
+        if (score % 30 === 0 && obstacles.length < 14) {
+          generateObstacles(obstacles.length + 2);
+        }
+        placeTargetRider();
       } else {
-        snake.pop();
+        riders.pop();
       }
       draw();
     }
 
     function startGame() {
-      snake = [{ x: 6, y: 9 }, { x: 5, y: 9 }, { x: 4, y: 9 }];
+      riders = [
+        { x: 6, y: 8 },
+        { x: 5, y: 8 },
+        { x: 4, y: 8 }
+      ];
       dir = { x: 1, y: 0 };
       nextDir = { x: 1, y: 0 };
       score = 0;
       scoreEl.textContent = 0;
-      stateEl.textContent = "در حال حرکت";
+      stateEl.textContent = "در حرکت";
       paused = false;
       running = true;
       overlay.classList.add("hidden");
-      placeFood();
+
+      generateObstacles(5);
+      placeTargetRider();
       draw();
+
       clearInterval(timer);
-      timer = setInterval(step, 145);
+      timer = setInterval(step, 150);
     }
 
     function setDir(name) {
@@ -355,7 +498,7 @@
       if (!running) return;
       paused = !paused;
       pauseBtn.textContent = paused ? "▶ ادامه" : "⏸ مکث";
-      stateEl.textContent = paused ? "متوقف" : "در حال حرکت";
+      stateEl.textContent = paused ? "متوقف" : "در حرکت";
     });
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
@@ -371,6 +514,25 @@
       if (keyMap[e.key]) { e.preventDefault(); setDir(keyMap[e.key]); }
     });
 
+    // سوایپ لمسی روی بوم
+    let touchStart = null;
+    canvas.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    canvas.addEventListener("touchend", (e) => {
+      if (!touchStart) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? "right" : "left");
+      else setDir(dy > 0 ? "down" : "up");
+      touchStart = null;
+    }, { passive: true });
+
+    generateObstacles(5);
+    riders = [{ x: 6, y: 8 }, { x: 5, y: 8 }, { x: 4, y: 8 }];
     draw();
   </script>
 </body>
