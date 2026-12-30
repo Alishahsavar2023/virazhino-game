@@ -3,17 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آرکید ویراژینو | مجموعه بازی‌های سرعت و موتورسواری</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <title>آرکید ویراژینو | مجموعه بازی‌های ۳ بعدی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #04070e;
-      --neon-blue: #00e5ff;
-      --neon-red: #ff2a5f;
-      --card-bg: rgba(11, 18, 35, 0.72);
-      --border-soft: rgba(255, 255, 255, 0.09);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --blue: #00e5ff;
+      --red: #ff2a5f;
+      --bg: #04060d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,489 +17,399 @@
     body {
       min-height: 100vh;
       font-family: 'Vazirmatn', Tahoma, sans-serif;
-      color: var(--text-main);
-      background: var(--bg-deep);
+      color: #f8fafc;
+      background: var(--bg);
       overflow-x: hidden;
-      padding: 20px 16px 60px;
-      position: relative;
+      padding: 22px 16px 70px;
     }
 
-    /* پس‌زمینه سینمایی و شبکه ۳ بعدی */
-    .bg-glow {
+    /* نورپردازی دوگانه آبی/قرمز */
+    .stage-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.16), transparent 38%),
-        radial-gradient(circle at 85% 15%, rgba(255, 42, 95, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(0, 114, 255, 0.12), transparent 50%),
-        linear-gradient(180deg, #04070e 0%, #070d1c 60%, #0b0714 100%);
+        radial-gradient(ellipse 65% 45% at 12% 10%, rgba(0, 229, 255, 0.22), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(255, 42, 95, 0.24), transparent 65%),
+        linear-gradient(180deg, #050814 0%, #090d1f 55%, #06040c 100%);
     }
 
-    .grid-3d {
+    /* پیست شبکه‌ای سه‌بعدی پایین صفحه */
+    .track-floor {
       position: fixed;
-      left: -50%;
-      right: -50%;
-      bottom: -15%;
-      height: 55vh;
+      left: -40%;
+      right: -40%;
+      bottom: -18%;
+      height: 58vh;
       z-index: -1;
       background-image:
-        linear-gradient(to right, rgba(0, 229, 255, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 42, 95, 0.14) 1px, transparent 1px);
-      background-size: 48px 48px;
-      transform: perspective(360px) rotateX(68deg);
+        linear-gradient(90deg, rgba(0, 229, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255, 42, 95, 0.22) 1px, transparent 1px);
+      background-size: 54px 54px;
+      transform: perspective(340px) rotateX(70deg);
       transform-origin: center top;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
-      animation: moveGrid 8s linear infinite;
-      opacity: 0.65;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
+      animation: trackScroll 6s linear infinite;
     }
 
-    @keyframes moveGrid {
-      0% { background-position: 0 0; }
-      100% { background-position: 0 48px; }
+    @keyframes trackScroll {
+      from { background-position: 0 0; }
+      to { background-position: 0 54px; }
     }
 
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
 
-    /* نوار بالا (HUD) */
-    .topbar {
+    /* هدر ۳ بعدی */
+    .hud {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      background: rgba(8, 13, 27, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 229, 255, 0.25);
+      padding: 14px 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16, 24, 48, 0.92), rgba(7, 11, 24, 0.96));
+      border: 1px solid rgba(0, 229, 255, 0.45);
       box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 0 24px rgba(0, 229, 255, 0.12);
-      border-radius: 20px;
-      padding: 12px 20px;
-      margin-bottom: 42px;
+        0 10px 0 #02040a,
+        0 20px 40px rgba(0, 0, 0, 0.7),
+        0 0 26px rgba(0, 229, 255, 0.2),
+        -10px 0 26px rgba(255, 42, 95, 0.16);
+      margin-bottom: 44px;
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
-    .logo-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--neon-blue), #0051ff 50%, var(--neon-red));
+    .emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
-      font-size: 20px;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.45), 0 4px 0 #071226;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 24px;
+      background: linear-gradient(135deg, var(--blue), #0b132b 55%, var(--red));
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 0 #040814, 0 0 20px rgba(0, 229, 255, 0.45);
     }
 
-    .brand-text h2 {
-      font-size: 17px;
+    .hud-title {
+      font-size: 19px;
       font-weight: 900;
-      letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #fff;
+      text-shadow:
+        0 1px 0 #cbd5e1,
+        0 2px 0 #64748b,
+        0 4px 0 #0f172a,
+        0 0 18px rgba(0, 229, 255, 0.55);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
+    .hud-sub {
+      font-size: 11.5px;
       font-weight: 700;
       color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       margin-top: 2px;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #10b981;
       box-shadow: 0 0 10px #10b981;
-      animation: pulse 1.8s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    .back-btn {
-      position: relative;
+    .btn-back {
       text-decoration: none;
       color: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff2a5f, #b91c1c);
-      box-shadow:
-        0 4px 0 #6b0f1a,
-        0 0 20px rgba(255, 42, 95, 0.42);
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .back-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 #6b0f1a, 0 0 28px rgba(255, 42, 95, 0.65);
-    }
-
-    .back-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #6b0f1a;
-    }
-
-    /* تیتر اصلی ۳ بعدی (Hero) */
-    .hero {
-      text-align: center;
-      margin-bottom: 34px;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      color: #7dd3fc;
-      font-size: 12.5px;
-      font-weight: 800;
-      margin-bottom: 16px;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 48px);
       font-weight: 900;
-      line-height: 1.25;
+      font-size: 13.5px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ff416c, #c81e3a);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 0 #68091b, 0 0 24px rgba(255, 42, 95, 0.5);
+      transition: transform 0.14s ease;
+    }
+    .btn-back:hover { transform: translateY(-2px); }
+    .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
+
+    /* تیتر ۳ بعدی واقعی (Extruded 3D Text) */
+    .hero { text-align: center; margin-bottom: 36px; }
+
+    .ribbon {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #e0f2fe;
+      background: rgba(6, 14, 30, 0.9);
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      box-shadow: 0 4px 0 #020611, 0 0 18px rgba(0, 229, 255, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .title-3d {
+      font-size: clamp(32px, 5.6vw, 58px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
       letter-spacing: -0.5px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 65%, #7dd3fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 0 rgba(0, 12, 30, 0.95)) drop-shadow(0 0 28px rgba(0, 229, 255, 0.35));
-      margin-bottom: 12px;
+      text-shadow:
+        0 1px 0 #94a3b8,
+        0 2px 0 #64748b,
+        0 3px 0 #475569,
+        0 4px 0 #334155,
+        0 5px 0 #1e293b,
+        0 6px 0 #0f172a,
+        0 10px 18px rgba(0, 0, 0, 0.9),
+        -10px 0 28px rgba(0, 229, 255, 0.45),
+        10px 0 28px rgba(255, 42, 95, 0.45);
+      margin-bottom: 14px;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 15px;
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
-      line-height: 1.8;
-      font-weight: 500;
-    }
-
-    /* فیلترهای دسته‌بندی */
-    .filters {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    .filter-btn {
-      cursor: pointer;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(12, 20, 38, 0.8);
-      backdrop-filter: blur(8px);
       color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.85;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* تب‌های ۳ بعدی */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .tab {
+      cursor: pointer;
       font-family: inherit;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 13.5px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 0 #050a16;
-      transition: all 0.2s ease;
+      padding: 11px 22px;
+      border-radius: 14px;
+      color: #cbd5e1;
+      background: linear-gradient(180deg, #131c36, #0a0f1f);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 5px 0 #03060e;
+      transition: all 0.16s ease;
     }
 
-    .filter-btn:hover {
-      border-color: rgba(0, 229, 255, 0.55);
+    .tab:hover { transform: translateY(-2px); color: #fff; }
+
+    .tab.active {
       color: #fff;
-      transform: translateY(-2px);
+      border-color: var(--blue);
+      background: linear-gradient(180deg, #0284c7, #0c4a6e);
+      box-shadow: 0 5px 0 #05263a, 0 0 22px rgba(0, 229, 255, 0.45);
     }
 
-    .filter-btn.active {
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22), rgba(0, 114, 255, 0.22));
-      border-color: var(--neon-blue);
-      color: #fff;
-      box-shadow: 0 4px 0 #00465e, 0 0 20px rgba(0, 229, 255, 0.38);
-    }
-
-    /* شبکه کارت‌های ۳ بعدی */
-    .grid {
+    /* گرید کارت‌های ۳ بعدی */
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      perspective: 1200px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+      perspective: 1400px;
     }
 
-    .card {
+    .card-3d {
       position: relative;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 229, 255, 0.32);
-      border-radius: 24px;
-      padding: 26px;
+      border-radius: 26px;
+      padding: 28px;
+      background:
+        linear-gradient(160deg, rgba(22, 34, 66, 0.92) 0%, rgba(8, 13, 27, 0.96) 65%, rgba(5, 8, 18, 0.98) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.55);
       box-shadow:
-        0 12px 0 #040814,
-        0 24px 48px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        0 14px 0 #030610,
+        0 28px 55px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(0, 229, 255, 0.22),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
       transform-style: preserve-3d;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%, transparent 60%, rgba(0, 229, 255, 0.08) 100%);
-      pointer-events: none;
-    }
-
-    .card.red-theme {
-      border-color: rgba(255, 42, 95, 0.38);
-    }
-
-    .card:hover {
-      border-color: var(--neon-blue);
+    .card-3d.red {
+      border-color: rgba(255, 42, 95, 0.62);
       box-shadow:
-        0 14px 0 #040814,
-        0 28px 56px rgba(0, 0, 0, 0.75),
-        0 0 32px rgba(0, 229, 255, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .card.red-theme:hover {
-      border-color: var(--neon-red);
-      box-shadow:
-        0 14px 0 #040814,
-        0 28px 56px rgba(0, 0, 0, 0.75),
-        0 0 32px rgba(255, 42, 95, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        0 14px 0 #030610,
+        0 28px 55px rgba(0, 0, 0, 0.8),
+        0 0 28px rgba(255, 42, 95, 0.24),
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
+      transform: translateZ(26px);
     }
 
-    .game-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+    .icon-cube {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
       display: grid;
       place-items: center;
-      font-size: 26px;
-      background: linear-gradient(145deg, rgba(0, 229, 255, 0.18), rgba(0, 70, 140, 0.35));
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      font-size: 30px;
+      background: linear-gradient(145deg, rgba(0, 229, 255, 0.25), rgba(3, 10, 24, 0.95));
+      border: 1.5px solid rgba(0, 229, 255, 0.65);
+      box-shadow: 0 7px 0 #031526, 0 0 22px rgba(0, 229, 255, 0.35);
     }
 
-    .red-theme .game-icon {
-      background: linear-gradient(145deg, rgba(255, 42, 95, 0.2), rgba(140, 10, 40, 0.38));
-      border-color: rgba(255, 42, 95, 0.5);
+    .card-3d.red .icon-cube {
+      background: linear-gradient(145deg, rgba(255, 42, 95, 0.28), rgba(20, 5, 14, 0.95));
+      border-color: rgba(255, 42, 95, 0.7);
+      box-shadow: 0 7px 0 #290410, 0 0 22px rgba(255, 42, 95, 0.35);
     }
 
-    .tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 6px 12px;
+    .badge {
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      color: #7dd3fc;
-    }
-
-    .red-theme .tag {
-      background: rgba(255, 42, 95, 0.15);
-      border-color: rgba(255, 42, 95, 0.4);
-      color: #fda4af;
-    }
-
-    .card h3 {
-      font-size: 20px;
+      font-size: 12px;
       font-weight: 900;
-      margin-bottom: 8px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #bae6fd;
+    }
+
+    .card-3d.red .badge {
+      background: rgba(255, 42, 95, 0.16);
+      border-color: rgba(255, 42, 95, 0.5);
+      color: #fecdd3;
+    }
+
+    .card-3d h3 {
+      font-size: 23px;
+      font-weight: 900;
       color: #fff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+      transform: translateZ(34px);
+      text-shadow:
+        0 1px 0 #94a3b8,
+        0 2px 0 #475569,
+        0 4px 0 #0f172a,
+        0 8px 16px rgba(0, 0, 0, 0.85);
     }
 
-    .card p {
+    .card-3d p {
       color: #cbd5e1;
-      font-size: 13.8px;
-      line-height: 1.8;
+      font-size: 14px;
+      line-height: 1.85;
+      transform: translateZ(18px);
     }
 
-    /* دکمه ۳ بعدی شروع بازی */
-    .play-btn {
-      position: relative;
+    .cta {
       display: block;
       text-align: center;
       text-decoration: none;
       font-weight: 900;
-      font-size: 14.5px;
-      padding: 13px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #00e5ff, #0284c7);
-      color: #031320;
-      box-shadow:
-        0 5px 0 #004e64,
-        0 0 20px rgba(0, 229, 255, 0.35);
-      border-top: 1px solid rgba(255, 255, 255, 0.55);
-      overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      color: #041322;
+      background: linear-gradient(180deg, #5ef2ff, #00b8e6);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 7px 0 #005573, 0 0 26px rgba(0, 229, 255, 0.45);
+      transform: translateZ(30px);
+      transition: transform 0.14s ease;
     }
 
-    .play-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-22deg);
-      animation: shimmer 3.2s infinite;
-    }
+    .cta:hover { transform: translateZ(36px) translateY(-2px); }
+    .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
 
-    @keyframes shimmer {
-      0% { left: -100%; }
-      45%, 100% { left: 160%; }
-    }
-
-    .play-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 #004e64, 0 0 28px rgba(0, 229, 255, 0.6);
-    }
-
-    .play-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #004e64;
-    }
-
-    .play-btn.disabled {
+    .cta.locked {
       pointer-events: none;
-      background: rgba(30, 41, 59, 0.85);
       color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      box-shadow: 0 4px 0 #090e1a;
-    }
-
-    .play-btn.disabled::after { display: none; }
-
-    @media (max-width: 600px) {
-      .topbar { padding: 12px 14px; }
-      .hero h1 { font-size: 28px; }
-      .card { padding: 20px; }
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border-top-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 0 #050811;
     }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="grid-3d"></div>
+  <div class="stage-bg"></div>
+  <div class="track-floor"></div>
 
   <div class="wrap">
-    <div class="topbar">
-      <div class="brand-box">
-        <div class="logo-badge">🏍️</div>
-        <div class="brand-text">
-          <h2>آرکید ویراژینو</h2>
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>سرور بازی‌ها فعال است</span>
-          </div>
+    <header class="hud">
+      <div class="brand">
+        <div class="emblem">🏍️</div>
+        <div>
+          <div class="hud-title">آرکید ویراژینو</div>
+          <div class="hud-sub"><span class="dot"></span> آماده برای ثبت رکورد</div>
         </div>
       </div>
-      <a class="back-btn" href="https://virazhino.ir">← بازگشت به فروشگاه</a>
+      <a class="btn-back" href="https://virazhino.ir">← بازگشت به فروشگاه</a>
+    </header>
+
+    <section class="hero">
+      <div class="ribbon">⚡ نئون ۳ بعدی • سرعت • نوستالژی</div>
+      <h1 class="title-3d">مجموعه بازی‌های ویراژینو</h1>
+      <p>چالش‌های سرعتی و خاطره‌انگیز موتورسواری را تجربه کن، رکوردم را بزن و هر لحظه به فروشگاه برگرد.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterGames('all', this)">همه بازی‌ها (۲)</button>
+      <button class="tab" onclick="filterGames('speed', this)">سرعت و رفلکس</button>
+      <button class="tab" onclick="filterGames('retro', this)">نوستالژی و کاروان</button>
     </div>
 
-    <div class="hero">
-      <div class="hero-tag">⚡ سرعت • رفلکس • نوستالژی</div>
-      <h1>مجموعه بازی‌های ویراژینو</h1>
-      <p>وارد دنیای چالش‌های سرعتی و موتورسواری شو، بهترین رکوردها را ثبت کن و با یک کلیک به فروشگاه برگرد.</p>
-    </div>
-
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterCards('all', this)">همه بازی‌ها (۲)</button>
-      <button class="filter-btn" onclick="filterCards('speed', this)">سرعت و رفلکس</button>
-      <button class="filter-btn" onclick="filterCards('retro', this)">نوستالژی و کاروان</button>
-    </div>
-
-    <div class="grid">
-      <!-- کارت ۱: تست رفلکس استارت -->
-      <div class="card tilt-card" data-cat="speed">
+    <main class="cards">
+      <article class="card-3d tilt" data-cat="speed">
         <div>
           <div class="card-top">
-            <div class="game-icon">🚦</div>
-            <span class="tag">سرعت و رفلکس</span>
+            <div class="icon-cube">🚦</div>
+            <span class="badge">سرعت و رفلکس</span>
           </div>
           <h3>تست رفلکس استارت</h3>
-          <p>چشمت را روی ۵ چراغ قرمز نگه دار و به محض تغییر رنگ، سریع‌ترین واکنش استارت را به نام خودت ثبت کن.</p>
+          <p>منتظر ۵ چراغ قرمز بمان و به محض تغییر رنگ، سریع‌ترین استارت را به نام خودت ثبت کن.</p>
         </div>
-        <a class="play-btn" href="reflex.html">شروع چالش ⚡</a>
-      </div>
+        <a class="cta" href="reflex.html">شروع چالش ⚡</a>
+      </article>
 
-      <!-- کارت ۲: کاروان ویراژینو -->
-      <div class="card red-theme tilt-card" data-cat="retro">
+      <article class="card-3d red tilt" data-cat="retro">
         <div>
           <div class="card-top">
-            <div class="game-icon">🛢️</div>
-            <span class="tag">نوستالژی و کاروان</span>
+            <div class="icon-cube">🛢️</div>
+            <span class="badge">نوستالژی و کاروان</span>
           </div>
           <h3>کاروان ویراژینو</h3>
-          <p>نسخه موتورسواریِ بازی مار! با خوردن روغن موتور، به کاروان موتورسوارهای قرمز و آبی اضافه کن و رکورد بزن.</p>
+          <p>بازی مار به سبک موتورسوارها! روغن موتور بخور و به کاروان قرمز و آبی اضافه کن.</p>
         </div>
-        <a class="play-btn disabled" href="#">به‌زودی در همین هفته ⏳</a>
-      </div>
-    </div>
+        <a class="cta locked" href="#">به‌زودی در همین هفته ⏳</a>
+      </article>
+    </main>
   </div>
 
   <script>
-    function filterCards(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.card').forEach(card => {
+    function filterGames(cat, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.card-3d').forEach(card => {
         card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
       });
     }
 
-    // افکت چرخش ۳ بعدی کارت‌ها با حرکت ماوس
-    document.querySelectorAll('.tilt-card').forEach(card => {
+    document.querySelectorAll('.tilt').forEach(card => {
       card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const midX = rect.width / 2;
-        const midY = rect.height / 2;
-        const rotateY = ((x - midX) / midX) * 6;
-        const rotateX = -((y - midY) / midY) * 6;
-        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        const r = card.getBoundingClientRect();
+        const rx = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 9;
+        const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 9;
+        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
