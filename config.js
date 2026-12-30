@@ -26,7 +26,7 @@ window.VIRAZHINO_SUPABASE = {
       if (raw) {
         const parsed = JSON.parse(raw);
         return {
-          username: parsed.username || "مهمان ویراژینو",
+          username: (parsed.username || "مهمان ویراژینو").trim() || "مهمان ویراژینو",
           avatar: parsed.avatar || "🏍️"
         };
       }
