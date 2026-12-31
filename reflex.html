@@ -3,324 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>تست رفلکس استارت | ویراژینو</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <title>تست رفلکس استارت | آرکد ویراژینو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030612;
-      --panel: rgba(10, 18, 42, 0.94);
-      --blue: #00d4ff;
-      --red: #ff2a55;
+      --bg: #03060f;
+      --panel: rgba(9, 15, 30, 0.92);
+      --border: rgba(125, 211, 252, 0.35);
+      --red: #ef4444;
       --green: #10b981;
-      --gold: #fbbf24;
-      --border: rgba(56, 189, 248, 0.35);
+      --text: #ffffff;
+      --muted: #cbd5e1;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100dvh;
-      font-family: "Vazirmatn", system-ui, sans-serif; color: #fff;
+      margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+      font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 42, 85, 0.25), transparent 45%),
-        radial-gradient(circle at 82% 14%, rgba(0, 212, 255, 0.25), transparent 45%),
-        linear-gradient(180deg, #030612 0%, #07122e 55%, #030612 100%);
+        radial-gradient(circle at 15% 12%, rgba(239, 68, 68, 0.2), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(37, 99, 235, 0.24), transparent 45%),
+        var(--bg);
+      display: flex; justify-content: center;
     }
+
     .shell {
-      max-width: 540px; margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 14px;
-      position: relative; z-index: 2;
+      width: 100%; max-width: 440px; height: 100dvh;
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+      display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px;
     }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px;
+
+    .topbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .topbar a {
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      border-radius: 12px; padding: 8px 10px; color: var(--text); text-decoration: none;
+      text-align: center; font-size: 12px; font-weight: 800;
     }
-    .topbar a, .topbar button {
-      background: #13234a; color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 11px; padding: 8px 12px; text-decoration: none; font-family: inherit;
-      font-size: 12.5px; font-weight: 800; cursor: pointer;
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      border-radius: 14px; padding: 8px 6px; text-align: center;
     }
-    .card {
-      background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
-      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    .stat span { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .stat strong { font-size: clamp(13px, 3.8vw, 16px); font-weight: 900; color: #fff; }
+
+    .stage {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(4, 9, 20, 0.99));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 16px 12px; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; text-align: center;
+      gap: 12px; min-height: 0;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
     }
-    .lights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+    .shockwave {
+      position: absolute; width: 120px; height: 120px; border-radius: 50%;
+      border: 3px solid rgba(52, 211, 153, 0.9); pointer-events: none;
+      opacity: 0; transform: scale(0.3);
+    }
+    .shockwave.fire { animation: shock 0.65s ease-out forwards; }
+    @keyframes shock {
+      0% { opacity: 0.95; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(3.4); }
+    }
+
+    .stage h1 { margin: 0; font-size: clamp(20px, 6vw, 26px); font-weight: 900; z-index: 1; }
+    .stage p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; max-width: 360px; z-index: 1; }
+
+    .gantry {
+      width: 100%; max-width: 350px; padding: 14px 12px; border-radius: 20px;
+      background: linear-gradient(180deg, #1e293b, #070b14);
+      border: 1.5px solid rgba(255,255,255,0.2); z-index: 1;
+    }
+
+    .lights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 100%; }
     .light {
-      aspect-ratio: 1; border-radius: 50%; background: #1e293b;
-      border: 2px solid rgba(255,255,255,0.18); transition: 0.08s ease;
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #475569, #0f172a 75%);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
     }
-    .light.red { background: var(--red); box-shadow: 0 0 18px var(--red); }
-    .light.green { background: var(--green); box-shadow: 0 0 22px var(--green); }
-    .pad {
-      min-height: 210px; border-radius: 20px; touch-action: none;
-      border: 2px dashed rgba(56, 189, 248, 0.55); background: #040918;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 18px; cursor: pointer; gap: 8px;
+    .light.red {
+      background: radial-gradient(circle at 30% 25%, #fecaca, var(--red) 60%, #7f1d1d);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.95); transform: scale(1.06);
     }
-    .pad.wait { background: #3b0a14; border-color: var(--red); border-style: solid; }
-    .pad.go { background: #064e3b; border-color: var(--green); border-style: solid; }
-    .pad.bad { background: #7f1d1d; border-color: #f87171; border-style: solid; }
-    .big { font-size: 24px; font-weight: 900; }
-    .sub { font-size: 13px; color: #cbd5e1; font-weight: 700; }
-    .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-    .hud div { background: #050c20; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px 6px; }
-    .hud b { display: block; font-size: 16px; color: var(--gold); direction: ltr; }
-    .hud span { font-size: 11.5px; color: #94a3b8; font-weight: 700; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      border: none; border-radius: 14px; padding: 12px; font-family: inherit;
-      font-size: 14px; font-weight: 900; color: #fff; cursor: pointer;
+    .light.green {
+      background: radial-gradient(circle at 30% 25%, #a7f3d0, var(--green) 60%, #065f46);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.95); transform: scale(1.1);
     }
-    .btn-start { background: linear-gradient(135deg, #1d4ed8, #dc2626); }
-    .btn-reset { background: #1e293b; border: 1px solid rgba(148,163,184,0.35); }
-    .msg { font-size: 12.5px; color: #7dd3fc; font-weight: 800; text-align: center; min-height: 20px; }
+
+    .tap-zone {
+      width: 100%; min-height: 112px; border-radius: 18px; z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff; font-family: inherit; font-size: clamp(15px, 4.4vw, 19px);
+      font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; padding: 12px; cursor: pointer;
+    }
+    .tap-zone small { font-size: 11.5px; font-weight: 700; opacity: 0.95; }
+    .tap-zone.waiting { background: linear-gradient(135deg, #991b1b, #450a0a); }
+    .tap-zone.go { background: linear-gradient(135deg, #059669, #064e3b); }
+    .tap-zone.error { background: linear-gradient(135deg, #be123c, #4c0519); }
+
+    @media (min-width: 900px) {
+      .shell { max-width: 1180px; width: 100%; height: 100dvh; padding: 18px 32px 24px; gap: 14px; }
+      .topbar a { padding: 10px 16px; font-size: 13px; }
+      .stats { gap: 12px; }
+      .stat { padding: 11px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+      .stat span { font-size: 13px; display: inline; }
+      .stat strong { font-size: 20px; }
+      .stage { padding: 26px 28px; gap: 18px; }
+      .gantry { max-width: 560px; padding: 20px; }
+      .lights { gap: 16px; }
+      .tap-zone { min-height: 138px; max-width: 720px; }
+    }
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="topbar">
-      <a href="./index.html">← بازگشت به آرکد</a>
-      <button id="soundToggle" type="button">🔊 صدا روشن</button>
+      <a href="./index.html">🏠 بازگشت به خانه</a>
+      <a href="./index.html">🔄 بازگشت به لابی</a>
     </div>
 
-    <div class="card">
-      <div class="lights" id="lights">
-        <div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div><div class="light"></div>
+    <div class="stats">
+      <div class="stat"><span>آخرین زمان</span><strong id="lastVal">—</strong></div>
+      <div class="stat"><span>بهترین رکورد</span><strong id="bestVal">—</strong></div>
+      <div class="stat"><span>وضعیت</span><strong id="stateVal">آماده</strong></div>
+    </div>
+
+    <div class="stage">
+      <div class="shockwave" id="shockwave"></div>
+      <div>
+        <h1>🚦 تست رفلکس استارت</h1>
+        <p>دکمهٔ شروع را بزن؛ به‌محض سبز شدن گانتری، سریع‌ترین استارت را ثبت کن.</p>
       </div>
 
-      <div class="pad" id="pad" role="button" tabindex="0">
-        <div class="big" id="padTitle">آماده برای استارت</div>
-        <div class="sub" id="padSub">روی کادر لمس کن یا کلید Space را بزن</div>
+      <div class="gantry">
+        <div class="lights" id="lights">
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+          <div class="light"></div>
+        </div>
       </div>
 
-      <div class="hud">
-        <div><span id="lastLabel">آخرین</span><b id="lastVal">—</b></div>
-        <div><span>بهترین</span><b id="bestVal">—</b></div>
-        <div><span>وضعیت</span><b id="stateVal">آماده</b></div>
-      </div>
-
-      <div class="actions">
-        <button class="btn btn-start" id="startBtn" type="button">شروع راند جدید</button>
-        <button class="btn btn-reset" id="resetBtn" type="button">ریست وضعیت</button>
-      </div>
-      <div class="msg" id="msg">با اولین لمس، چالش آغاز می‌شود.</div>
+      <button class="tap-zone" id="tapBtn">
+        <span>شروع چالش ⚡</span>
+        <small id="syncHint">آماده ثبت آنلاین</small>
+      </button>
     </div>
   </div>
 
-  <script src="./config.js" onerror="window.__vzConfigErr = true"></script>
+  <script src="./config.js"></script>
   <script>
-    (() => {
-      const hub = window.VirazhinoHub || null;
-      const lights = [...document.querySelectorAll("#lights .light")];
-      const pad = document.getElementById("pad");
-      const padTitle = document.getElementById("padTitle");
-      const padSub = document.getElementById("padSub");
-      const lastVal = document.getElementById("lastVal");
-      const bestVal = document.getElementById("bestVal");
-      const stateVal = document.getElementById("stateVal");
-      const msg = document.getElementById("msg");
+    const hub = window.VirazhinoHub;
+    const lights = Array.from(document.querySelectorAll(".light"));
+    const tapBtn = document.getElementById("tapBtn");
+    const shockwave = document.getElementById("shockwave");
+    const lastVal = document.getElementById("lastVal");
+    const bestVal = document.getElementById("bestVal");
+    const stateVal = document.getElementById("stateVal");
 
-      let phase = "idle"; // idle | countdown | go
-      let timers = [];
-      let goTime = 0;
-      let soundOn = true;
-      let audioCtx = null;
+    let phase = "idle";
+    let goTime = 0;
+    let timeouts = [];
+    let best = hub.getLocalScores().reflex || 0;
 
-      function clearTimers() {
-        timers.forEach(t => clearTimeout(t));
-        timers = [];
-      }
+    if (best > 0) bestVal.textContent = `${best} ms`;
 
-      function tone(freq, dur) {
-        if (!soundOn) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.frequency.value = freq;
-          gain.gain.value = 0.05;
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start();
-          setTimeout(() => { try { osc.stop(); } catch (_) {} }, dur);
-        } catch (_) {}
-      }
+    function clearAll() { timeouts.forEach(clearTimeout); timeouts = []; }
+    function resetLights() { lights.forEach((l) => (l.className = "light")); }
 
-      function getBest() {
-        try {
-          if (hub && typeof hub.getLocalScores === "function") {
-            const s = hub.getLocalScores();
-            if (s && Number(s.reflex) > 0) return Number(s.reflex);
-          }
-          const v = Number(localStorage.getItem("vz_reflex_best") || "0");
-          return v > 0 ? v : null;
-        } catch (_) { return null; }
-      }
+    function triggerShock() {
+      shockwave.classList.remove("fire");
+      void shockwave.offsetWidth;
+      shockwave.classList.add("fire");
+    }
 
-      function saveBest(ms) {
-        try { localStorage.setItem("vz_reflex_best", String(ms)); } catch (_) {}
-        try {
-          if (hub && typeof hub.saveScore === "function") hub.saveScore("reflex", ms);
-          else if (hub && typeof hub.syncScoreToSupabase === "function") hub.syncScoreToSupabase("reflex", ms);
-        } catch (_) {}
-      }
+    function startRound() {
+      clearAll();
+      resetLights();
+      phase = "waiting";
+      stateVal.textContent = "منتظر سبز شدن";
+      tapBtn.className = "tap-zone waiting";
+      tapBtn.innerHTML = `<span>صبر کن... خطا نده!</span><small>چراغ‌ها در حال روشن شدن</small>`;
 
-      function renderBest() {
-        const b = getBest();
-        bestVal.textContent = b ? `${b} ms` : "—";
-      }
+      lights.forEach((light, i) => {
+        timeouts.push(setTimeout(() => light.classList.add("red"), (i + 1) * 450));
+      });
 
-      function setLights(mode) {
-        lights.forEach(l => l.className = "light");
-        if (mode === "red") lights.forEach(l => l.classList.add("red"));
-        if (mode === "green") lights.forEach(l => l.classList.add("green"));
-      }
-
-      function startRound() {
-        clearTimers();
-        phase = "countdown";
-        pad.className = "pad wait";
-        padTitle.textContent = "چراغ‌ها روشن شدند...";
-        padSub.textContent = "تا سبز شدن صبر کن؛ زود بزنی خطاست!";
-        stateVal.textContent = "انتظار";
-        msg.textContent = "تمرکز کن...";
-        setLights("red");
-        tone(420, 70);
-
-        const waitMs = 1500 + Math.floor(Math.random() * 2300);
-        const t = setTimeout(() => {
-          if (phase !== "countdown") return;
+      const delay = 2500 + Math.random() * 1800;
+      timeouts.push(
+        setTimeout(() => {
+          lights.forEach((l) => { l.classList.remove("red"); l.classList.add("green"); });
+          triggerShock();
           phase = "go";
           goTime = performance.now();
-          pad.className = "pad go";
-          padTitle.textContent = "الان بزن! ⚡";
-          padSub.textContent = "سریع‌ترین واکنش را ثبت کن";
-          stateVal.textContent = "سبز";
-          setLights("green");
-          tone(880, 90);
-        }, waitMs);
-        timers.push(t);
-      }
+          stateVal.textContent = "استارت!";
+          tapBtn.className = "tap-zone go";
+          tapBtn.innerHTML = `<span>الان بزن! 🚀</span><small>سریع‌ترین عکس‌العمل</small>`;
+        }, delay)
+      );
+    }
 
-      function handleTap() {
-        if (phase === "idle") {
-          startRound();
-          return;
-        }
-        if (phase === "countdown") {
-          clearTimers();
-          phase = "idle";
-          pad.className = "pad bad";
-          padTitle.textContent = "خطای استارت زودهنگام!";
-          padSub.textContent = "برای راند جدید لمس کن";
-          stateVal.textContent = "خطا";
-          msg.textContent = "قبل از سبز شدن لمس کردی.";
-          setLights("off");
-          tone(190, 150);
-          return;
-        }
-        if (phase === "go") {
-          const ms = Math.max(40, Math.round(performance.now() - goTime));
-          phase = "idle";
-          pad.className = "pad";
-          padTitle.textContent = `${ms} ms`;
-          padSub.textContent = "برای ثبت رکورد جدید دوباره لمس کن";
-          lastVal.textContent = `${ms} ms`;
-          stateVal.textContent = "ثبت شد";
-          setLights("off");
-          tone(1040, 80);
-
-          const prev = getBest();
-          if (!prev || ms < prev) {
-            saveBest(ms);
-            renderBest();
-            msg.textContent = "رکورد جدید ثبت شد! 🏆";
-          } else {
-            msg.textContent = ms < 240 ? "واکنش فوق‌العاده سریع!" : "خوب بود، دوباره تلاش کن.";
-          }
-        }
-      }
-
-      pad.addEventListener("pointerdown", (e) => { e.preventDefault(); handleTap(); }, { passive: false });
-      document.getElementById("startBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); startRound(); }, { passive: false });
-      document.getElementById("resetBtn").addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        clearTimers();
+    tapBtn.addEventListener("pointerdown", async () => {
+      if (phase === "idle") { startRound(); return; }
+      if (phase === "waiting") {
+        clearAll();
         phase = "idle";
-        pad.className = "pad";
-        padTitle.textContent = "آماده برای استارت";
-        padSub.textContent = "روی کادر لمس کن یا کلید Space را بزن";
-        stateVal.textContent = "آماده";
-        setLights("off");
-        msg.textContent = "وضعیت ریست شد.";
-      }, { passive: false });
-
-      document.getElementById("soundToggle").addEventListener("pointerdown", () => {
-        soundOn = !soundOn;
-        document.getElementById("soundToggle").textContent = soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
-      });
-
-      window.addEventListener("keydown", (e) => {
-        if (e.code === "Space") { e.preventDefault(); handleTap(); }
-      });
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden && phase === "countdown") {
-          clearTimers();
-          phase = "idle";
-          pad.className = "pad";
-          padTitle.textContent = "آماده برای استارت";
-          stateVal.textContent = "مکث";
-          setLights("off");
-        }
-      });
-
-      renderBest();
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const fixLayers = () => {
-        document.querySelectorAll('.bg-3d, .grid-plane, .particles, .glow, .ambient, .scanlines').forEach(el => {
-          el.style.pointerEvents = 'none';
-        });
-        document.querySelectorAll('.modal-backdrop:not(.open), .overlay.hidden, .hidden').forEach(el => {
-          el.style.pointerEvents = 'none';
-        });
-        document.querySelectorAll('button, a, .btn, .btn-play, .pad').forEach(el => {
-          el.style.position = el.style.position || 'relative';
-          el.style.zIndex = '20';
-          el.style.pointerEvents = 'auto';
-          el.style.touchAction = 'manipulation';
-        });
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', fixLayers, { once: true });
-      } else {
-        fixLayers();
+        stateVal.textContent = "خطای استارت";
+        tapBtn.className = "tap-zone error";
+        tapBtn.innerHTML = `<span>زود زدی! دوباره بزن</span><small>منتظر سبز شدن بمان</small>`;
+        return;
       }
+      if (phase === "go") {
+        const ms = Math.round(performance.now() - goTime);
+        phase = "idle";
+        lastVal.textContent = `${ms} ms`;
+        stateVal.textContent = "ثبت شد";
+        tapBtn.className = "tap-zone";
+        tapBtn.innerHTML = `<span>زمان: ${ms} ms — دوباره بزن</span><small id="syncHint">در حال بررسی رکورد...</small>`;
 
-      const badge = document.createElement('div');
-      badge.textContent = 'BUILD: UNLOCK-V1';
-      badge.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:700 10px/1 sans-serif;padding:4px 7px;border-radius:999px;background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.5);pointer-events:none;';
-      document.body.appendChild(badge);
-
-      const showErr = (txt) => {
-        let box = document.getElementById('vz-err-bar');
-        if (!box) {
-          box = document.createElement('div');
-          box.id = 'vz-err-bar';
-          box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:34px;z-index:9999;padding:8px 10px;border-radius:12px;background:#7f1d1d;color:#fff;font:700 11px/1.4 Vazirmatn,sans-serif;direction:ltr;text-align:left;';
-          document.body.appendChild(box);
+        if (best === 0 || ms < best) {
+          best = ms;
+          bestVal.textContent = `${best} ms`;
+          hub.saveLocalScore("reflex", best);
+          const res = await hub.syncScoreToSupabase("reflex", best);
+          const hint = document.getElementById("syncHint");
+          if (hint) hint.textContent = res?.ok ? "✓ رکورد جدید در Supabase ثبت شد" : "ذخیره محلی انجام شد";
+        } else {
+          const hint = document.getElementById("syncHint");
+          if (hint) hint.textContent = "رکورد قبلی شما بهتر است";
         }
-        box.textContent = 'ERR: ' + txt;
-      };
-      window.addEventListener('error', e => showErr(e.message || 'script error'));
-      window.addEventListener('unhandledrejection', e => showErr(String(e.reason || 'promise error')));
-      if (window.__vzConfigErr) showErr('config.js failed to load');
-    })();
+      }
+    });
   </script>
 </body>
 </html>
