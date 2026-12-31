@@ -11,82 +11,105 @@
     :root {
       --bg: #030612;
       --panel: rgba(10, 18, 42, 0.95);
+      --panel-soft: #060f26;
       --blue: #00d4ff;
       --red: #ff2a55;
       --green: #10b981;
       --gold: #fbbf24;
       --border: rgba(56, 189, 248, 0.36);
+      --muted: #cbd5e1;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100dvh;
       font-family: "Vazirmatn", system-ui, sans-serif; color: #fff;
       background:
-        radial-gradient(circle at 15% 12%, rgba(255, 42, 85, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(0, 212, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 14% 10%, rgba(255, 42, 85, 0.24), transparent 46%),
+        radial-gradient(circle at 86% 14%, rgba(0, 212, 255, 0.26), transparent 46%),
         linear-gradient(180deg, #030612 0%, #07122e 55%, #030612 100%);
     }
     .shell {
-      max-width: 740px; margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(42px + env(safe-area-inset-bottom));
+      max-width: 780px; margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(44px + env(safe-area-inset-bottom));
       display: flex; flex-direction: column; gap: 12px;
     }
     .topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px 14px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 10px 14px;
     }
     .topbar a, .topbar button {
       background: #13234a; color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 11px; padding: 8px 12px; text-decoration: none; font-family: inherit;
+      border-radius: 12px; padding: 8px 12px; text-decoration: none; font-family: inherit;
       font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .card {
       background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45);
     }
     .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     select {
       width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid rgba(56,189,248,0.45); background: #050d22; color: #fff;
+      border: 1px solid rgba(56,189,248,0.45); background: var(--panel-soft); color: #fff;
       font-family: inherit; font-size: 13px; font-weight: 800;
     }
-    .hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-    .hud div { background: #050d22; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 9px 6px; }
+    .hud { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
+    .hud div { background: var(--panel-soft); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 9px 6px; }
     .hud b { display: block; font-size: 15px; color: var(--gold); direction: ltr; }
     .hud span { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .progress-wrap {
+      width: 100%; height: 8px; border-radius: 999px; background: #040917;
+      border: 1px solid rgba(56,189,248,0.25); overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; width: 0%; transition: width 0.25s ease;
+      background: linear-gradient(90deg, var(--blue), var(--gold), var(--red));
+    }
     .meta-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; color: #7dd3fc; }
-    .q-text { margin: 0; font-size: 18px; font-weight: 900; line-height: 1.75; }
+    .pill-tag {
+      background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 10px; border-radius: 999px; color: #e0f2fe;
+    }
+    .q-text { margin: 0; font-size: 18.5px; font-weight: 900; line-height: 1.8; }
     .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .opt {
-      width: 100%; text-align: right; padding: 12px 14px; border-radius: 14px;
-      border: 1.5px solid rgba(56,189,248,0.4); background: #081430; color: #fff;
+      width: 100%; text-align: right; padding: 13px 15px; border-radius: 15px;
+      border: 1.5px solid rgba(56,189,248,0.38); background: #081430; color: #fff;
       font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .opt:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .opt .num {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      background: rgba(255,255,255,0.08); font-size: 12px; color: var(--gold); flex-shrink: 0;
     }
     .opt.ok { background: #065f46; border-color: var(--green); }
     .opt.wrong { background: #7f1d1d; border-color: #f87171; }
-    .opt.disabled { opacity: 0.32; pointer-events: none; }
+    .opt.disabled { opacity: 0.3; pointer-events: none; }
     .explain {
-      padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.8;
+      padding: 13px 15px; border-radius: 15px; font-size: 13px; line-height: 1.85;
       background: rgba(2, 132, 199, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe;
     }
     .hidden { display: none; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
-      flex: 1; min-width: 110px; border: none; border-radius: 13px; padding: 11px 12px;
+      flex: 1; min-width: 120px; border: none; border-radius: 14px; padding: 11px 12px;
       font-family: inherit; font-size: 13px; font-weight: 900; color: #fff; cursor: pointer;
     }
     .btn-blue { background: linear-gradient(135deg, #1d4ed8, #00d4ff); }
     .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #090d16; }
     .btn-ghost { background: #1e293b; border: 1px solid rgba(148,163,184,0.4); }
-    .btn.active-risk { outline: 2px solid var(--gold); }
+    .btn.active-risk { outline: 2px solid var(--gold); box-shadow: 0 0 14px rgba(251,191,36,0.35); }
     .review-box { display: flex; flex-direction: column; gap: 8px; }
     .review-item {
-      background: #050d22; border: 1px solid rgba(248,113,113,0.45); border-radius: 14px;
-      padding: 12px; font-size: 13px; line-height: 1.75;
+      background: var(--panel-soft); border: 1px solid rgba(248,113,113,0.45); border-radius: 14px;
+      padding: 12px; font-size: 13px; line-height: 1.8;
     }
-    @media (max-width: 640px) {
+    .footer-note { font-size: 11.5px; color: var(--muted); text-align: center; }
+    @media (max-width: 680px) {
       .filters { grid-template-columns: 1fr; }
       .hud { grid-template-columns: repeat(2, 1fr); }
+      .hud div:last-child { grid-column: span 2; }
     }
   </style>
 </head>
@@ -94,14 +117,20 @@
   <div class="shell">
     <div class="topbar">
       <a href="./index.html">← بازگشت به آرکد</a>
-      <button id="reviewToggleBtn" type="button">❌ مرور غلط‌ها (0)</button>
-      <button id="resetHistoryBtn" type="button">♻️ ریست تاریخچه</button>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button id="soundBtn" type="button">🔊 صدا روشن</button>
+        <button id="reviewToggleBtn" type="button">❌ مرور غلط‌ها (0)</button>
+        <button id="resetHistoryBtn" type="button">♻️ ریست چرخه</button>
+      </div>
     </div>
 
     <div class="card">
       <div class="filters">
         <select id="catSelect">
           <option value="all">همه دسته‌ها</option>
+          <option value="general">اطلاعات عمومی موتور</option>
+          <option value="trivia">دانستنی‌های جالب</option>
+          <option value="parts">بدنه و قطعات موتور</option>
           <option value="mechanics">مکانیک و انجین</option>
           <option value="maintenance">سرویس و نگهداری</option>
           <option value="safety">ایمنی و تجهیزات</option>
@@ -110,12 +139,13 @@
         </select>
         <select id="levelSelect">
           <option value="all">همه سطوح</option>
-          <option value="مبتدی">مبتدی</option>
-          <option value="متوسط">متوسط</option>
-          <option value="حرفه‌ای">حرفه‌ای</option>
+          <option value="easy">مبتدی (Easy)</option>
+          <option value="medium">متوسط (Medium)</option>
+          <option value="hard">حرفه‌ای (Hard)</option>
         </select>
         <select id="modeSelect">
-          <option value="marathon">حالت ماراتن (ضدتکرار کامل)</option>
+          <option value="marathon">ماراتن ضدتکرار کامل</option>
+          <option value="speed">چالش سرعت (بونوس زمانی)</option>
           <option value="mistakes">تمرکز روی غلط‌ها</option>
         </select>
       </div>
@@ -124,11 +154,14 @@
         <div><span>امتیاز</span><b id="scoreVal">0</b></div>
         <div><span>رکورد</span><b id="bestVal">0</b></div>
         <div><span>استریک</span><b id="streakVal">0</b></div>
+        <div><span>زمان</span><b id="timerVal">—</b></div>
         <div><span>تنوع دیده‌شده</span><b id="seenVal">0/0</b></div>
       </div>
 
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
       <div class="meta-row">
-        <span id="qCatBadge">دسته: —</span>
+        <span class="pill-tag" id="qCatBadge">دسته: —</span>
         <span id="qNumBadge">سوال 1</span>
       </div>
 
@@ -141,6 +174,7 @@
         <button class="btn btn-gold" id="riskBtn" type="button">🔥 ریسک ۲×: خاموش</button>
         <button class="btn btn-blue" id="nextBtn" type="button">سوال بعدی →</button>
       </div>
+      <div class="footer-note" id="feedStatus">بانک سوالات داخلی فعال است • در حال بررسی فید JSON...</div>
     </div>
 
     <div class="card hidden" id="reviewCard">
@@ -153,66 +187,32 @@
   <script>
     (() => {
       const BASE_QUESTIONS = [
-        // مکانیک و انجین (۹ سوال)
-        { id: "m1", cat: "mechanics", catLabel: "مکانیک و انجین", level: "مبتدی", q: "بکسوات کلاچ در موتور یعنی چه؟", opts: ["دور گرفتن موتور بدون متناسب بودن شتاب چرخ", "قفل شدن کامل چرخ عقب", "خرابی بوق و راهنما", "کاهش باد لاستیک جلو"], ans: 0, exp: "در بکسوات، انتقال گشتاور بین صفحات کلاچ هرز می‌رود و دور موتور بالا می‌رود اما شتاب عقب می‌ماند." },
-        { id: "m2", cat: "mechanics", catLabel: "مکانیک و انجین", level: "متوسط", q: "تفاوت اصلی گشتاور (تورک) و اسب‌بخار چیست؟", opts: ["گشتاور نیروی چرخشی و شتاب است؛ اسب‌بخار توان تداوم در دور بالا", "هیچ فرقی ندارند", "اسب‌بخار فقط به وزن راکب بستگی دارد", "گشتاور فقط در ترمز ABS وجود دارد"], ans: 0, exp: "گشتاور کشش اولیه و سبقت را می‌سازد و اسب‌بخار سرعت نهایی و پایداری در دور بالا را." },
-        { id: "m3", cat: "mechanics", catLabel: "مکانیک و انجین", level: "حرفه‌ای", q: "در سیستم تعلیق، تنظیم Rebound چه نقشی دارد؟", opts: ["کنترل سرعت برگشت کمک‌فنر به حالت باز", "تنظیم فشار باد تایر", "افزایش حجم باک", "تنظیم زاویه آینه"], ans: 0, exp: "ری‌باند مانع جهش ناگهانی چرخ بعد از عبور از دست‌انداز می‌شود و تماس تایر با آسفالت را حفظ می‌کند." },
-        { id: "m4", cat: "mechanics", catLabel: "مکانیک و انجین", level: "متوسط", q: "چرا در موتورهای کلاچ‌تر، روغن خودرو گاهی مشکل‌ساز است؟", opts: ["افزودنی‌های ضد اصطکاک آن باعث لغزش صفحات کلاچ می‌شوند", "رنگ انجین را تغییر می‌دهد", "شمع را می‌سوزاند", "رادیاتور را مسدود می‌کند"], ans: 0, exp: "موتورهای کلاچ‌تر به استاندارد اصطکاکی مناسب (مثل JASO MA/MA2) نیاز دارند." },
-        { id: "m5", cat: "mechanics", catLabel: "مکانیک و انجین", level: "حرفه‌ای", q: "پدیدهٔ کات‌آف (Rev Limiter) برای چیست؟", opts: ["جلوگیری از دور گرفتن بیش از حد و آسیب مکانیکی انجین", "خاموش کردن چراغ جلو در شب", "قفل کردن دنده ۶", "تخلیه روغن اضافه"], ans: 0, exp: "ECU با قطع سوخت یا جرقه در دور ایمن، سوپاپ‌ها و پیستون را از آسیب حفظ می‌کند." },
-        { id: "m6", cat: "mechanics", catLabel: "مکانیک و انجین", level: "مبتدی", q: "وظیفهٔ اصلی رادیاتور در موتورهای آب‌خنک چیست؟", opts: ["انتقال گرمای مایع خنک‌کننده به هوای عبوری", "تصفیه بنزین", "تنظیم ولتاژ باطری", "افزایش فشار روغن"], ans: 0, exp: "رادیاتور با پره‌های ظریف دمای مایع برگشتی از انجین را پایین می‌آورد." },
-        { id: "m7", cat: "mechanics", catLabel: "مکانیک و انجین", level: "متوسط", q: "در سیستم انژکتور، سنسور TPS چه چیزی را اندازه‌گیری می‌کند؟", opts: ["درصد باز بودن دریچه گاز", "دمای باد لاستیک", "تعداد دنده‌های گیربکس", "فشار مایع ترمز"], ans: 0, exp: "ECU با دریافت زاویهٔ دریچه گاز، پاشش سوخت و زمان جرقه را تنظیم می‌کند." },
-        { id: "m8", cat: "mechanics", catLabel: "مکانیک و انجین", level: "حرفه‌ای", q: "مزیت اصلی سیستم Slipper Clutch در ترمزگیری شدید چیست؟", opts: ["کاهش قفل شدن ناگهانی چرخ عقب هنگام معکوس سنگین", "افزایش حجم باک", "حذف نیاز به زنجیر", "روشن ماندن چراغ خطر"], ans: 0, exp: "کلاچ لغزنده گشتاور معکوس را کنترل می‌کند تا عقب موتور در ورود به پیچ نرقصد." },
-        { id: "m9", cat: "mechanics", catLabel: "مکانیک و انجین", level: "مبتدی", q: "وظیفهٔ کوئل در مدار جرقه‌زنی چیست؟", opts: ["تبدیل ولتاژ پایین باطری به ولتاژ بسیار بالا برای جرقه شمع", "شارژ کردن باطری در حرکت", "تنظیم میزان هوای ورودی", "خنک کردن سیلندر"], ans: 0, exp: "کوئل ولتاژ را به حد لازم برای ایجاد جرقه در گپ شمع می‌رساند." },
-
-        // سرویس و نگهداری (۹ سوال)
-        { id: "n1", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "مبتدی", q: "بهترین زمان برای تنظیم باد لاستیک موتورسیکلت کی است؟", opts: ["وقتی لاستیک کاملاً سرد است", "بلافاصله بعد از اتوبان طولانی", "زیر آفتاب ظهر پس از رانندگی", "بعد از شست‌وشو با آب جوش"], ans: 0, exp: "گرمای رانندگی فشار هوا را بالا می‌برد؛ باد سرد معیار دقیق کارخانه است." },
-        { id: "n2", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "مبتدی", q: "شست‌وشوی زنجیر اورینگ‌دار با بنزین چه آسیبی دارد؟", opts: ["اورینگ‌ها را خشک، متورم یا شکننده می‌کند", "عمر زنجیر را دو برابر می‌کند", "صدای زنجیر را صفر می‌کند", "فقط گرد و غبار را تمیز می‌کند"], ans: 0, exp: "حلال‌های خشن گریس محبوس در اورینگ را از بین می‌برند و سایش را تسریع می‌کنند." },
-        { id: "n3", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "متوسط", q: "نشانهٔ رایج وجود هوا در مدار ترمز هیدرولیک چیست؟", opts: ["اسفنجی و نرم شدن اهرم ترمز", "سفت شدن زین", "روشن شدن چراغ روغن", "زیاد شدن صدای اگزوز"], ans: 0, exp: "هوا برخلاف مایع ترمز قابل تراکم است و انتقال فشار را کند می‌کند." },
-        { id: "n4", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "متوسط", q: "شل بودن بیش از حد زنجیر چه پیامدی دارد؟", opts: ["ضربه به خورشیدی، صدای اضافه و احتمال دررفتن زنجیر", "کاهش مصرف سوخت", "نرم‌تر شدن کمک‌فنر", "بهبود ترمز جلو"], ans: 0, exp: "بازی زنجیر باید دقیقاً در بازهٔ دفترچهٔ سازنده باشد." },
-        { id: "n5", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "حرفه‌ای", q: "دمای بسیار سفید یا خاکستریِ الکترود شمع معمولاً نشانهٔ چیست؟", opts: ["ترکیب رقیق سوخت (Lean) یا داغی بیش از حد", "روغن‌سوزی شدید", "خرابی باطری", "کم بودن باد تایر عقب"], ans: 0, exp: "ترکیب فقیر سوخت باعث افزایش دمای اتاق احتراق می‌شود." },
-        { id: "n6", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "مبتدی", q: "چرا تعویض به‌موقع مایع ترمز (DOT) اهمیت دارد؟", opts: ["مایع ترمز رطوبت جذب می‌کند و نقطه جوشش پایین می‌آید", "لنت را ضخیم‌تر می‌کند", "دیسک را جلا می‌دهد", "فرمان را سبک‌تر می‌کند"], ans: 0, exp: "جذب رطوبت باعث ایجاد حباب بخار در ترمزگیری‌های سنگین می‌شود." },
-        { id: "n7", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "حرفه‌ای", q: "فیلرگیری نامناسب سوپاپ‌ها چه اثری دارد؟", opts: ["تقه زدن، بد استارت خوردن یا سوختن سوپاپ", "افزایش عمر تایر", "کاهش وزن فریم", "بهبود نور چراغ"], ans: 0, exp: "لقی کم باعث بسته نماندن کامل سوپاپ و لقی زیاد باعث کوبش می‌شود." },
-        { id: "n8", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "متوسط", q: "کثیف بودن شدید فیلتر هوا چه تاثیری روی موتور دارد؟", opts: ["افزایش مصرف سوخت، دود تیره و افت کشش", "افزایش شتاب اولیه", "کاهش صدای اگزوز", "تمیز شدن شمع"], ans: 0, exp: "کمبود هوا نسبت سوخت به هوا را غنی‌تر می‌کند." },
-        { id: "n9", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "حرفه‌ای", q: "نشتی روغن از کاسه‌نمد دوشاخ جلو چه خطری دارد؟", opts: ["افت میراگر، شیرجه‌های ناپایدار و آلودگی دیسک ترمز", "افزایش ارتفاع زین", "بهبود چسبندگی تایر", "کاهش مصرف بنزین"], ans: 0, exp: "روغن کمک‌فنر روی دیسک یا لنت، قدرت ترمزگیری را به‌شدت کاهش می‌دهد." },
-
-        // ایمنی و تجهیزات (۹ سوال)
-        { id: "s1", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "مبتدی", q: "مهم‌ترین ویژگی کلاه ایمنی استاندارد چیست؟", opts: ["جذب و پخش انرژی ضربه و تثبیت روی سر", "سبک بودن بدون فوم داخلی", "داشتن شیشه دودی تیره", "وزن بسیار زیاد"], ans: 0, exp: "پوسته بیرونی و فوم EPS داخلی با هم انرژی ضربه را مستهلک می‌کنند." },
-        { id: "s2", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "مبتدی", q: "چرا در زمین‌های لغزنده یا بارانی ترمز جلو باید نرم‌تر گرفته شود؟", opts: ["کاهش اصطکاک باعث قفل شدن سریع چرخ و سر خوردن می‌شود", "ترمز جلو در باران کار نمی‌کند", "ترمز عقب در باران بی‌اثر است", "فقط برای صرفه‌جویی در لنت"], ans: 0, exp: "قفل شدن چرخ جلو کنترل فرمان را از بین می‌برد." },
-        { id: "s3", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "متوسط", q: "مزیت اصلی محافظ‌های CE در کاپشن و شلوار موتور چیست؟", opts: ["مقاومت استاندارد در برابر سایش و ضربه در نقاط مفصلی", "ضدآب کردن کامل موتور", "افزایش سرعت نهایی", "جایگزینی کلاه ایمنی"], ans: 0, exp: "محافظ‌های استاندارد در زانو، آرنج، شانه و ستون فقرات از آسیب‌ها می‌کاهند." },
-        { id: "s4", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "حرفه‌ای", q: "در نگاه به نقطه کور هنگام تغییر لاین چه کاری حیاتی است؟", opts: ["چرخاندن کوتاه سر (Shoulder Check) کنار آینه‌ها", "فقط اتکا به آینه وسط", "بوق زدن مداوم بدون نگاه", "کاهش دنده ناگهانی"], ans: 0, exp: "آینه‌ها همیشه بخشی از زاویهٔ کنار را پوشش نمی‌دهند." },
-        { id: "s5", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "متوسط", q: "چرا دستکش موتورسواری با محافظ کف دست مهم است؟", opts: ["در زمین خوردن، غریزهٔ اول انسان تکیه دادن با کف دست است", "فقط برای گرم نگه داشتن مچ است", "باعث افزایش شتاب می‌شود", "جایگزین آرنج‌بند است"], ans: 0, exp: "محافظ اسلایدر کف دست از شکستگی مچ و ساییدگی شدید جلوگیری می‌کند." },
-        { id: "s6", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "حرفه‌ای", q: "در پیچ‌های تند، نگاه کردن به کجای مسیر بهترین نتیجه را می‌دهد؟", opts: ["نقطهٔ خروج پیچ و دورترین بخش قابل دید", "دقیقاً جلوی گلگیر جلو", "صفحه کیلومتر", "آینه بغل"], ans: 0, exp: "مسیر حرکت بدن و فرمان معمولاً از مسیر نگاه پیروی می‌کند." },
-        { id: "s7", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "مبتدی", q: "بستن محکم بند D-Ring یا چانه‌بند کلاه چه اهمیتی دارد؟", opts: ["جلوگیری از جدا شدن کلاه در لحظهٔ برخورد", "کاهش صدای باد در کابین خودرو", "افزایش میدان دید جانبی", "ضدبخار شدن طلق"], ans: 0, exp: "کلاه شل در ضربهٔ اول ممکن است از سر خارج شود." },
-        { id: "s8", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "متوسط", q: "در عبور از خط‌کشی‌های رنگ‌شده در هوای مرطوب چه باید کرد؟", opts: ["پرهیز از ترمز یا شتاب ناگهانی روی رنگ لغزنده", "افزایش زاویه خواب موتور", "کاهش باد تایر جلو", "خاموش کردن چراغ"], ans: 0, exp: "رنگ ترافیکی در رطوبت اصطکاک بسیار پایینی دارد." },
-        { id: "s9", cat: "safety", catLabel: "ایمنی و تجهیزات", level: "حرفه‌ای", q: "ترمزگیری پیش‌دستانه (Covering Brake) در ترافیک یعنی چه؟", opts: ["آماده نگه‌داشتن انگشتان روی اهرم بدون فشار دادن", "گرفتن مداوم ترمز عقب", "پمپاژ سریع ترمز جلو", "خاموش کردن موتور در حرکت"], ans: 0, exp: "زمان واکنش را در موقعیت‌های ناگهانی ده‌ها میلی‌ثانیه کاهش می‌دهد." },
-
-        // تشخیص اصل از فیک (۹ سوال)
-        { id: "f1", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "مبتدی", q: "در خرید قطعات مصرفی پرمصرف، اولین نشانهٔ مشکوک چیست؟", opts: ["قیمت بسیار پایین‌تر از عرف بازار + چاپ بی‌کیفیت جعبه", "داشتن دفترچه راهنما", "وجود تاریخ تولید", "بسته‌بندی پلمپ"], ans: 0, exp: "قطعات تقلبی معمولاً در فونت، هولوگرام، پلمپ و بوی متریال لو می‌روند." },
-        { id: "f2", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "متوسط", q: "چرا خرید فیلتر هوا و روغن تقلبی خطرناک است؟", opts: ["عبور ذرات ساینده و افت فشار روغن باعث فرسایش سریع انجین می‌شود", "فقط باعث افزایش صدا می‌شود", "باعث شارژ سریع‌تر باطری می‌شود", "هیچ خطری ندارد"], ans: 0, exp: "فیلتر بی‌کیفیت ممکن است پاره شود یا بای‌پس کند." },
-        { id: "f3", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "حرفه‌ای", q: "بهترین روش اطمینان از اصالت یک قطعهٔ حساس چیست؟", opts: ["استعلام کد/پارت‌نامبر و خرید از فروشگاه معتبر با سابقه", "اعتماد به عکس تبلیغاتی", "سنجش با وزن دست به‌تنهایی", "باز کردن پلمپ قبل از تحویل"], ans: 0, exp: "ترکیب بررسی ظاهری، پارت‌نامبر و اعتبار فروشنده ریسک فیک را به حداقل می‌رساند." },
-        { id: "f4", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "مبتدی", q: "در لنت ترمز تقلبی چه خطری بیشتر تهدیدکننده است؟", opts: ["فید شدن سریع در گرما و آسیب به دیسک", "تغییر رنگ کالیپر", "سنگین شدن باک", "خاموش شدن راهنما"], ans: 0, exp: "لنت غیراستاندارد ممکن است زیر فشار از صفحه جدا شود یا دیسک را بخورد." },
-        { id: "f5", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "متوسط", q: "در شمع‌های تقلبی معمولاً چه ایرادی دیده می‌شود؟", opts: ["فاصلهٔ غیراستاندارد الکترود و سرامیک ضعیف", "طولانی‌تر شدن عمر باطری", "کاهش وزن چرخ عقب", "نیاز نداشتن به کوئل"], ans: 0, exp: "سرامیک ضعیف باعث نشت جرقه و میس‌فایر می‌شود." },
-        { id: "f6", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "حرفه‌ای", q: "در روغن موتورهای فیک، رایج‌ترین ترفند چیست؟", opts: ["استفاده از قوطی اصلی با روغن بازیافتی یا ویسکوزیته غلط", "افزودن بوی لیمو", "کاهش وزن قوطی خالی", "نداشتن درپوش"], ans: 0, exp: "پلمپ فویل و کیفیت چاپ درپوش را همیشه دقیق بررسی کن." },
-        { id: "f7", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "مبتدی", q: "در زنجیرهای تقلبی چه نشانه‌ای رایج است؟", opts: ["لقی نامنظم پین‌ها و کشیدگی سریع پس از چند صد کیلومتر", "داشتن روکش ضدزنگ", "وزن کمی بیشتر", "بسته‌بندی کارتنی"], ans: 0, exp: "متریال غیراستاندارد پین‌ها سریعاً ساییده می‌شوند." },
-        { id: "f8", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "متوسط", q: "چرا در خرید طلق کلاه ایمنی تقلبی باید محتاط بود؟", opts: ["شکستن تیز در ضربه و اعوجاج دید در شب", "کاهش وزن کلاه", "باز شدن آسان‌تر قفل", "عدم نیاز به دستمال"], ans: 0, exp: "پلی‌کربنات غیراستاندارد ایمنی چشم و صورت را به خطر می‌اندازد." },
-        { id: "f9", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "حرفه‌ای", q: "در بلبرینگ‌های چرخ تقلبی، چه عیب پنهانی‌ای وجود دارد؟", opts: ["آلیاژ نرم ساچمه‌ها و آب‌بندی ضعیف در برابر گل‌ولای", "بزرگ‌تر بودن قطر خارجی", "مقاومت بیشتر در برابر حرارت", "عدم نیاز به گریس"], ans: 0, exp: "خرابی بلبرینگ چرخ می‌تواند باعث لرزش شدید و قفل شدن چرخ شود." },
-
-        // برندها و تاریخچه (۹ سوال)
-        { id: "b1", cat: "brands", catLabel: "برندها و تاریخچه", level: "مبتدی", q: "کدام دسته از موتورسیکلت‌ها برای سفرهای طولانی و جاده‌های ناهموار ساخته شده‌اند؟", opts: ["ادونچر (Adventure)", "مینی‌موتو", "دِرگ‌استر", "پیست‌خالص"], ans: 0, exp: "موتورهای ادونچر تعلیق بلندتر، ارگونومی راحت و توان عبور از مسیرهای ترکیبی دارند." },
-        { id: "b2", cat: "brands", catLabel: "برندها و تاریخچه", level: "متوسط", q: "ویژگی شاخص موتورهای کروزر (Cruiser) چیست؟", opts: ["زین کوتاه، فاصله محور زیاد و گشتاور مناسب در دور پایین", "فرمان بسیار کوتاه و زاویه خواب تند", "مناسب پرش‌های کراس", "فقط تک‌سیلندر ۲ زمانه"], ans: 0, exp: "کروزها برای حرکت آرام و پرکشش در بزرگراه‌ها طراحی می‌شوند." },
-        { id: "b3", cat: "brands", catLabel: "برندها و تاریخچه", level: "حرفه‌ای", q: "فریم مونوکوک یا آلومینیومی سبک بیشتر در کدام سبک دیده می‌شود؟", opts: ["اسپرت و مسابقه‌ای (Supersport)", "تراکتورهای شهری", "موتورهای باری سنگین", "اسکوترهای کلاسیک چدنی"], ans: 0, exp: "کاهش وزن و صلبیت پیچشی بالا در پیست و مانورهای سریع حیاتی است." },
-        { id: "b4", cat: "brands", catLabel: "برندها و تاریخچه", level: "مبتدی", q: "سبک نیکد (Naked) نسبت به سوپراسپرت چه مزیتی در شهر دارد؟", opts: ["فرمان بالاتر، دید بهتر و هزینهٔ فلاپ کمتر", "سرعت نهایی بیشتر در باد مخالف", "ظرفیت بار بیشتر از وانت", "عدم نیاز به گواهینامه"], ans: 0, exp: "نیکدها برای تردد روزمره و شهری بسیار خوش‌دست‌ترند." },
-        { id: "b5", cat: "brands", catLabel: "برندها و تاریخچه", level: "متوسط", q: "ترمز دیسکی موج‌دار (Wave) عمدتاً چه مزیتی دارد؟", opts: ["بهبود دفع گرما و کاهش جزئی وزن غیرفنری", "افزایش قطر باک", "حذف نیاز به کالیپر", "تغییر جهت چرخش چرخ"], ans: 0, exp: "بریدگی لبه به تخلیهٔ گرد و غبار و خنک‌کاری کمک می‌کند." },
-        { id: "b6", cat: "brands", catLabel: "برندها و تاریخچه", level: "حرفه‌ای", q: "اصطلاح Quickshifter در موتورهای مدرن یعنی چه؟", opts: ["تعویض دنده بدون نیاز به گرفتن کلاچ در شتاب‌گیری", "قفل خودکار فرمان در توقف", "تنظیم ارتفاع زین با دکمه", "تخلیه آب رادیاتور"], ans: 0, exp: "کوئیک‌شیفتر با قطع لحظه‌ای جرقه یا سوخت، تعویض دنده را سریع‌تر می‌کند." },
-        { id: "b7", cat: "brands", catLabel: "برندها و تاریخچه", level: "مبتدی", q: "موتورهای اسکوتر (CVT) چه ویژگی ساده‌ای دارند؟", opts: ["انتقال قدرت خودکار بدون پدال دنده و کلاچ دستی", "مخزن سوخت در زیر فرمان", "چهار چرخ مستقل", "عدم نیاز به ترمز جلو"], ans: 0, exp: "گیربکس متغیر پیوسته کار را در ترافیک شهری بسیار ساده می‌کند." },
-        { id: "b8", cat: "brands", catLabel: "برندها و تاریخچه", level: "متوسط", q: "سبک کافه ریسر (Cafe Racer) ریشه در چه فرهنگی دارد؟", opts: ["مسابقات کوتاه بین کافه‌ها در بریتانیا با فرمان پایین و زین تک‌نفره", "مسابقات گل‌درشت کویری", "حمل بار سنگین کشاورزی", "موتورهای برقی شهری"], ans: 0, exp: "تمرکز آن روی سادگی، سبکی و آیرودینامیک کلاسیک بود." },
-        { id: "b9", cat: "brands", catLabel: "برندها و تاریخچه", level: "حرفه‌ای", q: "موتورهای انجین V-Twin بیشتر با چه صدایی و کششی شناخته می‌شوند؟", opts: ["ضربان مشخص و گشتاور پرقدرت در دور پایین و میانی", "بی‌صدا بودن کامل", "فقط در دور بالای ۱۸ هزار", "عدم نیاز به سیستم خنک‌کاری"], ans: 0, exp: "زاویهٔ سیلندرهای V شکل حس و کشش خاصی ایجاد می‌کند." }
+        { id: "m1", cat: "mechanics", catLabel: "مکانیک و انجین", level: "easy", opts: ["دور گرفتن موتور بدون متناسب بودن شتاب چرخ", "قفل شدن کامل چرخ عقب", "خرابی بوق و راهنما", "کاهش باد لاستیک جلو"], ans: 0, q: "بکسوات کلاچ در موتور یعنی چه؟", exp: "در بکسوات، انتقال گشتاور بین صفحات کلاچ هرز می‌رود و دور موتور بالا می‌رود اما شتاب عقب می‌ماند." },
+        { id: "m2", cat: "mechanics", catLabel: "مکانیک و انجین", level: "medium", opts: ["گشتاور نیروی چرخشی و شتاب است؛ اسب‌بخار توان تداوم در دور بالا", "هیچ فرقی ندارند", "اسب‌بخار فقط به وزن راکب بستگی دارد", "گشتاور فقط در ترمز ABS وجود دارد"], ans: 0, q: "تفاوت اصلی گشتاور (تورک) و اسب‌بخار چیست؟", exp: "گشتاور کشش اولیه و سبقت را می‌سازد و اسب‌بخار سرعت نهایی و پایداری در دور بالا را." },
+        { id: "m3", cat: "mechanics", catLabel: "مکانیک و انجین", level: "hard", opts: ["کنترل سرعت برگشت کمک‌فنر به حالت باز", "تنظیم فشار باد تایر", "افزایش حجم باک", "تنظیم زاویه آینه"], ans: 0, q: "در سیستم تعلیق، تنظیم Rebound چه نقشی دارد؟", exp: "ری‌باند مانع جهش ناگهانی چرخ بعد از عبور از دست‌انداز می‌شود و تماس تایر با آسفالت را حفظ می‌کند." },
+        { id: "n1", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "easy", opts: ["وقتی لاستیک کاملاً سرد است", "بلافاصله بعد از اتوبان طولانی", "زیر آفتاب ظهر پس از رانندگی", "بعد از شست‌وشو با آب جوش"], ans: 0, q: "بهترین زمان برای تنظیم باد لاستیک موتورسیکلت کی است؟", exp: "گرمای رانندگی فشار هوا را بالا می‌برد؛ باد سرد معیار دقیق کارخانه است." },
+        { id: "n2", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "medium", opts: ["اسفنجی و نرم شدن اهرم ترمز", "سفت شدن زین", "روشن شدن چراغ روغن", "زیاد شدن صدای اگزوز"], ans: 0, q: "نشانهٔ رایج وجود هوا در مدار ترمز هیدرولیک چیست؟", exp: "هوا برخلاف مایع ترمز قابل تراکم است و انتقال فشار را کند می‌کند." },
+        { id: "n3", cat: "maintenance", catLabel: "سرویس و نگهداری", level: "hard", opts: ["ترکیب رقیق سوخت (Lean) یا داغی بیش از حد", "روغن‌سوزی شدید", "خرابی باطری", "کم بودن باد تایر عقب"], ans: 0, q: "دمای بسیار سفید یا خاکستریِ الکترود شمع معمولاً نشانهٔ چیست؟", exp: "ترکیب فقیر سوخت باعث افزایش دمای اتاق احتراق می‌شود." },
+        { id: "f1", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "easy", opts: ["قیمت بسیار پایین‌تر از عرف بازار + چاپ بی‌کیفیت جعبه", "داشتن دفترچه راهنما", "وجود تاریخ تولید", "بسته‌بندی پلمپ"], ans: 0, q: "در خرید قطعات مصرفی پرمصرف، اولین نشانهٔ مشکوک چیست؟", exp: "قطعات تقلبی معمولاً در فونت، هولوگرام، پلمپ و بوی متریال لو می‌روند." },
+        { id: "f2", cat: "fake", catLabel: "تشخیص اصل از فیک", level: "medium", opts: ["عبور ذرات ساینده و افت فشار روغن باعث فرسایش سریع انجین می‌شود", "فقط باعث افزایش صدا می‌شود", "باعث شارژ سریع‌تر باطری می‌شود", "هیچ خطری ندارد"], ans: 0, q: "چرا خرید فیلتر هوا و روغن تقلبی خطرناک است؟", exp: "فیلتر بی‌کیفیت ممکن است پاره شود یا بای‌پس کند." },
+        { id: "b1", cat: "brands", catLabel: "برندها و تاریخچه", level: "hard", opts: ["تعویض دنده بدون نیاز به گرفتن کلاچ در شتاب‌گیری", "قفل خودکار فرمان در توقف", "تنظیم ارتفاع زین با دکمه", "تخلیه آب رادیاتور"], ans: 0, q: "اصطلاح Quickshifter در موتورهای مدرن یعنی چه؟", exp: "کوئیک‌شیفتر با قطع لحظه‌ای جرقه یا سوخت، تعویض دنده را سریع‌تر می‌کند." }
       ];
 
-      const SEEN_KEY = "vz_quiz_seen_v3";
-      const WRONG_KEY = "vz_quiz_wrong_v3";
-      const BEST_KEY = "vz_quiz_best_v3";
-      const hub = window.VirazhinoHub || null;
+      const LEVEL_LABELS = { easy: "مبتدی", medium: "متوسط", hard: "حرفه‌ای" };
+      const CAT_LABELS = {
+        general: "اطلاعات عمومی موتور",
+        trivia: "دانستنی‌های جالب",
+        parts: "بدنه و قطعات موتور",
+        mechanics: "مکانیک و انجین",
+        maintenance: "سرویس و نگهداری",
+        safety: "ایمنی و تجهیزات",
+        fake: "تشخیص اصل از فیک",
+        brands: "برندها و تاریخچه"
+      };
+
+      const SEEN_KEY = "vz_quiz_seen_v4";
+      const WRONG_KEY = "vz_quiz_wrong_v4";
+      const BEST_KEY = "vz_quiz_best_v4";
 
       function safeReadJson(key, fallback) {
         try {
@@ -223,7 +223,35 @@
         }
       }
 
-      let QUESTIONS = [...BASE_QUESTIONS];
+      function normalizeLevel(lvl) {
+        const v = String(lvl || "").toLowerCase();
+        if (v === "easy" || v === "مبتدی") return "easy";
+        if (v === "medium" || v === "متوسط") return "medium";
+        if (v === "hard" || v === "حرفه‌ای") return "hard";
+        return "medium";
+      }
+
+      function normalizeQuestion(raw, catMeta = {}) {
+        if (!raw || !raw.q) return null;
+        const opts = Array.isArray(raw.options) ? raw.options : (Array.isArray(raw.opts) ? raw.opts : null);
+        const ans = typeof raw.answer === "number" ? raw.answer : (typeof raw.ans === "number" ? raw.ans : -1);
+        if (!opts || opts.length < 2 || ans < 0 || ans >= opts.length) return null;
+        const cat = String(raw.cat || "general");
+        const level = normalizeLevel(raw.level);
+        const metaLabel = catMeta[cat] && catMeta[cat].label;
+        return {
+          id: String(raw.id || (cat + "_" + raw.q.slice(0, 18))),
+          cat,
+          catLabel: raw.catLabel || metaLabel || CAT_LABELS[cat] || cat,
+          level,
+          q: String(raw.q),
+          opts: opts.map(String),
+          ans,
+          exp: String(raw.exp || raw.why || raw.explanation || "توضیح تکمیلی ثبت نشده است.")
+        };
+      }
+
+      let QUESTIONS = BASE_QUESTIONS.map(q => normalizeQuestion(q)).filter(Boolean);
       let seen = new Set(safeReadJson(SEEN_KEY, []));
       let wrongMap = safeReadJson(WRONG_KEY, {});
       let score = 0;
@@ -232,9 +260,15 @@
       let risk2x = false;
       let usedFifty = false;
       let answered = false;
+      let soundOn = true;
+      let audioCtx = null;
       let currentQ = null;
       let currentOptions = [];
       let qCounter = 0;
+      let timerInterval = null;
+      let secondsLeft = 0;
+      let roundDeck = [];
+      let deckKey = "";
 
       const shuffle = (arr) => {
         const a = [...arr];
@@ -245,6 +279,21 @@
         return a;
       };
 
+      function beep(freq, dur) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.04;
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start();
+          setTimeout(() => { try { osc.stop(); } catch (_) {} }, dur);
+        } catch (_) {}
+      }
+
       function saveState() {
         try {
           localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
@@ -253,12 +302,52 @@
         } catch (_) {}
       }
 
+      function syncBestHub() {
+        const hub = window.VirazhinoHub;
+        if (!hub) return;
+        try {
+          if (typeof hub.saveScore === "function") hub.saveScore("moto_quiz", best);
+          else if (typeof hub.syncScoreToSupabase === "function") hub.syncScoreToSupabase("moto_quiz", best);
+        } catch (_) {}
+      }
+
       function updateHud() {
+        const total = QUESTIONS.length;
+        const seenCount = Math.min(seen.size, total);
         document.getElementById("scoreVal").textContent = String(score);
         document.getElementById("bestVal").textContent = String(best);
         document.getElementById("streakVal").textContent = String(streak);
-        document.getElementById("seenVal").textContent = `${Math.min(seen.size, QUESTIONS.length)}/${QUESTIONS.length}`;
+        document.getElementById("seenVal").textContent = `${seenCount}/${total}`;
+        document.getElementById("progressBar").style.width = total ? `${Math.round((seenCount / total) * 100)}%` : "0%";
         document.getElementById("reviewToggleBtn").textContent = `❌ مرور غلط‌ها (${Object.keys(wrongMap).length})`;
+      }
+
+      function clearTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimerIfSpeedMode() {
+        clearTimer();
+        const mode = document.getElementById("modeSelect").value;
+        const timerEl = document.getElementById("timerVal");
+        if (mode !== "speed") {
+          timerEl.textContent = "—";
+          return;
+        }
+        secondsLeft = 18;
+        timerEl.textContent = `${secondsLeft}s`;
+        timerInterval = setInterval(() => {
+          if (answered) { clearTimer(); return; }
+          secondsLeft--;
+          timerEl.textContent = `${Math.max(0, secondsLeft)}s`;
+          if (secondsLeft <= 0) {
+            clearTimer();
+            handleAnswer(-1, null, true);
+          }
+        }, 1000);
       }
 
       function getFilteredPool() {
@@ -277,16 +366,27 @@
       }
 
       function pickNextQuestion() {
+        const cat = document.getElementById("catSelect").value;
+        const lvl = document.getElementById("levelSelect").value;
+        const mode = document.getElementById("modeSelect").value;
         const pool = getFilteredPool();
-        let unseen = pool.filter(q => !seen.has(q.id));
-        if (!unseen.length) {
-          pool.forEach(q => seen.delete(q.id));
-          unseen = pool;
+        const key = `${cat}|${lvl}|${mode}|${pool.length}`;
+
+        if (key !== deckKey || !roundDeck.length) {
+          deckKey = key;
+          const unseen = pool.filter(q => !seen.has(q.id));
+          if (unseen.length) {
+            roundDeck = shuffle(unseen);
+          } else {
+            pool.forEach(q => seen.delete(q.id));
+            roundDeck = shuffle(pool);
+          }
         }
-        return unseen[Math.floor(Math.random() * unseen.length)];
+        return roundDeck.pop();
       }
 
       function renderQuestion() {
+        clearTimer();
         answered = false;
         usedFifty = false;
         risk2x = false;
@@ -300,7 +400,8 @@
         saveState();
 
         qCounter++;
-        document.getElementById("qCatBadge").textContent = `دسته: ${currentQ.catLabel} | سطح: ${currentQ.level}`;
+        const lvlFa = LEVEL_LABELS[currentQ.level] || currentQ.level;
+        document.getElementById("qCatBadge").textContent = `دسته: ${currentQ.catLabel} • سطح: ${lvlFa}`;
         document.getElementById("qNumBadge").textContent = `سوال ${qCounter}`;
         document.getElementById("qText").textContent = currentQ.q;
 
@@ -312,21 +413,24 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "opt";
-          btn.textContent = opt.text;
-          btn.addEventListener("click", () => handleAnswer(i, btn));
+          btn.innerHTML = `<span class="num">${i + 1}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => handleAnswer(i, btn, false));
           box.appendChild(btn);
         });
 
         updateHud();
+        startTimerIfSpeedMode();
       }
 
-      function handleAnswer(idx, btn) {
+      function handleAnswer(idx, btn, isTimeout) {
         if (answered) return;
         answered = true;
+        clearTimer();
 
         const buttons = [...document.querySelectorAll("#optsBox .opt")];
-        const chosen = currentOptions[idx];
+        const chosen = idx >= 0 ? currentOptions[idx] : null;
         const mult = risk2x ? 2 : 1;
+        const speedBonus = document.getElementById("modeSelect").value === "speed" ? Math.max(0, secondsLeft) : 0;
 
         buttons.forEach((b, i) => {
           if (currentOptions[i].isCorrect) b.classList.add("ok");
@@ -338,22 +442,22 @@
 
         if (chosen && chosen.isCorrect) {
           streak++;
-          const gain = (10 + Math.min(streak, 5) * 2) * mult;
+          const gain = (10 + Math.min(streak, 5) * 2 + speedBonus) * mult;
           score += gain;
           if (score > best) {
             best = score;
-            try {
-              if (hub && typeof hub.saveScore === "function") hub.saveScore("moto_quiz", best);
-              else if (hub && typeof hub.syncScoreToSupabase === "function") hub.syncScoreToSupabase("moto_quiz", best);
-            } catch (_) {}
+            syncBestHub();
           }
           delete wrongMap[currentQ.id];
+          beep(880, 90);
           exp.innerHTML = `<strong>✓ عالی (+${gain} امتیاز):</strong> ${currentQ.exp}`;
         } else {
           streak = 0;
           if (risk2x) score = Math.max(0, score - 10);
           wrongMap[currentQ.id] = { q: currentQ.q, ans: currentQ.opts[currentQ.ans], exp: currentQ.exp };
-          exp.innerHTML = `<strong>✗ پاسخ صحیح: ${currentQ.opts[currentQ.ans]}</strong><br>${currentQ.exp}`;
+          beep(220, 140);
+          const prefix = isTimeout ? "⏱ زمان تمام شد! پاسخ صحیح:" : "✗ پاسخ صحیح:";
+          exp.innerHTML = `<strong>${prefix} ${currentQ.opts[currentQ.ans]}</strong><br>${currentQ.exp}`;
         }
 
         saveState();
@@ -390,10 +494,19 @@
         btn.textContent = risk2x ? "🔥 ریسک ۲×: فعال" : "🔥 ریسک ۲×: خاموش";
       });
 
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        soundOn = !soundOn;
+        document.getElementById("soundBtn").textContent = soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
+      });
+
       document.getElementById("nextBtn").addEventListener("click", renderQuestion);
-      document.getElementById("catSelect").addEventListener("change", renderQuestion);
-      document.getElementById("levelSelect").addEventListener("change", renderQuestion);
-      document.getElementById("modeSelect").addEventListener("change", renderQuestion);
+      ["catSelect", "levelSelect", "modeSelect"].forEach(id => {
+        document.getElementById(id).addEventListener("change", () => {
+          deckKey = "";
+          roundDeck = [];
+          renderQuestion();
+        });
+      });
 
       document.getElementById("reviewToggleBtn").addEventListener("click", () => {
         document.getElementById("reviewCard").classList.toggle("hidden");
@@ -406,30 +519,55 @@
         score = 0;
         streak = 0;
         qCounter = 0;
+        deckKey = "";
+        roundDeck = [];
         saveState();
         renderQuestion();
         renderReviewList();
       });
 
+      window.addEventListener("keydown", (e) => {
+        if (["Digit1", "Digit2", "Digit3", "Digit4"].includes(e.code)) {
+          const idx = Number(e.code.replace("Digit", "")) - 1;
+          const btn = document.querySelectorAll("#optsBox .opt")[idx];
+          if (btn && !btn.classList.contains("disabled")) btn.click();
+        } else if (e.code === "Enter" && answered) {
+          renderQuestion();
+        }
+      });
+
       async function loadExternalFeed() {
+        const statusEl = document.getElementById("feedStatus");
         try {
           const res = await fetch("./questions-feed.json", { cache: "no-store" });
-          if (!res.ok) return;
+          if (!res.ok) throw new Error("no feed");
           const data = await res.json();
-          const extra = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
-          if (!extra.length) return;
+          const catMeta = (data && data.categories) || {};
+          const rawList = Array.isArray(data)
+            ? data
+            : (Array.isArray(data.questions) ? data.questions : (Array.isArray(data.items) ? data.items : []));
+
           const map = new Map(QUESTIONS.map(q => [q.id, q]));
-          extra.forEach(q => {
-            if (q && q.id && q.q && Array.isArray(q.opts) && typeof q.ans === "number") {
-              map.set(q.id, q);
+          let added = 0;
+          rawList.forEach(raw => {
+            const norm = normalizeQuestion(raw, catMeta);
+            if (norm) {
+              map.set(norm.id, norm);
+              added++;
             }
           });
           QUESTIONS = [...map.values()];
+          deckKey = "";
+          roundDeck = [];
           updateHud();
-        } catch (_) {}
+          statusEl.textContent = `فید فعال: ${QUESTIONS.length} سوال یکتا (نسخه ${data.version || "محلی"})`;
+        } catch (_) {
+          statusEl.textContent = `بانک داخلی فعال: ${QUESTIONS.length} سوال (فید JSON در دسترس نبود)`;
+        }
       }
 
       try {
+        const hub = window.VirazhinoHub;
         if (hub && typeof hub.getLocalScores === "function") {
           const s = hub.getLocalScores();
           if (s && Number(s.moto_quiz) > best) best = Number(s.moto_quiz);
