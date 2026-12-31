@@ -3,374 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>آرکد ویراژینو | مجموعه بازی‌ها</title>
+  <meta name="theme-color" content="#030511" />
+  <title>مرکز بازی‌ها و چالش‌های ویراژینو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #03060f;
-      --panel: rgba(9, 15, 30, 0.93);
-      --panel-strong: #0b1326;
-      --border: rgba(125, 211, 252, 0.34);
-      --cyan: #38bdf8;
-      --amber: #fbbf24;
-      --emerald: #34d399;
-      --text: #ffffff;
-      --muted: #cbd5e1;
+      --bg: #030511;
+      --blue: #00d4ff;
+      --red: #ff2a55;
+      --gold: #ffd166;
+      --green: #00f5a0;
+      --panel: rgba(10, 20, 48, 0.94);
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
-      font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
-      background: var(--bg); overflow-x: hidden; display: flex; justify-content: center;
-    }
-
-    .bg-3d {
-      position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: "Vazirmatn", system-ui, sans-serif;
+      color: #fff;
       background:
-        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(239, 68, 68, 0.22), transparent 60%),
-        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(37, 99, 235, 0.26), transparent 60%),
-        linear-gradient(180deg, #03060f 0%, #070f21 55%, #02050c 100%);
+        radial-gradient(circle at 12% 8%, rgba(255, 42, 85, 0.28), transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(0, 212, 255, 0.28), transparent 45%),
+        linear-gradient(180deg, #030511 0%, #07122e 55%, #030511 100%);
+      overflow-x: hidden;
+      touch-action: manipulation;
     }
-    .grid-plane {
-      position: absolute; left: -30%; right: -30%; bottom: -25%; height: 68%;
-      transform: perspective(650px) rotateX(64deg);
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(239, 68, 68, 0.14) 1px, transparent 1px);
-      background-size: 46px 46px;
-      animation: roadScroll 5s linear infinite;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 90%);
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    @keyframes roadScroll { from { background-position: 0 0; } to { background-position: 0 92px; } }
+    .topbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .topbar a, .topbar button {
+      background: linear-gradient(180deg, #1b3473, #071026);
+      border: 1.5px solid rgba(0, 212, 255, 0.45);
+      border-radius: 14px;
+      padding: 10px 6px;
+      color: #fff;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+    .hero {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(20, 40, 92, 0.92), rgba(5, 11, 28, 0.97));
+      border: 1.5px solid rgba(0, 212, 255, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-family: "Lalezar", "Vazirmatn", sans-serif;
+      font-weight: 400;
+      font-size: clamp(26px, 5.5vw, 42px);
+      text-shadow: 0 2px 0 #00d4ff, 0 8px 20px rgba(255, 42, 85, 0.45);
+    }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 13px; font-weight: 700; }
 
-    .shell {
-      width: 100%; max-width: 440px; min-height: 100dvh;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 14px;
+    .grid-games {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .game-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(0, 212, 255, 0.4);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .game-card.red { border-color: rgba(255, 42, 85, 0.6); }
+    .game-card h2 { margin: 0; font-size: 18px; font-weight: 900; }
+    .game-card .sub { font-size: 12.5px; color: #cbd5e1; line-height: 1.65; margin: 0; }
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .hud span {
+      background: rgba(2, 6, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .pad {
+      min-height: 140px;
+      border-radius: 18px;
+      border: 2px dashed rgba(0, 212, 255, 0.55);
+      background: #040917;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: none;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .pad:active { transform: scale(0.98); }
+    .pad.ready { background: #4c0b12; border-color: var(--red); border-style: solid; }
+    .pad.go { background: #064e3b; border-color: var(--green); border-style: solid; }
+    .pad.bad { background: #7f1d1d; border-color: #f87171; border-style: solid; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-blue { background: linear-gradient(135deg, #1d4ed8, #00d4ff); }
+    .btn-red { background: linear-gradient(135deg, #ff2a55, #b91c1c); }
+    .btn-gold { background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #090d16; }
+
+    .opts { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .opt {
+      width: 100%;
+      border: 1.5px solid rgba(0, 212, 255, 0.45);
+      background: #09132c;
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+    }
+    .opt.ok { background: #047857; border-color: var(--green); }
+    .opt.wrong { background: #991b1b; border-color: #f87171; }
+
+    .status {
+      font-size: 12px;
+      color: #7dd3fc;
+      font-weight: 800;
+      min-height: 18px;
     }
 
-    .glass {
-      background: var(--panel); backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+    @media (max-width: 780px) {
+      .topbar { grid-template-columns: repeat(2, 1fr); }
+      .grid-games { grid-template-columns: 1fr; }
     }
-
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 18px; }
-    .brand h1 {
-      margin: 0; font-size: 19px; font-weight: 900;
-      background: linear-gradient(90deg, #93c5fd, #38bdf8, #fca5a5);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .brand span { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-
-    .btn-shop {
-      background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; text-decoration: none;
-      padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.22);
-    }
-
-    .profile-card { border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .profile-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .avatar-badge {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: linear-gradient(145deg, rgba(37,99,235,0.45), rgba(239,68,68,0.35));
-      border: 1px solid rgba(255,255,255,0.24); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
-    }
-    .profile-name { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .profile-score { font-size: 12px; color: var(--amber); font-weight: 700; }
-
-    .btn-outline {
-      background: #1e293b; color: #fff; border: 1px solid rgba(148,163,184,0.45);
-      border-radius: 11px; padding: 8px 13px; font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer;
-    }
-
-    .hero { text-align: center; padding: 4px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #fef08a;
-      background: rgba(15,23,42,0.92); border: 1px solid rgba(251,191,36,0.55); padding: 5px 14px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .hero h2 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
-    .hero p { margin: 0 auto; max-width: 680px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
-
-    .games-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .game-card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.2s ease, border-color 0.2s ease; }
-    .game-banner {
-      height: 88px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #09152e, #1c0b1b); border: 1px solid rgba(255,255,255,0.14);
-    }
-    .mini-lights { display: flex; gap: 9px; }
-    .mini-lights i { width: 16px; height: 16px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px #ef4444; }
-    .mini-lights i:last-child { background: #10b981; box-shadow: 0 0 14px #10b981; }
-    .convoy-demo { display: flex; align-items: center; gap: 6px; }
-    .bike-chip { padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 900; color: #fff; border: 1px solid rgba(255,255,255,0.22); }
-    .bike-chip.blue { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
-    .bike-chip.red { background: linear-gradient(135deg, #b91c1c, #e11d48); }
-
-    .game-tag { align-self: flex-start; font-size: 11px; font-weight: 800; color: #e0f2fe; background: rgba(2,132,199,0.28); border: 1px solid rgba(56,189,248,0.55); padding: 3px 10px; border-radius: 999px; }
-    .game-card h3 { margin: 7px 0 4px; font-size: 18px; font-weight: 900; }
-    .game-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
-    .game-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--amber); font-weight: 800; }
-    .btn-play { display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; font-weight: 900; font-size: 14px; padding: 12px; border-radius: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.2); }
-
-    .leaderboard-card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .lb-head h3 { margin: 0; font-size: 16.5px; font-weight: 900; }
-    .lb-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .lb-tabs { display: flex; background: #040814; border: 1px solid rgba(148,163,184,0.3); border-radius: 11px; padding: 3px; }
-    .lb-tab { background: transparent; border: none; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-    .lb-tab.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; }
-    .lb-refresh { background: #1e293b; border: 1px solid rgba(148,163,184,0.4); color: #fff; border-radius: 10px; padding: 6px 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .lb-list { display: flex; flex-direction: column; gap: 7px; }
-    .lb-row { display: grid; grid-template-columns: 38px 32px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 13px; background: var(--panel-strong); border: 1px solid rgba(148,163,184,0.22); font-size: 13px; }
-    .lb-row.me { border-color: var(--cyan); background: rgba(29,78,216,0.28); }
-    .lb-rank { font-weight: 900; color: var(--amber); text-align: center; }
-    .lb-av { font-size: 18px; text-align: center; }
-    .lb-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lb-score { font-weight: 900; color: #7dd3fc; direction: ltr; }
-    .lb-empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 14px 8px; }
-
-    @media (min-width: 900px) {
-      .shell { max-width: 1180px; padding: 26px 32px 44px; gap: 18px; }
-      .brand h1 { font-size: 24px; }
-      .hero h2 { font-size: 32px; }
-      .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-      .game-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
-      .game-card, .leaderboard-card { padding: 20px; }
-    }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 360px; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .modal h3 { margin: 0; font-size: 16px; }
-    .modal input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.45); background: #020617; color: #fff; font-family: inherit; font-size: 14px; }
-    .avatar-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .avatar-opt { background: #1e293b; border: 1px solid transparent; border-radius: 10px; padding: 8px 0; font-size: 20px; cursor: pointer; }
-    .avatar-opt.active { border-color: var(--cyan); background: rgba(56,189,248,0.22); }
-    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-save { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border: none; border-radius: 10px; padding: 9px; font-family: inherit; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="bg-3d"><div class="grid-plane"></div></div>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="https://virazhino.ir" target="_blank" rel="noopener">🛒 فروشگاه</a>
+      <button id="fsBtn" type="button">⛶ تمام‌صفحه</button>
+      <button id="soundBtn" type="button">🔊 صدا: روشن</button>
+      <button id="resetBtn" type="button">♻️ رفع قفل/ریست</button>
+    </nav>
 
-  <div class="shell">
-    <div class="topbar glass">
-      <div class="brand">
-        <h1>آرکد ویراژینو</h1>
-        <span><i class="live-dot"></i> اتصال زنده به Supabase</span>
-      </div>
-      <a class="btn-shop" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
-    </div>
+    <section class="hero">
+      <h1>🎮 مرکز بازی‌های ویراژینو</h1>
+      <p>نسخهٔ بازنویسی‌شدهٔ ضدقفل — بهینه برای لمس سریع روی گوشی و موس/کیبورد روی دسکتاپ</p>
+    </section>
 
-    <div class="profile-card glass">
-      <div class="profile-info">
-        <div class="avatar-badge" id="avatarBadge">🏍️</div>
-        <div class="profile-text">
-          <div class="profile-name" id="profileName">مهمان ویراژینو</div>
-          <div class="profile-score" id="profileScore">رکورد کاروان: 0</div>
+    <section class="grid-games">
+      <!-- بازی ۱: رفلکس استارت -->
+      <article class="game-card red">
+        <h2>🚦 تست رفلکس استارت</h2>
+        <p class="sub">به محض سبز شدن صفحه، روی کادر لمس کن (یا کلید Space روی دسکتاپ بزن).</p>
+        <div class="hud">
+          <span id="rxLast">آخرین: — ms</span>
+          <span id="rxBest">بهترین: — ms</span>
         </div>
-      </div>
-      <button class="btn-outline" id="openProfileBtn">ویرایش پروفایل</button>
-    </div>
+        <div class="pad" id="rxPad" role="button" tabindex="0">برای شروع لمس کن</div>
+        <div class="btn-row">
+          <button class="btn btn-red" id="rxStartBtn" type="button">شروع تست</button>
+        </div>
+        <div class="status" id="rxStatus">آماده است.</div>
+      </article>
 
-    <div class="hero">
-      <div class="pill">رزولوشن بالا • سه‌بعدی • لیدربورد زنده</div>
-      <h2>مجموعه بازی‌های ویراژینو</h2>
-      <p>در پیست ویراژینو بران، سریع‌ترین استارت را بزن و در کوییز تخصصی محک بخور.</p>
-    </div>
-
-    <div class="games-grid">
-      <div class="game-card glass">
-        <div>
-          <div class="game-banner"><div class="mini-lights"><i></i><i></i><i></i><i></i><i></i></div></div>
-          <span class="game-tag" style="margin-top:10px;">سرعت و رفلکس</span>
-          <h3>تست رفلکس استارت</h3>
-          <p>گانتری مسابقه‌ای با نورپردازی واضح و موج شوک؛ سریع‌ترین استارت را ثبت کن.</p>
+      <!-- بازی ۲: چالش فنی سریع -->
+      <article class="game-card">
+        <h2>⚡ چالش فنی و نگهداری</h2>
+        <p class="sub">پاسخ سریع به سناریوهای واقعی موتور؛ مناسب گوشی و دسکتاپ بدون هنگ.</p>
+        <div class="hud">
+          <span id="qzScore">امتیاز: 0</span>
+          <span id="qzBest">رکورد: 0</span>
+          <span id="qzStreak">استریک: 0</span>
         </div>
-        <div>
-          <div class="game-meta"><span>بهترین زمان</span><span id="reflexBest">—</span></div>
-          <a class="btn-play" href="./reflex.html">شروع چالش ⚡</a>
+        <div id="qzText" style="font-size:14.5px;font-weight:800;line-height:1.7;min-height:48px;">—</div>
+        <div class="opts" id="qzOpts"></div>
+        <div class="btn-row">
+          <button class="btn btn-blue" id="qzNextBtn" type="button">سوال بعدی</button>
+          <button class="btn btn-gold" id="qzPauseBtn" type="button">توقف</button>
         </div>
-      </div>
-
-      <div class="game-card glass">
-        <div>
-          <div class="game-banner">
-            <div class="convoy-demo">
-              <span class="bike-chip blue">🏍️ لیدر</span>
-              <span class="bike-chip red">🏍️</span>
-              <span class="bike-chip red">🏍️</span>
-            </div>
-          </div>
-          <span class="game-tag" style="margin-top:10px;">نوستالژی و کاروان</span>
-          <h3>کاروان ویراژینو</h3>
-          <p>مخروط نور لیدر آبی، کاروان قرمز و موانع هشداردهنده با فریم‌ریت روان.</p>
-        </div>
-        <div>
-          <div class="game-meta"><span>بهترین رکورد</span><span id="snakeBest">0</span></div>
-          <a class="btn-play" href="./moto-snake.html">شروع بازی 🏍️</a>
-        </div>
-      </div>
-
-      <div class="game-card glass">
-        <div>
-          <div class="game-banner">
-            <div class="convoy-demo">
-              <span class="bike-chip blue">🧠 کوییز</span>
-              <span class="bike-chip red">ضدتکرار</span>
-            </div>
-          </div>
-          <span class="game-tag" style="margin-top:10px;">دانش و فنی</span>
-          <h3>کوییز تخصصی موتور</h3>
-          <p>انتخاب دسته و سطح، ۵۰/۵۰، ریسک ۲×، فیدبک آبی/قرمز و مرور غلط‌ها.</p>
-        </div>
-        <div>
-          <div class="game-meta"><span>بهترین رکورد</span><span id="quizBest">0</span></div>
-          <a class="btn-play" href="./moto-quiz.html">شروع کوییز 🧠</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="leaderboard-card glass">
-      <div class="lb-head">
-        <h3>🏆 لیدربورد آنلاین</h3>
-        <div class="lb-controls">
-          <div class="lb-tabs">
-            <button class="lb-tab active" data-game="moto_snake">کاروان</button>
-            <button class="lb-tab" data-game="reflex">رفلکس</button>
-            <button class="lb-tab" data-game="moto_quiz">کوییز</button>
-          </div>
-          <button class="lb-refresh" id="refreshLbBtn">↻ بروزرسانی</button>
-        </div>
-      </div>
-      <div class="lb-list" id="lbList"><div class="lb-empty">در حال دریافت رده‌بندی...</div></div>
-    </div>
+        <div class="status" id="qzStatus">یک گزینه را لمس کن.</div>
+      </article>
+    </section>
   </div>
 
-  <div class="modal-backdrop" id="profileModal">
-    <div class="modal glass">
-      <h3>ویرایش پروفایل</h3>
-      <input type="text" id="usernameInput" maxlength="24" placeholder="نام نمایشی شما" />
-      <div class="avatar-picker" id="avatarPicker">
-        <button class="avatar-opt" data-av="🏍️">🏍️</button>
-        <button class="avatar-opt" data-av="⚡">⚡</button>
-        <button class="avatar-opt" data-av="🔥">🔥</button>
-        <button class="avatar-opt" data-av="🏁">🏁</button>
-        <button class="avatar-opt" data-av="😎">😎</button>
-      </div>
-      <div class="modal-actions">
-        <button class="btn-save" id="saveProfileBtn">ذخیره</button>
-        <button class="btn-outline" id="closeProfileBtn">انصراف</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./config.js"></script>
   <script>
-    const hub = window.VirazhinoHub;
-    let selectedAvatar = "🏍️";
-    let activeGame = "moto_snake";
+    (function () {
+      const mem = {};
+      const store = {
+        get(k, d) {
+          try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (_) { return k in mem ? mem[k] : d; }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, String(v)); } catch (_) { mem[k] = String(v); }
+        },
+        clear() {
+          try { localStorage.clear(); } catch (_) {}
+          Object.keys(mem).forEach(k => delete mem[k]);
+        }
+      };
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderProfile() {
-      const profile = hub.getProfile();
-      const scores = hub.getLocalScores();
-      document.getElementById("avatarBadge").textContent = profile.avatar;
-      document.getElementById("profileName").textContent = profile.username;
-      document.getElementById("profileScore").textContent = `کاروان: ${scores.moto_snake} | کوییز: ${scores.moto_quiz}`;
-      document.getElementById("snakeBest").textContent = scores.moto_snake;
-      document.getElementById("quizBest").textContent = scores.moto_quiz;
-      document.getElementById("reflexBest").textContent = scores.reflex ? `${scores.reflex} ms` : "—";
-    }
-
-    async function loadLeaderboard() {
-      const listEl = document.getElementById("lbList");
-      const refreshBtn = document.getElementById("refreshLbBtn");
-      listEl.innerHTML = `<div class="lb-empty">در حال دریافت رده‌بندی...</div>`;
-      refreshBtn.disabled = true;
-
-      const rows = await hub.fetchLeaderboard(activeGame, 10);
-      refreshBtn.disabled = false;
-
-      if (!Array.isArray(rows) || rows.length === 0) {
-        listEl.innerHTML = `<div class="lb-empty">هنوز رکوردی در این بخش ثبت نشده است.</div>`;
-        return;
+      let soundOn = true;
+      let audioCtx = null;
+      function beep(freq = 520, ms = 70) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.value = 0.06;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          setTimeout(() => { try { osc.stop(); } catch (_) {} }, ms);
+        } catch (_) {}
       }
 
-      const sorted = activeGame === "reflex"
-        ? [...rows].filter((r) => Number(r.best_score) > 0).sort((a, b) => Number(a.best_score) - Number(b.best_score))
-        : [...rows].sort((a, b) => Number(b.best_score) - Number(a.best_score));
-
-      const myId = hub.getPlayerId();
-      const medals = ["🥇", "🥈", "🥉"];
-
-      listEl.innerHTML = sorted.slice(0, 10).map((row, i) => {
-        const isMe = row.player_id === myId;
-        const scoreLabel = activeGame === "reflex" ? `${row.best_score} ms` : `${row.best_score}`;
-        return `
-          <div class="lb-row ${isMe ? "me" : ""}">
-            <div class="lb-rank">${medals[i] || `#${i + 1}`}</div>
-            <div class="lb-av">${escapeHtml(row.avatar || "🏍️")}</div>
-            <div class="lb-name">${escapeHtml(row.username || "مهمان ویراژینو")}${isMe ? " (شما)" : ""}</div>
-            <div class="lb-score">${scoreLabel}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    const modal = document.getElementById("profileModal");
-    const input = document.getElementById("usernameInput");
-
-    document.getElementById("openProfileBtn").addEventListener("click", () => {
-      const profile = hub.getProfile();
-      input.value = profile.username;
-      selectedAvatar = profile.avatar;
-      document.querySelectorAll(".avatar-opt").forEach((btn) => btn.classList.toggle("active", btn.dataset.av === selectedAvatar));
-      modal.classList.add("open");
-    });
-
-    document.querySelectorAll(".avatar-opt").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedAvatar = btn.dataset.av;
-        document.querySelectorAll(".avatar-opt").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+      document.getElementById("soundBtn").addEventListener("pointerdown", () => {
+        soundOn = !soundOn;
+        document.getElementById("soundBtn").textContent = soundOn ? "🔊 صدا: روشن" : "🔇 صدا: خاموش";
       });
-    });
 
-    document.getElementById("closeProfileBtn").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
-      hub.saveProfile({ username: input.value, avatar: selectedAvatar });
-      modal.classList.remove("open");
-      renderProfile();
-      const scores = hub.getLocalScores();
-      if (scores.moto_snake) await hub.syncScoreToSupabase("moto_snake", scores.moto_snake);
-      if (scores.reflex) await hub.syncScoreToSupabase("reflex", scores.reflex);
-      if (scores.moto_quiz) await hub.syncScoreToSupabase("moto_quiz", scores.moto_quiz);
-      loadLeaderboard();
-    });
-
-    document.querySelectorAll(".lb-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeGame = tab.dataset.game;
-        document.querySelectorAll(".lb-tab").forEach((t) => t.classList.toggle("active", t === tab));
-        loadLeaderboard();
+      document.getElementById("fsBtn").addEventListener("pointerdown", () => {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (_) {}
       });
-    });
 
-    document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
+      document.getElementById("resetBtn").addEventListener("pointerdown", () => {
+        store.clear();
+        rxBest = null;
+        qzScore = 0; qzBest = 0; qzStreak = 0;
+        updateRxHud();
+        updateQzHud();
+        resetReflex("کش و رکوردها ریست شد. دوباره شروع کن.");
+        loadQuiz();
+      });
 
-    renderProfile();
-    hub.flushPendingSync().then(loadLeaderboard);
+      /* ---------- بازی ۱: رفلکس استارت ---------- */
+      let rxState = "idle"; // idle | wait | go
+      let rxTimer = null;
+      let rxStartAt = 0;
+      let rxBest = Number(store.get("vz_rx_best", "0")) || null;
+      const rxPad = document.getElementById("rxPad");
+      const rxStatus = document.getElementById("rxStatus");
+
+      function updateRxHud(last) {
+        document.getElementById("rxLast").textContent = last ? `آخرین: ${last} ms` : "آخرین: — ms";
+        document.getElementById("rxBest").textContent = rxBest ? `بهترین: ${rxBest} ms` : "بهترین: — ms";
+      }
+
+      function resetReflex(msg) {
+        clearTimeout(rxTimer);
+        rxState = "idle";
+        rxPad.className = "pad";
+        rxPad.textContent = "برای شروع لمس کن";
+        if (msg) rxStatus.textContent = msg;
+      }
+
+      function startReflex() {
+        clearTimeout(rxTimer);
+        rxState = "wait";
+        rxPad.className = "pad ready";
+        rxPad.textContent = "منتظر سبز شدن باش...";
+        rxStatus.textContent = "زودتر لمس نکن!";
+        const delay = 1400 + Math.random() * 2200;
+        rxTimer = setTimeout(() => {
+          rxState = "go";
+          rxStartAt = performance.now();
+          rxPad.className = "pad go";
+          rxPad.textContent = "الان لمس کن! 🚀";
+          beep(780, 90);
+        }, delay);
+      }
+
+      function triggerReflex() {
+        if (rxState === "idle") {
+          startReflex();
+          return;
+        }
+        if (rxState === "wait") {
+          clearTimeout(rxTimer);
+          rxState = "idle";
+          rxPad.className = "pad bad";
+          rxPad.textContent = "زود زدی! دوباره بزن";
+          rxStatus.textContent = "خطای استارت زودهنگام.";
+          beep(220, 140);
+          return;
+        }
+        if (rxState === "go") {
+          const diff = Math.round(performance.now() - rxStartAt);
+          rxState = "idle";
+          if (!rxBest || diff < rxBest) {
+            rxBest = diff;
+            store.set("vz_rx_best", diff);
+          }
+          updateRxHud(diff);
+          rxPad.className = "pad";
+          rxPad.textContent = `زمان تو: ${diff} ms (برای تکرار بزن)`;
+          rxStatus.textContent = diff < 250 ? "عالی و مسابقه‌ای!" : "خوب بود، دوباره امتحان کن.";
+          beep(920, 80);
+        }
+      }
+
+      rxPad.addEventListener("pointerdown", (e) => { e.preventDefault(); triggerReflex(); });
+      document.getElementById("rxStartBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); startReflex(); });
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && document.activeElement.tagName !== "BUTTON") {
+          e.preventDefault();
+          triggerReflex();
+        }
+      });
+      updateRxHud();
+
+      /* ---------- بازی ۲: چالش فنی سریع ---------- */
+      const QZ = [
+        { q: "نشانهٔ اصلی وجود هوا در مدار ترمز هیدرولیک چیست؟", opts: ["اسفنجی شدن اهرم ترمز", "تغییر رنگ زین", "صدای بوق"], ans: 0 },
+        { q: "بهترین زمان برای تنظیم باد لاستیک موتور؟", opts: ["وقتی لاستیک سرد است", "بعد از اتوبان طولانی", "زیر آفتاب ظهر"], ans: 0 },
+        { q: "شست‌وشوی زنجیر اورینگ‌دار با بنزین چه ایرادی دارد؟", opts: ["اورینگ‌ها را خشک و شکننده می‌کند", "رنگ زنجیر را براق می‌کند", "دنده را نرم‌تر می‌کند"], ans: 0 },
+        { q: "در کلاچ‌تر، روغن نامناسب چه مشکلی می‌سازد؟", opts: ["بکسوات و افت شتاب", "کم شدن نور چراغ", "سفت شدن فرمان"], ans: 0 }
+      ];
+
+      let qzIdx = 0;
+      let qzScore = 0;
+      let qzStreak = 0;
+      let qzBest = Number(store.get("vz_qz_best", "0")) || 0;
+      let qzLocked = false;
+      let qzPaused = false;
+
+      function updateQzHud() {
+        document.getElementById("qzScore").textContent = `امتیاز: ${qzScore}`;
+        document.getElementById("qzBest").textContent = `رکورد: ${qzBest}`;
+        document.getElementById("qzStreak").textContent = `استریک: ${qzStreak}`;
+      }
+
+      function loadQuiz() {
+        qzLocked = false;
+        const item = QZ[qzIdx % QZ.length];
+        document.getElementById("qzText").textContent = item.q;
+        document.getElementById("qzStatus").textContent = qzPaused ? "بازی متوقف است." : "یک گزینه را لمس کن.";
+        const box = document.getElementById("qzOpts");
+        box.innerHTML = item.opts.map((o, i) => `<button class="opt" type="button" data-i="${i}">${o}</button>`).join("");
+        box.querySelectorAll(".opt").forEach(btn => {
+          btn.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            if (qzLocked || qzPaused) return;
+            qzLocked = true;
+            const i = Number(btn.dataset.i);
+            box.querySelectorAll(".opt").forEach((b, idx) => {
+              if (idx === item.ans) b.classList.add("ok");
+              else if (idx === i) b.classList.add("wrong");
+            });
+            if (i === item.ans) {
+              qzStreak++;
+              qzScore += 20 * (qzStreak >= 2 ? 2 : 1);
+              if (qzScore > qzBest) { qzBest = qzScore; store.set("vz_qz_best", qzBest); }
+              document.getElementById("qzStatus").textContent = "✓ درست زدی!";
+              beep(720, 70);
+            } else {
+              qzStreak = 0;
+              document.getElementById("qzStatus").textContent = "✗ اشتباه بود.";
+              beep(240, 120);
+            }
+            updateQzHud();
+          });
+        });
+      }
+
+      document.getElementById("qzNextBtn").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        qzPaused = false;
+        document.getElementById("qzPauseBtn").textContent = "توقف";
+        qzIdx++;
+        loadQuiz();
+      });
+
+      document.getElementById("qzPauseBtn").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        qzPaused = !qzPaused;
+        document.getElementById("qzPauseBtn").textContent = qzPaused ? "ادامه" : "توقف";
+        document.getElementById("qzStatus").textContent = qzPaused ? "بازی متوقف است." : "ادامه بده.";
+      });
+
+      updateQzHud();
+      loadQuiz();
+    })();
   </script>
 </body>
 </html>
