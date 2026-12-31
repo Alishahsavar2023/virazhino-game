@@ -30,6 +30,7 @@
       max-width: 540px; margin: 0 auto;
       padding: calc(14px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
       display: flex; flex-direction: column; gap: 14px;
+      position: relative; z-index: 2;
     }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -107,7 +108,7 @@
     </div>
   </div>
 
-  <script src="./config.js"></script>
+  <script src="./config.js" onerror="window.__vzConfigErr = true"></script>
   <script>
     (() => {
       const hub = window.VirazhinoHub || null;
@@ -150,7 +151,7 @@
         try {
           if (hub && typeof hub.getLocalScores === "function") {
             const s = hub.getLocalScores();
-            if (Number(s.reflex) > 0) return Number(s.reflex);
+            if (s && Number(s.reflex) > 0) return Number(s.reflex);
           }
           const v = Number(localStorage.getItem("vz_reflex_best") || "0");
           return v > 0 ? v : null;
@@ -276,6 +277,49 @@
       });
 
       renderBest();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const fixLayers = () => {
+        document.querySelectorAll('.bg-3d, .grid-plane, .particles, .glow, .ambient, .scanlines').forEach(el => {
+          el.style.pointerEvents = 'none';
+        });
+        document.querySelectorAll('.modal-backdrop:not(.open), .overlay.hidden, .hidden').forEach(el => {
+          el.style.pointerEvents = 'none';
+        });
+        document.querySelectorAll('button, a, .btn, .btn-play, .pad').forEach(el => {
+          el.style.position = el.style.position || 'relative';
+          el.style.zIndex = '20';
+          el.style.pointerEvents = 'auto';
+          el.style.touchAction = 'manipulation';
+        });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fixLayers, { once: true });
+      } else {
+        fixLayers();
+      }
+
+      const badge = document.createElement('div');
+      badge.textContent = 'BUILD: UNLOCK-V1';
+      badge.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;font:700 10px/1 sans-serif;padding:4px 7px;border-radius:999px;background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.5);pointer-events:none;';
+      document.body.appendChild(badge);
+
+      const showErr = (txt) => {
+        let box = document.getElementById('vz-err-bar');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'vz-err-bar';
+          box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:34px;z-index:9999;padding:8px 10px;border-radius:12px;background:#7f1d1d;color:#fff;font:700 11px/1.4 Vazirmatn,sans-serif;direction:ltr;text-align:left;';
+          document.body.appendChild(box);
+        }
+        box.textContent = 'ERR: ' + txt;
+      };
+      window.addEventListener('error', e => showErr(e.message || 'script error'));
+      window.addEventListener('unhandledrejection', e => showErr(String(e.reason || 'promise error')));
+      if (window.__vzConfigErr) showErr('config.js failed to load');
     })();
   </script>
 </body>
