@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#03060f" />
   <title>آرکد ویراژینو | مجموعه بازی‌ها</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,10 +11,11 @@
   <style>
     :root {
       --bg: #03060f;
-      --panel: rgba(9, 15, 30, 0.93);
+      --panel: rgba(9, 15, 30, 0.94);
       --panel-strong: #0b1326;
       --border: rgba(125, 211, 252, 0.34);
       --cyan: #38bdf8;
+      --red: #ff2a55;
       --amber: #fbbf24;
       --emerald: #34d399;
       --text: #ffffff;
@@ -44,13 +46,14 @@
       background-size: 46px 46px;
       animation: roadScroll 5s linear infinite;
       mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 90%);
+      pointer-events: none;
     }
     @keyframes roadScroll { from { background-position: 0 0; } to { background-position: 0 92px; } }
 
     .shell {
       width: 100%; max-width: 440px; min-height: 100dvh;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
-      display: flex; flex-direction: column; gap: 14px;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1;
     }
 
     .glass {
@@ -59,7 +62,7 @@
       box-shadow: 0 12px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
     }
 
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 18px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; border-radius: 18px; flex-wrap: wrap; }
     .brand h1 {
       margin: 0; font-size: 19px; font-weight: 900;
       background: linear-gradient(90deg, #93c5fd, #38bdf8, #fca5a5);
@@ -67,12 +70,15 @@
     }
     .brand span { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .live-dot.offline { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
 
-    .btn-shop {
-      background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; text-decoration: none;
-      padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.22);
+    .top-actions { display: flex; gap: 6px; align-items: center; }
+    .btn-shop, .btn-wiki {
+      color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 12px;
+      font-size: 12px; font-weight: 800; white-space: nowrap; border: 1px solid rgba(255,255,255,0.22);
     }
+    .btn-shop { background: linear-gradient(135deg, #1d4ed8, #dc2626); }
+    .btn-wiki { background: rgba(15, 23, 42, 0.9); border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
 
     .profile-card { border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .profile-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -82,11 +88,15 @@
       border: 1px solid rgba(255,255,255,0.24); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
     }
     .profile-name { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .profile-score { font-size: 12px; color: var(--amber); font-weight: 700; }
+    .profile-score { font-size: 11.5px; color: var(--amber); font-weight: 700; }
 
     .btn-outline {
       background: #1e293b; color: #fff; border: 1px solid rgba(148,163,184,0.45);
       border-radius: 11px; padding: 8px 13px; font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer;
+    }
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.25); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 10px; padding: 8px; font-size: 11.5px; font-weight: 800; font-family: inherit; cursor: pointer;
     }
 
     .hero { text-align: center; padding: 4px; }
@@ -115,7 +125,7 @@
     .game-card h3 { margin: 7px 0 4px; font-size: 18px; font-weight: 900; }
     .game-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
     .game-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--amber); font-weight: 800; }
-    .btn-play { display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; font-weight: 900; font-size: 14px; padding: 12px; border-radius: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-play { display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; font-weight: 900; font-size: 14px; padding: 12px; border-radius: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.2); touch-action: manipulation; }
 
     .leaderboard-card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -162,9 +172,12 @@
     <div class="topbar glass">
       <div class="brand">
         <h1>آرکد ویراژینو</h1>
-        <span><i class="live-dot"></i> اتصال زنده به Supabase</span>
+        <span><i class="live-dot" id="connDot"></i> <span id="connLabel">بررسی اتصال...</span></span>
       </div>
-      <a class="btn-shop" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
+      <div class="top-actions">
+        <a class="btn-wiki" href="https://alishahsavar2023.github.io/virazhino-wiki/" target="_blank" rel="noopener">📚 ویکی</a>
+        <a class="btn-shop" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه</a>
+      </div>
     </div>
 
     <div class="profile-card glass">
@@ -172,10 +185,10 @@
         <div class="avatar-badge" id="avatarBadge">🏍️</div>
         <div class="profile-text">
           <div class="profile-name" id="profileName">مهمان ویراژینو</div>
-          <div class="profile-score" id="profileScore">رکورد کاروان: 0</div>
+          <div class="profile-score" id="profileScore">کاروان: 0 | کوییز: 0</div>
         </div>
       </div>
-      <button class="btn-outline" id="openProfileBtn">ویرایش پروفایل</button>
+      <button class="btn-outline" id="openProfileBtn" type="button">ویرایش پروفایل</button>
     </div>
 
     <div class="hero">
@@ -241,136 +254,192 @@
         <h3>🏆 لیدربورد آنلاین</h3>
         <div class="lb-controls">
           <div class="lb-tabs">
-            <button class="lb-tab active" data-game="moto_snake">کاروان</button>
-            <button class="lb-tab" data-game="reflex">رفلکس</button>
-            <button class="lb-tab" data-game="moto_quiz">کوییز</button>
+            <button class="lb-tab active" data-game="moto_snake" type="button">کاروان</button>
+            <button class="lb-tab" data-game="reflex" type="button">رفلکس</button>
+            <button class="lb-tab" data-game="moto_quiz" type="button">کوییز</button>
           </div>
-          <button class="lb-refresh" id="refreshLbBtn">↻ بروزرسانی</button>
+          <button class="lb-refresh" id="refreshLbBtn" type="button">↻ بروزرسانی</button>
         </div>
       </div>
       <div class="lb-list" id="lbList"><div class="lb-empty">در حال دریافت رده‌بندی...</div></div>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="profileModal">
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true">
     <div class="modal glass">
       <h3>ویرایش پروفایل</h3>
       <input type="text" id="usernameInput" maxlength="24" placeholder="نام نمایشی شما" />
       <div class="avatar-picker" id="avatarPicker">
-        <button class="avatar-opt" data-av="🏍️">🏍️</button>
-        <button class="avatar-opt" data-av="⚡">⚡</button>
-        <button class="avatar-opt" data-av="🔥">🔥</button>
-        <button class="avatar-opt" data-av="🏁">🏁</button>
-        <button class="avatar-opt" data-av="😎">😎</button>
+        <button class="avatar-opt" data-av="🏍️" type="button">🏍️</button>
+        <button class="avatar-opt" data-av="⚡" type="button">⚡</button>
+        <button class="avatar-opt" data-av="🔥" type="button">🔥</button>
+        <button class="avatar-opt" data-av="🏁" type="button">🏁</button>
+        <button class="avatar-opt" data-av="😎" type="button">😎</button>
       </div>
       <div class="modal-actions">
-        <button class="btn-save" id="saveProfileBtn">ذخیره</button>
-        <button class="btn-outline" id="closeProfileBtn">انصراف</button>
+        <button class="btn-save" id="saveProfileBtn" type="button">ذخیره</button>
+        <button class="btn-outline" id="closeProfileBtn" type="button">انصراف</button>
       </div>
+      <button class="btn-danger" id="clearCacheBtn" type="button">♻️ پاک‌سازی کش و رکوردهای محلی</button>
     </div>
   </div>
 
-  <script src="./config.js"></script>
+  <script src="./config.js" onerror="window.__vzConfigErr = true"></script>
   <script>
-    const hub = window.VirazhinoHub;
-    let selectedAvatar = "🏍️";
-    let activeGame = "moto_snake";
+    (() => {
+      const hub = window.VirazhinoHub || null;
+      let selectedAvatar = "🏍️";
+      let activeGame = "moto_snake";
+      let isSyncing = false;
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+      const fallbackHub = {
+        getPlayerId: () => "guest_local",
+        getProfile: () => ({ username: "مهمان ویراژینو", avatar: "🏍️" }),
+        saveProfile: (p) => p,
+        getLocalScores: () => ({ moto_snake: 0, moto_quiz: 0, reflex: 0 }),
+        fetchLeaderboard: async () => [],
+        syncScoreToSupabase: async () => ({ ok: false }),
+        flushPendingSync: async () => ({ ok: false })
+      };
+      const api = hub || fallbackHub;
 
-    function renderProfile() {
-      const profile = hub.getProfile();
-      const scores = hub.getLocalScores();
-      document.getElementById("avatarBadge").textContent = profile.avatar;
-      document.getElementById("profileName").textContent = profile.username;
-      document.getElementById("profileScore").textContent = `کاروان: ${scores.moto_snake} | کوییز: ${scores.moto_quiz}`;
-      document.getElementById("snakeBest").textContent = scores.moto_snake;
-      document.getElementById("quizBest").textContent = scores.moto_quiz;
-      document.getElementById("reflexBest").textContent = scores.reflex ? `${scores.reflex} ms` : "—";
-    }
-
-    async function loadLeaderboard() {
-      const listEl = document.getElementById("lbList");
-      const refreshBtn = document.getElementById("refreshLbBtn");
-      listEl.innerHTML = `<div class="lb-empty">در حال دریافت رده‌بندی...</div>`;
-      refreshBtn.disabled = true;
-
-      const rows = await hub.fetchLeaderboard(activeGame, 10);
-      refreshBtn.disabled = false;
-
-      if (!Array.isArray(rows) || rows.length === 0) {
-        listEl.innerHTML = `<div class="lb-empty">هنوز رکوردی در این بخش ثبت نشده است.</div>`;
-        return;
+      function setConnectionStatus(online) {
+        const dot = document.getElementById("connDot");
+        const label = document.getElementById("connLabel");
+        if (online) {
+          dot.classList.remove("offline");
+          label.textContent = "اتصال زنده به Supabase";
+        } else {
+          dot.classList.add("offline");
+          label.textContent = "حالت محلی / در انتظار شبکه";
+        }
       }
 
-      const sorted = activeGame === "reflex"
-        ? [...rows].filter((r) => Number(r.best_score) > 0).sort((a, b) => Number(a.best_score) - Number(b.best_score))
-        : [...rows].sort((a, b) => Number(b.best_score) - Number(a.best_score));
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[m]));
+      }
 
-      const myId = hub.getPlayerId();
-      const medals = ["🥇", "🥈", "🥉"];
+      function renderProfile() {
+        const profile = api.getProfile();
+        const scores = api.getLocalScores();
+        document.getElementById("avatarBadge").textContent = profile.avatar;
+        document.getElementById("profileName").textContent = profile.username;
+        document.getElementById("profileScore").textContent = `کاروان: ${scores.moto_snake} | کوییز: ${scores.moto_quiz}`;
+        document.getElementById("snakeBest").textContent = scores.moto_snake;
+        document.getElementById("quizBest").textContent = scores.moto_quiz;
+        document.getElementById("reflexBest").textContent = scores.reflex ? `${scores.reflex} ms` : "—";
+      }
 
-      listEl.innerHTML = sorted.slice(0, 10).map((row, i) => {
-        const isMe = row.player_id === myId;
-        const scoreLabel = activeGame === "reflex" ? `${row.best_score} ms` : `${row.best_score}`;
-        return `
-          <div class="lb-row ${isMe ? "me" : ""}">
-            <div class="lb-rank">${medals[i] || `#${i + 1}`}</div>
-            <div class="lb-av">${escapeHtml(row.avatar || "🏍️")}</div>
-            <div class="lb-name">${escapeHtml(row.username || "مهمان ویراژینو")}${isMe ? " (شما)" : ""}</div>
-            <div class="lb-score">${scoreLabel}</div>
-          </div>
-        `;
-      }).join("");
-    }
+      async function loadLeaderboard() {
+        const listEl = document.getElementById("lbList");
+        const refreshBtn = document.getElementById("refreshLbBtn");
+        listEl.innerHTML = `<div class="lb-empty">در حال دریافت رده‌بندی...</div>`;
+        refreshBtn.disabled = true;
 
-    const modal = document.getElementById("profileModal");
-    const input = document.getElementById("usernameInput");
+        let rows = [];
+        try {
+          rows = await api.fetchLeaderboard(activeGame, 10);
+        } catch (_) {
+          rows = [];
+        }
+        refreshBtn.disabled = false;
 
-    document.getElementById("openProfileBtn").addEventListener("click", () => {
-      const profile = hub.getProfile();
-      input.value = profile.username;
-      selectedAvatar = profile.avatar;
-      document.querySelectorAll(".avatar-opt").forEach((btn) => btn.classList.toggle("active", btn.dataset.av === selectedAvatar));
-      modal.classList.add("open");
-    });
+        const hasCfg = Boolean(window.VIRAZHINO_SUPABASE_CONFIG && window.VIRAZHINO_SUPABASE_CONFIG.url && window.VIRAZHINO_SUPABASE_CONFIG.anonKey);
+        setConnectionStatus(hasCfg && Array.isArray(rows));
 
-    document.querySelectorAll(".avatar-opt").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedAvatar = btn.dataset.av;
-        document.querySelectorAll(".avatar-opt").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+        if (!Array.isArray(rows) || rows.length === 0) {
+          listEl.innerHTML = `<div class="lb-empty">هنوز رکوردی در این بخش ثبت نشده است یا اتصال آنلاین فعال نیست.</div>`;
+          return;
+        }
+
+        const sorted = activeGame === "reflex"
+          ? [...rows].filter((r) => Number(r.best_score) > 0).sort((a, b) => Number(a.best_score) - Number(b.best_score))
+          : [...rows].sort((a, b) => Number(b.best_score) - Number(a.best_score));
+
+        const myId = api.getPlayerId();
+        const medals = ["🥇", "🥈", "🥉"];
+
+        listEl.innerHTML = sorted.slice(0, 10).map((row, i) => {
+          const isMe = row.player_id === myId;
+          const scoreLabel = activeGame === "reflex" ? `${row.best_score} ms` : `${row.best_score}`;
+          return `
+            <div class="lb-row ${isMe ? "me" : ""}">
+              <div class="lb-rank">${medals[i] || `#${i + 1}`}</div>
+              <div class="lb-av">${escapeHtml(row.avatar || "🏍️")}</div>
+              <div class="lb-name">${escapeHtml(row.username || "مهمان ویراژینو")}${isMe ? " (شما)" : ""}</div>
+              <div class="lb-score">${scoreLabel}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const modal = document.getElementById("profileModal");
+      const input = document.getElementById("usernameInput");
+      const closeModal = () => modal.classList.remove("open");
+
+      document.getElementById("openProfileBtn").addEventListener("click", () => {
+        const profile = api.getProfile();
+        input.value = profile.username;
+        selectedAvatar = profile.avatar;
+        document.querySelectorAll(".avatar-opt").forEach((btn) => btn.classList.toggle("active", btn.dataset.av === selectedAvatar));
+        modal.classList.add("open");
       });
-    });
 
-    document.getElementById("closeProfileBtn").addEventListener("click", () => modal.classList.remove("open"));
-    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
-      hub.saveProfile({ username: input.value, avatar: selectedAvatar });
-      modal.classList.remove("open");
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      document.querySelectorAll(".avatar-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedAvatar = btn.dataset.av;
+          document.querySelectorAll(".avatar-opt").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      document.getElementById("closeProfileBtn").addEventListener("click", closeModal);
+      document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          api.saveProfile({ username: input.value, avatar: selectedAvatar });
+          closeModal();
+          renderProfile();
+          const scores = api.getLocalScores();
+          await Promise.all([
+            scores.moto_snake ? api.syncScoreToSupabase("moto_snake", scores.moto_snake) : Promise.resolve(),
+            scores.reflex ? api.syncScoreToSupabase("reflex", scores.reflex) : Promise.resolve(),
+            scores.moto_quiz ? api.syncScoreToSupabase("moto_quiz", scores.moto_quiz) : Promise.resolve()
+          ]);
+          await loadLeaderboard();
+        } finally {
+          isSyncing = false;
+        }
+      });
+
+      document.getElementById("clearCacheBtn").addEventListener("click", async () => {
+        try {
+          Object.keys(localStorage).filter(k => k.startsWith("virazhino_") || k.startsWith("vz_")).forEach(k => localStorage.removeItem(k));
+        } catch (_) {}
+        closeModal();
+        renderProfile();
+        await loadLeaderboard();
+      });
+
+      document.querySelectorAll(".lb-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeGame = tab.dataset.game;
+          document.querySelectorAll(".lb-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          loadLeaderboard();
+        });
+      });
+
+      document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
+
       renderProfile();
-      const scores = hub.getLocalScores();
-      if (scores.moto_snake) await hub.syncScoreToSupabase("moto_snake", scores.moto_snake);
-      if (scores.reflex) await hub.syncScoreToSupabase("reflex", scores.reflex);
-      if (scores.moto_quiz) await hub.syncScoreToSupabase("moto_quiz", scores.moto_quiz);
-      loadLeaderboard();
-    });
-
-    document.querySelectorAll(".lb-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeGame = tab.dataset.game;
-        document.querySelectorAll(".lb-tab").forEach((t) => t.classList.toggle("active", t === tab));
-        loadLeaderboard();
-      });
-    });
-
-    document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
-
-    renderProfile();
-    hub.flushPendingSync().then(loadLeaderboard);
+      Promise.resolve(api.flushPendingSync()).catch(() => {}).finally(loadLeaderboard);
+    })();
   </script>
 </body>
 </html>
