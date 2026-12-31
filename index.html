@@ -1,487 +1,376 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>آرکید ویراژینو | مجموعه بازی‌های ۳ بعدی</title>
-  <script src="./config.js"></script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>آرکد ویراژینو | مجموعه بازی‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --blue: #00e5ff;
-      --red: #ff2a5f;
-      --bg: #04060d;
+      --bg: #03060f;
+      --panel: rgba(9, 15, 30, 0.93);
+      --panel-strong: #0b1326;
+      --border: rgba(125, 211, 252, 0.34);
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --text: #ffffff;
+      --muted: #cbd5e1;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    body {
-      min-height: 100vh;
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      color: #f8fafc;
-      background: var(--bg);
-      overflow-x: hidden;
-      padding: 22px 16px 70px;
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      font-family: "Vazirmatn", system-ui, sans-serif; color: var(--text);
+      background: var(--bg); overflow-x: hidden; display: flex; justify-content: center;
     }
 
-    .stage-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+    .bg-3d {
+      position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
       background:
-        radial-gradient(ellipse 65% 45% at 12% 10%, rgba(0, 229, 255, 0.22), transparent 65%),
-        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(255, 42, 95, 0.24), transparent 65%),
-        linear-gradient(180deg, #050814 0%, #090d1f 55%, #06040c 100%);
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(239, 68, 68, 0.22), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(37, 99, 235, 0.26), transparent 60%),
+        linear-gradient(180deg, #03060f 0%, #070f21 55%, #02050c 100%);
     }
-
-    .track-floor {
-      position: fixed;
-      left: -40%;
-      right: -40%;
-      bottom: -18%;
-      height: 58vh;
-      z-index: -1;
+    .grid-plane {
+      position: absolute; left: -30%; right: -30%; bottom: -25%; height: 68%;
+      transform: perspective(650px) rotateX(64deg);
       background-image:
-        linear-gradient(90deg, rgba(0, 229, 255, 0.22) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255, 42, 95, 0.22) 1px, transparent 1px);
-      background-size: 54px 54px;
-      transform: perspective(340px) rotateX(70deg);
-      transform-origin: center top;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%, #000 100%);
-      animation: trackScroll 6s linear infinite;
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 68, 68, 0.14) 1px, transparent 1px);
+      background-size: 46px 46px;
+      animation: roadScroll 5s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 90%);
+    }
+    @keyframes roadScroll { from { background-position: 0 0; } to { background-position: 0 92px; } }
+
+    .shell {
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 14px;
     }
 
-    @keyframes trackScroll {
-      from { background-position: 0 0; }
-      to { background-position: 0 54px; }
+    .glass {
+      background: var(--panel); backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
     }
 
-    .wrap { max-width: 1100px; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 18px; }
+    .brand h1 {
+      margin: 0; font-size: 19px; font-weight: 900;
+      background: linear-gradient(90deg, #93c5fd, #38bdf8, #fca5a5);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand span { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
 
-    .hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 14px 20px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(16, 24, 48, 0.92), rgba(7, 11, 24, 0.96));
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      box-shadow:
-        0 10px 0 #02040a,
-        0 20px 40px rgba(0, 0, 0, 0.7),
-        0 0 26px rgba(0, 229, 255, 0.2),
-        -10px 0 26px rgba(255, 42, 95, 0.16);
-      margin-bottom: 24px;
+    .btn-shop {
+      background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; text-decoration: none;
+      padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22);
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .profile-card { border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .profile-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar-badge {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(37,99,235,0.45), rgba(239,68,68,0.35));
+      border: 1px solid rgba(255,255,255,0.24); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .profile-name { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-score { font-size: 12px; color: var(--amber); font-weight: 700; }
 
-    .emblem {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background: linear-gradient(135deg, var(--blue), #0b132b 55%, var(--red));
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 0 #040814, 0 0 20px rgba(0, 229, 255, 0.45);
+    .btn-outline {
+      background: #1e293b; color: #fff; border: 1px solid rgba(148,163,184,0.45);
+      border-radius: 11px; padding: 8px 13px; font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer;
     }
 
-    .hud-title {
-      font-size: 19px;
-      font-weight: 900;
-      color: #fff;
-      text-shadow:
-        0 1px 0 #cbd5e1,
-        0 2px 0 #64748b,
-        0 4px 0 #0f172a,
-        0 0 18px rgba(0, 229, 255, 0.55);
+    .hero { text-align: center; padding: 4px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: #fef08a;
+      background: rgba(15,23,42,0.92); border: 1px solid rgba(251,191,36,0.55); padding: 5px 14px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
+    .hero p { margin: 0 auto; max-width: 680px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    .games-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .game-card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .game-banner {
+      height: 88px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #09152e, #1c0b1b); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .mini-lights { display: flex; gap: 9px; }
+    .mini-lights i { width: 16px; height: 16px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px #ef4444; }
+    .mini-lights i:last-child { background: #10b981; box-shadow: 0 0 14px #10b981; }
+    .convoy-demo { display: flex; align-items: center; gap: 6px; }
+    .bike-chip { padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 900; color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .bike-chip.blue { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+    .bike-chip.red { background: linear-gradient(135deg, #b91c1c, #e11d48); }
+
+    .game-tag { align-self: flex-start; font-size: 11px; font-weight: 800; color: #e0f2fe; background: rgba(2,132,199,0.28); border: 1px solid rgba(56,189,248,0.55); padding: 3px 10px; border-radius: 999px; }
+    .game-card h3 { margin: 7px 0 4px; font-size: 18px; font-weight: 900; }
+    .game-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .game-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--amber); font-weight: 800; }
+    .btn-play { display: block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #1d4ed8, #dc2626); color: #fff; font-weight: 900; font-size: 14px; padding: 12px; border-radius: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.2); }
+
+    .leaderboard-card { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .lb-head h3 { margin: 0; font-size: 16.5px; font-weight: 900; }
+    .lb-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lb-tabs { display: flex; background: #040814; border: 1px solid rgba(148,163,184,0.3); border-radius: 11px; padding: 3px; }
+    .lb-tab { background: transparent; border: none; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+    .lb-tab.active { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; }
+    .lb-refresh { background: #1e293b; border: 1px solid rgba(148,163,184,0.4); color: #fff; border-radius: 10px; padding: 6px 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .lb-list { display: flex; flex-direction: column; gap: 7px; }
+    .lb-row { display: grid; grid-template-columns: 38px 32px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 13px; background: var(--panel-strong); border: 1px solid rgba(148,163,184,0.22); font-size: 13px; }
+    .lb-row.me { border-color: var(--cyan); background: rgba(29,78,216,0.28); }
+    .lb-rank { font-weight: 900; color: var(--amber); text-align: center; }
+    .lb-av { font-size: 18px; text-align: center; }
+    .lb-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-score { font-weight: 900; color: #7dd3fc; direction: ltr; }
+    .lb-empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 14px 8px; }
+
+    @media (min-width: 900px) {
+      .shell { max-width: 1180px; padding: 26px 32px 44px; gap: 18px; }
+      .brand h1 { font-size: 24px; }
+      .hero h2 { font-size: 32px; }
+      .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .game-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+      .game-card, .leaderboard-card { padding: 20px; }
     }
 
-    .hud-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #6ee7b7;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-    }
-
-    .btn-back {
-      text-decoration: none;
-      color: #fff;
-      font-weight: 900;
-      font-size: 13.5px;
-      padding: 11px 20px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #ff416c, #c81e3a);
-      border-top: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 0 #68091b, 0 0 24px rgba(255, 42, 95, 0.5);
-      transition: transform 0.14s ease;
-    }
-    .btn-back:hover { transform: translateY(-2px); }
-    .btn-back:active { transform: translateY(3px); box-shadow: 0 2px 0 #68091b; }
-
-    #playerBar, .player-bar {
-      width: 100% !important;
-      margin: 0 auto 32px !important;
-      padding: 12px 18px !important;
-      border-radius: 16px !important;
-      background: rgba(13, 20, 40, 0.92) !important;
-      border: 1px solid rgba(0, 229, 255, 0.35) !important;
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) auto !important;
-      align-items: center !important;
-      gap: 12px !important;
-    }
-    .player-meta {
-      display: flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      min-width: 0 !important;
-      overflow: hidden !important;
-    }
-    .player-meta strong,
-    .player-meta small {
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-    }
-    #editProfileBtn, .btn-edit-profile {
-      grid-column: 2 !important;
-      justify-self: end !important;
-      width: auto !important;
-      margin: 0 !important;
-      padding: 8px 14px !important;
-      border-radius: 12px !important;
-      border: 1px solid rgba(0, 229, 255, 0.4) !important;
-      background: rgba(0, 229, 255, 0.12) !important;
-      color: #fff !important;
-      font-family: inherit !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      white-space: nowrap !important;
-    }
-    .btn-edit-profile:hover { background: rgba(0, 229, 255, 0.22) !important; }
-
-    .hero { text-align: center; margin-bottom: 36px; }
-
-    .ribbon {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 900;
-      color: #e0f2fe;
-      background: rgba(6, 14, 30, 0.9);
-      border: 1px solid rgba(0, 229, 255, 0.5);
-      box-shadow: 0 4px 0 #020611, 0 0 18px rgba(0, 229, 255, 0.25);
-      margin-bottom: 18px;
-    }
-
-    .title-3d {
-      font-size: clamp(32px, 5.6vw, 58px);
-      font-weight: 900;
-      line-height: 1.2;
-      color: #ffffff;
-      letter-spacing: -0.5px;
-      text-shadow:
-        0 1px 0 #94a3b8,
-        0 2px 0 #64748b,
-        0 3px 0 #475569,
-        0 4px 0 #334155,
-        0 5px 0 #1e293b,
-        0 6px 0 #0f172a,
-        0 10px 18px rgba(0, 0, 0, 0.9),
-        -10px 0 28px rgba(0, 229, 255, 0.45),
-        10px 0 28px rgba(255, 42, 95, 0.45);
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: #cbd5e1;
-      font-size: 15px;
-      line-height: 1.85;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .tab {
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 13.5px;
-      padding: 11px 22px;
-      border-radius: 14px;
-      color: #cbd5e1;
-      background: linear-gradient(180deg, #131c36, #0a0f1f);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      box-shadow: 0 5px 0 #03060e;
-      transition: all 0.16s ease;
-    }
-
-    .tab:hover { transform: translateY(-2px); color: #fff; }
-
-    .tab.active {
-      color: #fff;
-      border-color: var(--blue);
-      background: linear-gradient(180deg, #0284c7, #0c4a6e);
-      box-shadow: 0 5px 0 #05263a, 0 0 22px rgba(0, 229, 255, 0.45);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 28px;
-      perspective: 1400px;
-    }
-
-    .card-3d {
-      position: relative;
-      border-radius: 26px;
-      padding: 28px;
-      background:
-        linear-gradient(160deg, rgba(22, 34, 66, 0.92) 0%, rgba(8, 13, 27, 0.96) 65%, rgba(5, 8, 18, 0.98) 100%);
-      border: 1.5px solid rgba(0, 229, 255, 0.55);
-      box-shadow:
-        0 14px 0 #030610,
-        0 28px 55px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(0, 229, 255, 0.22),
-        inset 0 2px 0 rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card-3d.red {
-      border-color: rgba(255, 42, 95, 0.62);
-      box-shadow:
-        0 14px 0 #030610,
-        0 28px 55px rgba(0, 0, 0, 0.8),
-        0 0 28px rgba(255, 42, 95, 0.24),
-        inset 0 2px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      transform: translateZ(26px);
-    }
-
-    .icon-cube {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 30px;
-      background: linear-gradient(145deg, rgba(0, 229, 255, 0.25), rgba(3, 10, 24, 0.95));
-      border: 1.5px solid rgba(0, 229, 255, 0.65);
-      box-shadow: 0 7px 0 #031526, 0 0 22px rgba(0, 229, 255, 0.35);
-    }
-
-    .card-3d.red .icon-cube {
-      background: linear-gradient(145deg, rgba(255, 42, 95, 0.28), rgba(20, 5, 14, 0.95));
-      border-color: rgba(255, 42, 95, 0.7);
-      box-shadow: 0 7px 0 #290410, 0 0 22px rgba(255, 42, 95, 0.35);
-    }
-
-    .badge {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 900;
-      background: rgba(0, 229, 255, 0.14);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: #bae6fd;
-    }
-
-    .card-3d.red .badge {
-      background: rgba(255, 42, 95, 0.16);
-      border-color: rgba(255, 42, 95, 0.5);
-      color: #fecdd3;
-    }
-
-    .card-3d h3 {
-      font-size: 23px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 10px;
-      transform: translateZ(34px);
-      text-shadow:
-        0 1px 0 #94a3b8,
-        0 2px 0 #475569,
-        0 4px 0 #0f172a,
-        0 8px 16px rgba(0, 0, 0, 0.85);
-    }
-
-    .card-3d p {
-      color: #cbd5e1;
-      font-size: 14px;
-      line-height: 1.85;
-      transform: translateZ(18px);
-    }
-
-    .cta {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 15px;
-      padding: 14px 18px;
-      border-radius: 15px;
-      color: #041322;
-      background: linear-gradient(180deg, #5ef2ff, #00b8e6);
-      border-top: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 7px 0 #005573, 0 0 26px rgba(0, 229, 255, 0.45);
-      transform: translateZ(30px);
-      transition: transform 0.14s ease;
-    }
-
-    .cta:hover { transform: translateZ(36px) translateY(-2px); }
-    .cta:active { transform: translateZ(20px) translateY(4px); box-shadow: 0 2px 0 #005573; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 360px; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .modal h3 { margin: 0; font-size: 16px; }
+    .modal input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.45); background: #020617; color: #fff; font-family: inherit; font-size: 14px; }
+    .avatar-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .avatar-opt { background: #1e293b; border: 1px solid transparent; border-radius: 10px; padding: 8px 0; font-size: 20px; cursor: pointer; }
+    .avatar-opt.active { border-color: var(--cyan); background: rgba(56,189,248,0.22); }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-save { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border: none; border-radius: 10px; padding: 9px; font-family: inherit; font-weight: 900; cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="stage-bg"></div>
-  <div class="track-floor"></div>
+  <div class="bg-3d"><div class="grid-plane"></div></div>
 
-  <div class="wrap">
-    <header class="hud">
+  <div class="shell">
+    <div class="topbar glass">
       <div class="brand">
-        <div class="emblem">🏍️</div>
-        <div>
-          <div class="hud-title">آرکید ویراژینو</div>
-          <div class="hud-sub"><span class="dot"></span> آماده برای ثبت رکورد</div>
+        <h1>آرکد ویراژینو</h1>
+        <span><i class="live-dot"></i> اتصال زنده به Supabase</span>
+      </div>
+      <a class="btn-shop" href="https://virazhino.ir" target="_blank" rel="noopener">فروشگاه ویراژینو</a>
+    </div>
+
+    <div class="profile-card glass">
+      <div class="profile-info">
+        <div class="avatar-badge" id="avatarBadge">🏍️</div>
+        <div class="profile-text">
+          <div class="profile-name" id="profileName">مهمان ویراژینو</div>
+          <div class="profile-score" id="profileScore">رکورد کاروان: 0</div>
         </div>
       </div>
-      <a class="btn-back" href="https://virazhino.ir">← بازگشت به فروشگاه</a>
-    </header>
-
-    <div id="playerBar" class="player-bar">
-      <div class="player-meta">
-        <span id="pAvatar" style="font-size:22px;">🏍️</span>
-        <strong id="pName">مهمان ویراژینو</strong>
-        <small id="pBest" style="opacity:.85;">| رکورد کاروان: 0</small>
-      </div>
-      <button id="editProfileBtn" type="button" class="btn-edit-profile">ویرایش پروفایل</button>
+      <button class="btn-outline" id="openProfileBtn">ویرایش پروفایل</button>
     </div>
 
-    <section class="hero">
-      <div class="ribbon">⚡ نئون ۳ بعدی • سرعت • نوستالژی</div>
-      <h1 class="title-3d">مجموعه بازی‌های ویراژینو</h1>
-      <p>چالش‌های سرعتی و خاطره‌انگیز موتورسواری را تجربه کن، رکوردم را بزن و هر لحظه به فروشگاه برگرد.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab active" onclick="filterGames('all', this)">همه بازی‌ها (۲)</button>
-      <button class="tab" onclick="filterGames('speed', this)">سرعت و رفلکس</button>
-      <button class="tab" onclick="filterGames('retro', this)">نوستالژی و کاروان</button>
+    <div class="hero">
+      <div class="pill">رزولوشن بالا • سه‌بعدی • لیدربورد زنده</div>
+      <h2>مجموعه بازی‌های ویراژینو</h2>
+      <p>در پیست ویراژینو بران، سریع‌ترین استارت را بزن و در کوییز تخصصی محک بخور.</p>
     </div>
 
-    <main class="cards">
-      <article class="card-3d tilt" data-cat="speed">
+    <div class="games-grid">
+      <div class="game-card glass">
         <div>
-          <div class="card-top">
-            <div class="icon-cube">🚦</div>
-            <span class="badge">سرعت و رفلکس</span>
-          </div>
+          <div class="game-banner"><div class="mini-lights"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="game-tag" style="margin-top:10px;">سرعت و رفلکس</span>
           <h3>تست رفلکس استارت</h3>
-          <p>منتظر ۵ چراغ قرمز بمان و به محض تغییر رنگ، سریع‌ترین استارت را به نام خودت ثبت کن.</p>
+          <p>گانتری مسابقه‌ای با نورپردازی واضح و موج شوک؛ سریع‌ترین استارت را ثبت کن.</p>
         </div>
-        <a class="cta" href="reflex.html">شروع چالش ⚡</a>
-      </article>
-
-      <article class="card-3d red tilt" data-cat="retro">
         <div>
-          <div class="card-top">
-            <div class="icon-cube">🛢️</div>
-            <span class="badge">نوستالژی و کاروان</span>
-          </div>
-          <h3>کاروان ویراژینو</h3>
-          <p>بازی مار به سبک موتورسوارها! روغن موتور بخور و به کاروان قرمز و آبی اضافه کن.</p>
+          <div class="game-meta"><span>بهترین زمان</span><span id="reflexBest">—</span></div>
+          <a class="btn-play" href="./reflex.html">شروع چالش ⚡</a>
         </div>
-        <a class="cta" href="./moto-snake.html">⚡ شروع کاروان</a>
-      </article>
-    </main>
+      </div>
+
+      <div class="game-card glass">
+        <div>
+          <div class="game-banner">
+            <div class="convoy-demo">
+              <span class="bike-chip blue">🏍️ لیدر</span>
+              <span class="bike-chip red">🏍️</span>
+              <span class="bike-chip red">🏍️</span>
+            </div>
+          </div>
+          <span class="game-tag" style="margin-top:10px;">نوستالژی و کاروان</span>
+          <h3>کاروان ویراژینو</h3>
+          <p>مخروط نور لیدر آبی، کاروان قرمز و موانع هشداردهنده با فریم‌ریت روان.</p>
+        </div>
+        <div>
+          <div class="game-meta"><span>بهترین رکورد</span><span id="snakeBest">0</span></div>
+          <a class="btn-play" href="./moto-snake.html">شروع بازی 🏍️</a>
+        </div>
+      </div>
+
+      <div class="game-card glass">
+        <div>
+          <div class="game-banner">
+            <div class="convoy-demo">
+              <span class="bike-chip blue">🧠 کوییز</span>
+              <span class="bike-chip red">ضدتکرار</span>
+            </div>
+          </div>
+          <span class="game-tag" style="margin-top:10px;">دانش و فنی</span>
+          <h3>کوییز تخصصی موتور</h3>
+          <p>انتخاب دسته و سطح، ۵۰/۵۰، ریسک ۲×، فیدبک آبی/قرمز و مرور غلط‌ها.</p>
+        </div>
+        <div>
+          <div class="game-meta"><span>بهترین رکورد</span><span id="quizBest">0</span></div>
+          <a class="btn-play" href="./moto-quiz.html">شروع کوییز 🧠</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="leaderboard-card glass">
+      <div class="lb-head">
+        <h3>🏆 لیدربورد آنلاین</h3>
+        <div class="lb-controls">
+          <div class="lb-tabs">
+            <button class="lb-tab active" data-game="moto_snake">کاروان</button>
+            <button class="lb-tab" data-game="reflex">رفلکس</button>
+            <button class="lb-tab" data-game="moto_quiz">کوییز</button>
+          </div>
+          <button class="lb-refresh" id="refreshLbBtn">↻ بروزرسانی</button>
+        </div>
+      </div>
+      <div class="lb-list" id="lbList"><div class="lb-empty">در حال دریافت رده‌بندی...</div></div>
+    </div>
   </div>
 
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal glass">
+      <h3>ویرایش پروفایل</h3>
+      <input type="text" id="usernameInput" maxlength="24" placeholder="نام نمایشی شما" />
+      <div class="avatar-picker" id="avatarPicker">
+        <button class="avatar-opt" data-av="🏍️">🏍️</button>
+        <button class="avatar-opt" data-av="⚡">⚡</button>
+        <button class="avatar-opt" data-av="🔥">🔥</button>
+        <button class="avatar-opt" data-av="🏁">🏁</button>
+        <button class="avatar-opt" data-av="😎">😎</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-save" id="saveProfileBtn">ذخیره</button>
+        <button class="btn-outline" id="closeProfileBtn">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
   <script>
-    function filterGames(cat, el) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      el.classList.add('active');
-      document.querySelectorAll('.card-3d').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
-      });
+    const hub = window.VirazhinoHub;
+    let selectedAvatar = "🏍️";
+    let activeGame = "moto_snake";
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
 
-    document.querySelectorAll('.tilt').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        const rx = -((e.clientY - r.top - r.height / 2) / (r.height / 2)) * 9;
-        const ry = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 9;
-        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+    function renderProfile() {
+      const profile = hub.getProfile();
+      const scores = hub.getLocalScores();
+      document.getElementById("avatarBadge").textContent = profile.avatar;
+      document.getElementById("profileName").textContent = profile.username;
+      document.getElementById("profileScore").textContent = `کاروان: ${scores.moto_snake} | کوییز: ${scores.moto_quiz}`;
+      document.getElementById("snakeBest").textContent = scores.moto_snake;
+      document.getElementById("quizBest").textContent = scores.moto_quiz;
+      document.getElementById("reflexBest").textContent = scores.reflex ? `${scores.reflex} ms` : "—";
+    }
+
+    async function loadLeaderboard() {
+      const listEl = document.getElementById("lbList");
+      const refreshBtn = document.getElementById("refreshLbBtn");
+      listEl.innerHTML = `<div class="lb-empty">در حال دریافت رده‌بندی...</div>`;
+      refreshBtn.disabled = true;
+
+      const rows = await hub.fetchLeaderboard(activeGame, 10);
+      refreshBtn.disabled = false;
+
+      if (!Array.isArray(rows) || rows.length === 0) {
+        listEl.innerHTML = `<div class="lb-empty">هنوز رکوردی در این بخش ثبت نشده است.</div>`;
+        return;
+      }
+
+      const sorted = activeGame === "reflex"
+        ? [...rows].filter((r) => Number(r.best_score) > 0).sort((a, b) => Number(a.best_score) - Number(b.best_score))
+        : [...rows].sort((a, b) => Number(b.best_score) - Number(a.best_score));
+
+      const myId = hub.getPlayerId();
+      const medals = ["🥇", "🥈", "🥉"];
+
+      listEl.innerHTML = sorted.slice(0, 10).map((row, i) => {
+        const isMe = row.player_id === myId;
+        const scoreLabel = activeGame === "reflex" ? `${row.best_score} ms` : `${row.best_score}`;
+        return `
+          <div class="lb-row ${isMe ? "me" : ""}">
+            <div class="lb-rank">${medals[i] || `#${i + 1}`}</div>
+            <div class="lb-av">${escapeHtml(row.avatar || "🏍️")}</div>
+            <div class="lb-name">${escapeHtml(row.username || "مهمان ویراژینو")}${isMe ? " (شما)" : ""}</div>
+            <div class="lb-score">${scoreLabel}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const modal = document.getElementById("profileModal");
+    const input = document.getElementById("usernameInput");
+
+    document.getElementById("openProfileBtn").addEventListener("click", () => {
+      const profile = hub.getProfile();
+      input.value = profile.username;
+      selectedAvatar = profile.avatar;
+      document.querySelectorAll(".avatar-opt").forEach((btn) => btn.classList.toggle("active", btn.dataset.av === selectedAvatar));
+      modal.classList.add("open");
+    });
+
+    document.querySelectorAll(".avatar-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedAvatar = btn.dataset.av;
+        document.querySelectorAll(".avatar-opt").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
       });
     });
-  </script>
-  <script>
-    (function(){
-      const hub = window.VirazhinoHub;
-      const render = () => {
-        const s = hub?.loadState ? hub.loadState() : null;
-        const best = Math.max(
-          Number(s?.scores?.moto_snake?.bestScore || 0),
-          Number(localStorage.getItem("vz_snake_best") || 0)
-        );
-        document.getElementById("pAvatar").textContent = s?.profile?.avatar || "🏍️";
-        document.getElementById("pName").textContent = s?.profile?.username || "مهمان ویراژینو";
-        document.getElementById("pBest").textContent = `| رکورد کاروان: ${best}`;
-      };
-      render();
-      window.addEventListener("focus", render);
 
-      document.getElementById("editProfileBtn").addEventListener("click", () => {
-        const cur = hub?.loadState ? hub.loadState() : { profile: {} };
-        const name = prompt("نام یا لقب شما:", cur.profile?.username || "مهمان ویراژینو");
-        if (name === null) return;
-        const avatar = prompt("یک ایموجی/نماد (مثلاً 🏍️ یا ⚡):", cur.profile?.avatar || "🏍️");
-        if (avatar === null) return;
-        cur.profile = { ...(cur.profile || {}), username: name.trim() || "مهمان ویراژینو", avatar: avatar.trim() || "🏍️" };
-        if (hub?.saveState) hub.saveState(cur);
-        render();
+    document.getElementById("closeProfileBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+      hub.saveProfile({ username: input.value, avatar: selectedAvatar });
+      modal.classList.remove("open");
+      renderProfile();
+      const scores = hub.getLocalScores();
+      if (scores.moto_snake) await hub.syncScoreToSupabase("moto_snake", scores.moto_snake);
+      if (scores.reflex) await hub.syncScoreToSupabase("reflex", scores.reflex);
+      if (scores.moto_quiz) await hub.syncScoreToSupabase("moto_quiz", scores.moto_quiz);
+      loadLeaderboard();
+    });
+
+    document.querySelectorAll(".lb-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeGame = tab.dataset.game;
+        document.querySelectorAll(".lb-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        loadLeaderboard();
       });
-    })();
+    });
+
+    document.getElementById("refreshLbBtn").addEventListener("click", loadLeaderboard);
+
+    renderProfile();
+    hub.flushPendingSync().then(loadLeaderboard);
   </script>
 </body>
 </html>
